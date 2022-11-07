@@ -364,7 +364,7 @@ float CP_Vector_Angle(CP_Vector a, CP_Vector b);
 * b ([CP_Vector](Types/#CP_Vector)) - The second vector in the calculation.
 
 ### Return
-* float - The angle between the given [CP_Vectors](Types/#CP_Vector).
+* float - The smaller angle between the given [CP_Vectors](Types/#CP_Vector).
 
 ## Example
 ```C
@@ -372,7 +372,8 @@ void update()
 {
     CP_Vector vec_a = CP_Vector_Set(1, 0);
     CP_Vector vec_b = CP_Vector_Set(0, 1);
-    float crossPLength = CP_Vector_Angle(vec_a, vec_b); // returns 90
+    float angleBetwen = CP_Vector_Angle(vec_a, vec_b); // returns 90
+    float biggerAngleBetween = 360 - crossPLength; // results in 270, which is the bigger angle between
 }
 ```
 
