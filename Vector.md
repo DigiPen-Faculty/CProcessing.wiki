@@ -373,7 +373,7 @@ void update()
     CP_Vector vec_a = CP_Vector_Set(1, 0);
     CP_Vector vec_b = CP_Vector_Set(0, 1);
     float angleBetwen = CP_Vector_Angle(vec_a, vec_b); // returns 90
-    float biggerAngleBetween = 360 - crossPLength; // results in 270, which is the bigger angle between
+    float biggerAngleBetween = 360 - angleBetwen ; // results in 270, which is the bigger angle between
 }
 ```
 
