@@ -9,6 +9,7 @@ This section contains all System functions.
 * [CP_System_GetWindowHeight   ](#CP_System_GetWindowHeight)
 * [CP_System_GetDisplayWidth   ](#CP_System_GetDisplayWidth)
 * [CP_System_GetDisplayHeight  ](#CP_System_GetDisplayHeight)
+* [CP_System_GetDisplayRefreshRate](#CP_System_GetDisplayRefreshRate) NEW
 * [CP_System_GetWindowHandle   ](#CP_System_GetWindowHandle)
 * [CP_System_SetWindowTitle    ](#CP_System_SetWindowTitle)
 * [CP_System_GetWindowFocus    ](#CP_System_GetWindowFocus) NEW
@@ -284,6 +285,35 @@ void init()
 ## Related
 * [CP_System_SetWindowSize](System/#CP_System_SetWindowSize)
 * [CP_System_GetDisplayWidth](System/#CP_System_GetDisplayWidth)
+
+# CP_System_GetDisplayRefreshRate
+Gets the refresh rate of the user's monitor in Hz.
+
+## Function
+```C
+int CP_System_GetDisplayRefreshRate(void);
+```
+
+### Parameters
+This function has no parameters.
+
+### Return
+* int - The refresh rate in Hz. (60Hz, 120Hz, 144Hz etc.)
+
+## Example
+```C
+void init()
+{
+    // Match the simulation frame rate to the refresh rate of the monitor
+    CP_System_SetFrameRate(CP_System_GetDisplayRefreshRate());
+}
+```
+
+## Related
+* [CP_System_SetFrameRate](System/#CP_System_SetFrameRate)
+* [CP_System_GetFrameRate](System/#CP_System_GetFrameRate)
+* [CP_System_GetDisplayWidth](System/#CP_System_GetDisplayWidth)
+* [CP_System_GetDisplayHeight](System/#CP_System_GetDisplayHeight)
 
 # CP_System_GetWindowHandle
 Returns the window handle (HWND) of the program running. See https://docs.microsoft.com/en-us/windows/win32/apiindex/windows-api-list for windows.h documentation and examples.
