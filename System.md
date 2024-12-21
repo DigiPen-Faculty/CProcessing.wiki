@@ -2,15 +2,16 @@ This section contains all System functions.
 
 # Table Of Contents
 * [CP_System_SetWindowSize     ](#CP_System_SetWindowSize)
-* [CP_System_SetWindowPosition ](#CP_System_SetWindowPosition) NEW
+* [CP_System_SetWindowPosition ](#CP_System_SetWindowPosition)
 * [CP_System_Fullscreen        ](#CP_System_Fullscreen)
 * [CP_System_FullscreenAdvanced](#CP_System_FullscreenAdvanced)
 * [CP_System_GetWindowWidth    ](#CP_System_GetWindowWidth)
 * [CP_System_GetWindowHeight   ](#CP_System_GetWindowHeight)
-* [CP_System_GetDisplayWidth   ](#CP_System_GetDisplayWidth) NEW
-* [CP_System_GetDisplayHeight  ](#CP_System_GetDisplayHeight) NEW
+* [CP_System_GetDisplayWidth   ](#CP_System_GetDisplayWidth)
+* [CP_System_GetDisplayHeight  ](#CP_System_GetDisplayHeight)
 * [CP_System_GetWindowHandle   ](#CP_System_GetWindowHandle)
 * [CP_System_SetWindowTitle    ](#CP_System_SetWindowTitle)
+* [CP_System_GetWindowFocus    ](#CP_System_GetWindowFocus) NEW
 * [CP_System_ShowCursor        ](#CP_System_ShowCursor)
 * [CP_System_GetFrameCount     ](#CP_System_GetFrameCount)
 * [CP_System_GetFrameRate      ](#CP_System_GetFrameRate)
@@ -320,6 +321,32 @@ void update()
     char buffer[256] = { 0 };
     sprintf_s(buffer, 256, "%d frames have passed", frameCount);
     CP_System_SetWindowTitle(buffer);
+}
+```
+
+# CP_System_GetWindowFocus
+Checks the focus state of the running program.
+
+## Function
+```C
+CP_BOOL CP_System_GetWindowFocus(void);
+```
+
+### Parameters
+This function has no parameters.
+
+### Return
+This function returns TRUE if the window has focus and FALSE otherwise.
+
+## Example
+```C
+void update()
+{
+    // Automatically transition to pause when the window loses focus.
+    if (CP_System_GetWindowFocus() == FALSE)
+    {
+        CP_Engine_SetNextGameState(gamestate_pause_init, gamestate_pause_update, NULL);
+    }
 }
 ```
 
