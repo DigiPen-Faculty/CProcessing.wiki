@@ -48,7 +48,7 @@ void update()
 * [CP_Color_Create](Color/#CP_Color_Create)
 
 # CP_Graphics_DrawPoint
-This function draws a point at a given position. The color of the point is specified with the function [CP_Settings_Fill](Settings/#CP_Settings_Fill). There is no stroke option for a point.
+This function draws a point at a given position. The point follows the settings for lines so lines and points are consistent in color, size, and style. The color of the point is specified with the function [CP_Settings_Stroke](Settings/#CP_Settings_Stoke). There is no fill option for a point.  The size of a point is based on [CP_Settings_StrokeWeight](Settings/#CP_Settings_StrokeWeight). And the shape of a point is based on the [CP_Settings_LineCapMode](Settings/#CP_Settings_LineCapMode). Round caps make circle points and butt or square caps make square points.
 
 ## Function
 ```C
@@ -56,8 +56,8 @@ void CP_Graphics_DrawPoint(float x, float y);
 ```
 
 ### Parameters
-* x (float) - The horizontal position of the point.
-* y (float) - The vertical position of the point.
+* x (float) - The horizontal position of the center of the point.
+* y (float) - The vertical position of the center of the point.
 
 ### Return
 This function does not return anything.
@@ -68,6 +68,15 @@ void init()
 {
     // fill the background black to see the white points
     CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
+
+    // set stroke color to white
+    CP_Settings_Stroke(CP_Color_Create(255, 255, 255, 255));
+
+    // set stroke weight to 5
+    CP_Settings_StrokeWeight(5.0f);
+
+    // set line cap mode to round so we get circular points
+    CP_Settings_LineCapMode(CP_LINE_CAP_ROUND);
 }
 
 void update()
@@ -75,10 +84,7 @@ void update()
     // Hide the cursor on this window
     CP_System_ShowCursor(false);
 
-    // fill the pixel white
-    CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-
-    // draw a single pixel at the mouse position
+    // draw a point at the mouse position
     CP_Graphics_DrawPoint(CP_Input_GetMouseX(), CP_Input_GetMouseY());
 }
 ```
@@ -87,7 +93,9 @@ void update()
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 * [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_System_ShowCursor](System/#CP_System_ShowCursor)
-* [CP_Settings_Fill](Settings/#CP_Settings_Fill)
+* [CP_Settings_Stroke](Settings/#CP_Settings_Stroke)
+* [CP_Settings_StrokeWeight](Settings/#CP_Settings_StrokeWeight)
+* [CP_Settings_LineCapMode](Settings/#CP_Settings_LineCapMode)
 * [CP_Input_GetMouseX](Input/#CP_Input_GetMouseX)
 * [CP_Input_GetMouseY](Input/#CP_Input_GetMouseY)
 
