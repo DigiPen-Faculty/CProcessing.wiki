@@ -14,6 +14,8 @@ This section contains all functions relating to CP_Vector.
 * [CP_Vector_DotProduct](#CP_Vector_DotProduct)
 * [CP_Vector_CrossProduct](#CP_Vector_CrossProduct)
 * [CP_Vector_Angle](#CP_Vector_Angle)
+* [CP_Vector_AngleCW](#CP_Vector_AngleCW) NEW
+* [CP_Vector_AngleCCW](#CP_Vector_AngleCCW) NEW
 
 # CP_Vector_Set
 Manually create a [CP_Vector](Types/#CP_Vector) by inputting its two values.
@@ -352,7 +354,7 @@ void update()
 * [CP_Vector_Set](#CP_Vector_Set)
 
 # CP_Vector_Angle
-Calculates the angle between two given [CP_Vectors](Types/#CP_Vector).
+Calculates the angle between two given [CP_Vectors](Types/#CP_Vector).  The result is always the positive acute angle in degrees.
 
 ## Function
 ```C
@@ -372,11 +374,79 @@ void update()
 {
     CP_Vector vec_a = CP_Vector_Set(1, 0);
     CP_Vector vec_b = CP_Vector_Set(0, 1);
-    float angleBetwen = CP_Vector_Angle(vec_a, vec_b); // returns 90
-    float biggerAngleBetween = 360 - angleBetwen ; // results in 270, which is the bigger angle between
+    float angleBetween = CP_Vector_Angle(vec_a, vec_b); // returns 90
+    float biggerAngleBetween = 360 - angleBetween ; // results in 270, which is the bigger angle between
 }
 ```
 
 ## Related
 * [CP_Vector](Types/#CP_Vector)
 * [CP_Vector_Set](#CP_Vector_Set)
+* [CP_Vector_AngleCW](#CP_Vector_AngleCW)
+* [CP_Vector_AngleCCW](#CP_Vector_AngleCCW)
+
+# CP_Vector_AngleCW
+Calculates the angle between two given [CP_Vectors](Types/#CP_Vector) in a clockwise direction.  The result is always positive values between 0 and 360 degrees.
+
+## Function
+```C
+float CP_Vector_AngleCW(CP_Vector from, CP_Vector to);
+```
+
+### Parameters
+* from ([CP_Vector](Types/#CP_Vector)) - The vector we start from.
+* to ([CP_Vector](Types/#CP_Vector)) - The vector we calculate the angle to.
+
+### Return
+* float - The clockwise angle between the given [CP_Vectors](Types/#CP_Vector). Values will be [0, 360).
+
+## Example
+```C
+void update()
+{
+    CP_Vector vec_from = CP_Vector_Set(1, 0);
+    CP_Vector vec_to = CP_Vector_Set(0, 1);
+    float angleBetween = CP_Vector_AngleCW(vec_from, vec_to); // returns 90 (remember y axis is positive down)
+    // draw a 100x50 rectangle rotated by our calculated angle, angleBetween
+    CP_Graphics_DrawRectAdvanced(CP_Input_GetMouseX(), CP_Input_GetMouseY(), 100.0f, 50.0f, angleBetween);
+}
+```
+
+## Related
+* [CP_Vector](Types/#CP_Vector)
+* [CP_Vector_Set](#CP_Vector_Set)
+* [CP_Vector_Angle](#CP_Vector_Angle)
+* [CP_Vector_AngleCCW](#CP_Vector_AngleCCW)
+
+# CP_Vector_AngleCCW
+Calculates the angle between two given [CP_Vectors](Types/#CP_Vector) in a counterclockwise direction.  The result is always negative values between 0 and -360 degrees.
+
+## Function
+```C
+float CP_Vector_AngleCCW(CP_Vector from, CP_Vector to);
+```
+
+### Parameters
+* from ([CP_Vector](Types/#CP_Vector)) - The vector we start from.
+* to ([CP_Vector](Types/#CP_Vector)) - The vector we calculate the angle to.
+
+### Return
+* float - The counterclockwise angle between the given [CP_Vectors](Types/#CP_Vector). Values will be [0, -360).
+
+## Example
+```C
+void update()
+{
+    CP_Vector vec_from = CP_Vector_Set(1, 0);
+    CP_Vector vec_to = CP_Vector_Set(0, 1);
+    float angleBetween = CP_Vector_AngleCCW(vec_from, vec_to); // returns -270 (remember y axis is positive down)
+    // draw a 100x50 rectangle rotated by our calculated angle, angleBetween
+    CP_Graphics_DrawRectAdvanced(CP_Input_GetMouseX(), CP_Input_GetMouseY(), 100.0f, 50.0f, angleBetween);
+}
+```
+
+## Related
+* [CP_Vector](Types/#CP_Vector)
+* [CP_Vector_Set](#CP_Vector_Set)
+* [CP_Vector_Angle](#CP_Vector_Angle)
+* [CP_Vector_AngleCW](#CP_Vector_AngleCW)
