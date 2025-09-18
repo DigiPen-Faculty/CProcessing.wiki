@@ -225,7 +225,7 @@ void CP_Image_Draw(CP_Image img, float x, float y, float w, float h, int alpha);
 * y (float) - The y coordinate of the image in screen coordinates.
 * w (float) - The width to draw the image in pixels.
 * h (float) - The height to draw the image in pixels.
-* alpha (float) - The alpha value to draw the image with (0-255).
+* alpha (int) - The alpha value to draw the image with (0-255).
 
 ### Return
 This function does not return anything.
@@ -279,7 +279,7 @@ void CP_Image_DrawAdvanced(CP_Image img, float x, float y, float w, float h, int
 * y (float) - The y coordinate of the image in screen coordinates.
 * w (float) - The width to draw the image in pixels.
 * h (float) - The height to draw the image in pixels.
-* alpha (float) - The alpha value to draw the image with (0-255).
+* alpha (int) - The alpha value to draw the image with (0-255).
 * degrees (float) - The degrees to rotate the image.
 
 ### Return
@@ -337,7 +337,7 @@ void CP_Image_DrawSubImage(CP_Image img, float x, float y, float w, float h, flo
 * t0 (float) - The top most pixel of the sub-image (top = 0).
 * s1 (float) - The right most pixel for the sub-image (far right = image width).
 * t0 (float) - The bottom most pixel for the sub-image (bottom = image height).
-* alpha (float) - The alpha value to draw the image with (0-255).
+* alpha (int) - The alpha value to draw the image with (0-255).
 
 ### Return
 This function does not return anything.
