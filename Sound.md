@@ -188,7 +188,7 @@ void CP_Sound_PlayAdvanced(CP_Sound sound, float volume, float pitch, CP_BOOL lo
 * sound ([CP_Sound](Types/#CP_Sound)) - The sound that you want to play.
 * volume (float) - The volume modifier that you want to apply (1.0f = no modification, 0.0 = silent).
 * pitch (float) - The pitch modification that you want to apply (1.0f = no modification, 0.5 = half pitch, 2.0 = double pitch).
-* looping ([P_BOOL](Types/#CP_BOOL)) - If you want the sound to loop or not.
+* looping ([CP_BOOL](Types/#CP_BOOL)) - If you want the sound to loop or not.
 * group ([CP_SOUND_GROUP](Types/#CP_SOUND_GROUP)) - The sound group that you want the sound played in.
 
 ### Return
