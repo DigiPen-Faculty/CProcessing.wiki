@@ -2,10 +2,9 @@ This section contains all Sound functions.
 
 # Table Of Contents
 * [CP_Sound_Load          ](#CP_Sound_Load)
-* [CP_Sound_LoadMusic     ](#CP_Sound_LoadMusic)
+* [CP_Sound_LoadStream    ](#CP_Sound_LoadStream)
 * [CP_Sound_Free          ](#CP_Sound_Free)
 * [CP_Sound_Play          ](#CP_Sound_Play)
-* [CP_Sound_PlayMusic     ](#CP_Sound_PlayMusic)
 * [CP_Sound_PlayAdvanced  ](#CP_Sound_PlayAdvanced)
 * [CP_Sound_PauseAll      ](#CP_Sound_PauseAll)
 * [CP_Sound_PauseGroup    ](#CP_Sound_PauseGroup)
@@ -59,12 +58,12 @@ void Shutdown()
 * [CP_Sound_Free](#CP_Sound_Free)
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 
-# CP_Sound_LoadMusic
-Loads a [CP_Sound](Types/#CP_Sound) from the given file path, and streams the audio from disk while it is playing instead of loading the entire file into memory.
+# CP_Sound_LoadStream
+Loads a [CP_Sound](Types/#CP_Sound) from the given file path, and streams the audio from disk while it is playing instead of loading the entire file into memory.  This is meant to be used on longer music tracks.  It will also set the file to loop and place it in the CP_SOUND_GROUP_MUSIC by default.
 
 ## Function
 ```C
-CP_Sound CP_Sound_LoadMusic(const char* filepath);
+CP_Sound CP_Sound_LoadStream(const char* filepath);
 ```
 
 ### Parameters
@@ -75,17 +74,18 @@ CP_Sound CP_Sound_LoadMusic(const char* filepath);
 
 ## Example
 ```C
-CP_Sound mySound = NULL;
+CP_Sound myMusic = NULL;
 
 void init()
 {
-    myMusic = CP_Sound_LoadMusic("./Assets/Justins_Dance_Song.wav");
+    // load music and play once at the beginning of the level
+    myMusic = CP_Sound_LoadStream("./Assets/Justins_Dance_Song.wav");
+    CP_Sound_Play(myMusic);
 }
 
 void update()
 {
-    if (CP_Input_KeyTriggered(KEY_S))
-        CP_Sound_PlayMusic(myMusic);
+
 }
 
 void shutdown()
@@ -97,7 +97,7 @@ void shutdown()
 ## Related
 * [CP_Sound](Types/#CP_Sound)
 * [CP_Sound_Free](#CP_Sound_Free)
-* [CP_Sound_PlayMusic](#CP_Sound_PlayMusic)
+* [CP_Sound_Play](#CP_Sound_Play)
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 
 # CP_Sound_Free
@@ -136,7 +136,7 @@ void shutdown()
 * [CP_Sound_Play](#CP_Sound_Play)
 
 # CP_Sound_Play
-Plays a given [CP_Sound](Types/#CP_Sound) once in the [CP_SOUND_GROUP_SFX](Types/#CP_SOUND_GROUP) sound group.
+Plays a given [CP_Sound](Types/#CP_Sound).  If the file was loaded with [CP_Sound_Load](#CP_Sound_Load) then it will play once in the [CP_SOUND_GROUP_SFX](Types/#CP_SOUND_GROUP) sound group.  If the file was loaded with [CP_Sound_LoadStream](#CP_Sound_LoadStream) then it will play looped in the [CP_SOUND_GROUP_MUSIC](Types/#CP_SOUND_GROUP) sound group.
 
 ## Function
 ```C
@@ -176,47 +176,6 @@ void shutdown()
 * [CP_Sound_Free](#CP_Sound_Free)
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 
-# CP_Sound_PlayMusic
-Plays a given [CP_Sound](Types/#CP_Sound) continuously in the [CP_SOUND_GROUP_MUSIC](Types/#CP_SOUND_GROUP) sound group. The sound will loop until it is stopped.
-
-## Function
-```C
-void CP_Sound_PlayMusic(CP_Sound sound);
-```
-
-### Parameters
-* sound ([CP_Sound](Types/#CP_Sound)) - The sound you want to play as music.
-
-### Return
-This function does not return anything.
-
-## Example
-```C
-CP_Sound mySound = NULL;
-
-void init()
-{
-    myMusic = CP_Sound_LoadMusic("./Assets/Justins_voice.wav");
-}
-
-void update()
-{
-    if (CP_Input_KeyTriggered(KEY_S))
-        CP_Sound_PlayMusic(myMusic);
-}
-
-void shutdown()
-{
-    CP_Sound_Free(&myMusic);
-}
-```
-
-## Related
-* [CP_Sound](Types/#CP_Sound)
-* [CP_Sound_LoadMusic](#CP_Sound_LoadMusic)
-* [CP_Sound_Free](#CP_Sound_Free)
-* [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
-
 # CP_Sound_PlayAdvanced
 Plays a given [CP_Sound](Types/#CP_Sound) with provided values for the sound's volume and pitch, whether the sound will loop, and the sound group to play it in.
 
@@ -230,7 +189,7 @@ void CP_Sound_PlayAdvanced(CP_Sound sound, float volume, float pitch, CP_BOOL lo
 * volume (float) - The volume modifier that you want to apply (1.0f = no modification, 0.0 = silent).
 * pitch (float) - The pitch modification that you want to apply (1.0f = no modification, 0.5 = half pitch, 2.0 = double pitch).
 * looping ([P_BOOL](Types/#CP_BOOL)) - If you want the sound to loop or not.
-* group ([CP_SOUND_GROUP_MUSIC](Types/#CP_SOUND_GROUP)) - The sound group that you want the sound played in.
+* group ([CP_SOUND_GROUP](Types/#CP_SOUND_GROUP)) - The sound group that you want the sound played in.
 
 ### Return
 This function does not return anything.
@@ -262,7 +221,7 @@ void shutdown()
 
 ## Related
 * [CP_Sound](Types/#CP_Sound)
-* [CP_Sound_Load](#CP_Sound_LoadMusic)
+* [CP_Sound_Load](#CP_Sound_LoadStream)
 * [CP_Sound_Free](#CP_Sound_Free)
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 
