@@ -48,7 +48,7 @@ void update()
 * [CP_Color_Create](Color/#CP_Color_Create)
 
 # CP_Graphics_DrawPoint
-This function draws a point at a given position. The point follows the settings for lines so lines and points are consistent in color, size, and style. The color of the point is specified with the function [CP_Settings_Stroke](Settings/#CP_Settings_Stoke). There is no fill option for a point.  The size of a point is based on [CP_Settings_StrokeWeight](Settings/#CP_Settings_StrokeWeight). And the shape of a point is based on the [CP_Settings_LineCapMode](Settings/#CP_Settings_LineCapMode). Round caps make circle points and butt or square caps make square points.
+This function draws a point at a given position. The point follows the settings for lines so lines and points are consistent in color, size, and style. The color of the point is specified with the function [CP_Settings_Stroke](Settings/#CP_Settings_Stroke). There is no fill option for a point.  The size of a point is based on [CP_Settings_StrokeWeight](Settings/#CP_Settings_StrokeWeight). And the shape of a point is based on the [CP_Settings_LineCapMode](Settings/#CP_Settings_LineCapMode). Round caps make circle points and butt or square caps make square points.
 
 ## Function
 ```C

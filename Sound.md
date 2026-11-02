@@ -335,7 +335,7 @@ void shutdown()
 * [CP_Sound_PlayAdvanced](#CP_Sound_PlayAdvanced)
 
 # CP_Sound_ResumeAll
-Resumes all [CP_Sounds](Types/#CP_Sounds) that are currently paused.
+Resumes all [CP_Sounds](Types/#CP_Sound) that are currently paused.
 
 ## Function
 ```C
@@ -395,7 +395,7 @@ void shutdown()
 * [CP_Sound_Free](#CP_Sound_Free)
 * [CP_Sound_PlayAdvanced](#CP_Sound_PlayAdvanced)
 * [CP_Sound_PauseGroup](#CP_Sound_PauseGroup)
-* [CP_Settings_GetDt](Settings/#CP_Settings_GetDt)
+* [CP_System_GetDt](System/#CP_System_GetDt)
 
 # CP_Sound_ResumeGroup
 Resumes all [CP_Sounds](Types/#CP_Sound) that are currently paused within the given [CP_SOUND_GROUP](Types/#CP_SOUND_GROUP).
@@ -458,7 +458,7 @@ void shutdown()
 * [CP_Sound_Free](#CP_Sound_Free)
 * [CP_Sound_PlayAdvanced](#CP_Sound_PlayAdvanced)
 * [CP_Sound_ResumeGroup](#CP_Sound_ResumeGroup)
-* [CP_Settings_GetDt](Settings/#CP_Settings_GetDt)
+* [CP_System_GetDt](System/#CP_System_GetDt)
 
 # CP_Sound_StopAll
 Stops all currently playing [CP_Sounds](Types/#CP_Sound) in all [CP_SOUND_GROUPS](Types/#CP_SOUND_GROUP) and resets them to their beginnings.
@@ -510,7 +510,7 @@ void shutdown()
 * [CP_Sound_Load](#CP_Sound_Load)
 * [CP_Sound_Free](#CP_Sound_Free)
 * [CP_Sound_Play](#CP_Sound_Play)
-* [CP_Settings_GetDt](Settings/#CP_Settings_GetDt)
+* [CP_System_GetDt](System/#CP_System_GetDt)
 
 # CP_Sound_StopGroup
 Stops all [CP_Sounds](Types/#CP_Sound) that are currently playing within a given group and resets them to their beginnings.
@@ -562,7 +562,7 @@ void shutdown()
 * [CP_Sound_Load](#CP_Sound_Load)
 * [CP_Sound_Free](#CP_Sound_Free)
 * [CP_Sound_PlayAdvanced](#CP_Sound_PlayAdvanced)
-* [CP_Settings_GetDt](Settings/#CP_Settings_GetDt)
+* [CP_System_GetDt](System/#CP_System_GetDt)
 
 # CP_Sound_SetGroupVolume
 Sets the volume of all [CP_Sounds](Types/#CP_Sound) within the given [CP_SOUND_GROUP](Types/#CP_SOUND_GROUP).
@@ -619,7 +619,7 @@ void shutdown()
 * [CP_Sound_Load](#CP_Sound_Load)
 * [CP_Sound_Free](#CP_Sound_Free)
 * [CP_Sound_PlayAdvanced](#CP_Sound_PlayAdvanced)
-* [CP_Settings_GetDt](Settings/#CP_Settings_GetDt)
+* [CP_System_GetDt](System/#CP_System_GetDt)
 
 # CP_Sound_GetGroupVolume
 Gets the volume modifier of all [CP_Sounds](Types/#CP_Sound) within the given [CP_SOUND_GROUP](Types/#CP_SOUND_GROUP).
@@ -680,7 +680,7 @@ void shutdown()
 * [CP_Sound_Free](#CP_Sound_Free)
 * [CP_Sound_PlayAdvanced](#CP_Sound_PlayAdvanced)
 * [CP_Sound_SetGroupPitch](#CP_Sound_SetGroupPitch)
-* [CP_Settings_GetDt](Settings/#CP_Settings_GetDt)
+* [CP_System_GetDt](System/#CP_System_GetDt)
 
 # CP_Sound_SetGroupPitch
 Sets the pitch modifier of all [CP_Sounds](Types/#CP_Sound) within the given [CP_SOUND_GROUP](Types/#CP_SOUND_GROUP).
@@ -742,7 +742,7 @@ void shutdown()
 * [CP_Sound_Free](#CP_Sound_Free)
 * [CP_Sound_PlayAdvanced](#CP_Sound_PlayAdvanced)
 * [CP_Sound_SetGroupPitch](#CP_Sound_SetGroupPitch)
-* [CP_Settings_GetDt](Settings/#CP_Settings_GetDt)
+* [CP_System_GetDt](System/#CP_System_GetDt)
 
 # CP_Sound_GetGroupPitch
 Gets the pitch modifier applied to all [CP_Sounds](Types/#CP_Sound) within the given [CP_SOUND_GROUP](Types/#CP_SOUND_GROUP).
@@ -804,4 +804,4 @@ void shutdown()
 * [CP_Sound_Free](#CP_Sound_Free)
 * [CP_Sound_PlayAdvanced](#CP_Sound_PlayAdvanced)
 * [CP_Sound_SetGroupPitch](#CP_Sound_SetGroupPitch)
-* [CP_Settings_GetDt](Settings/#CP_Settings_GetDt)
+* [CP_System_GetDt](System/#CP_System_GetDt)

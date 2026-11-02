@@ -27,7 +27,7 @@ This function does not return anything.
 void init()
 {
     /* Set the size of the window */
-    CP_System_Size(500, 500);
+    CP_System_SetWindowSize(500, 500);
 }
 
 void update()
@@ -51,7 +51,7 @@ int main()
 ```
 ## Related
 
-* [CP_System_Size](System/#CP_System_Size)
+* [CP_System_SetWindowSize](System/#CP_System_SetWindowSize)
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 * [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
@@ -146,7 +146,7 @@ This function does not return anything.
 void init()
 {
     /* Set the size of the window */
-    CP_System_Size(500, 500);
+    CP_System_SetWindowSize(500, 500);
 }
 
 void update()
@@ -173,7 +173,7 @@ int main()
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 * [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
 * [CP_Input_GetMouseX](Input/#CP_Input_GetMouseX)
-* [CP_System_Size](System/#CP_System_Size)
+* [CP_System_SetWindowSize](System/#CP_System_SetWindowSize)
 
 # CP_Engine_SetNextGameStateForced()
 This sets the next state for the program to enter. This will call the shutdown function of the current state if it exists. Calling **CP_Engine_SetNextGameStateForced()** allows you to reset your current game state, while [CP_Engine_SetNextGameState](#CP_Engine_SetNextGameState) with the current game state will not.
@@ -210,7 +210,7 @@ void update()
     CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
 
     // Draw the square
-    CP_Graphics_DrawRect(x_pos, (float)CP_System_GetCanvasHeight() / 2.0f, 100, 100);
+    CP_Graphics_DrawRect(x_pos, (float)CP_System_GetWindowHeight() / 2.0f, 100, 100);
     x_pos += 2;
 
     // If space pressed, reset the state
@@ -234,7 +234,7 @@ int main(void)
 * [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 * [CP_Settings_Fill](Settings/#CP_Settings_Fill)
-* [CP_System_GetCanvasHeight](System/#CP_System_GetCanvasHeight)
+* [CP_System_GetWindowHeight](System/#CP_System_GetWindowHeight)
 
 # CP_Engine_SetPreUpdateFunction()
 This sets a function which will be called immediately before the current state's update function. This function is independent of the game state: it will continue to be called even if the game state is changed.

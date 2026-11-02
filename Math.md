@@ -244,7 +244,7 @@ float random_value = 0.0f;
 float time_elapsed = 1.5;
 void square_update()
 {
-    CP_Settings_Background(CP_Color_Create(255, 255, 255, 255));
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
     if (time_elapsed >= 1.5f)
     {
@@ -263,7 +263,7 @@ void square_update()
 ## Related
 * [CP_Settings_Fill](Settings/#CP_Settings_Fill)
 * [CP_Settings_TextAlignment](Settings/#CP_Settings_TextAlignment)
-* [CP_Settings_Background](Settings/#CP_Settings_Background)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 * [CP_Random_RangeFloat](Random/#CP_Random_RangeFloat)
 * [CP_Font_DrawTextBox](Font/#CP_Font_DrawTextBox)
 

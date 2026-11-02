@@ -110,7 +110,7 @@ void update()
 ## Related
 * [CP_Matrix](Types/#CP_Matrix)
 * [CP_Vector](Types/#CP_Vector)
-* [CP_Vector_Set](#CP_Vector_Set)
+* [CP_Vector_Set](Vector/#CP_Vector_Set)
 
 # CP_Matrix_Scale
 Creates a [CP_Matrix](Types/#CP_Matrix) used for scaling from the given [CP_Vector](Types/#CP_Vector).
@@ -136,7 +136,7 @@ void update()
 
 ## Related
 * [CP_Matrix](Types/#CP_Matrix)
-* [CP_Vector_Set](#CP_Vector_Set)
+* [CP_Vector_Set](Vector/#CP_Vector_Set)
 
 # CP_Matrix_Translate
 Creates a translation [CP_Matrix](Types/#CP_Matrix) using the given [CP_Vector](Types/#CP_Vector).
@@ -162,7 +162,7 @@ void update()
 
 ## Related
 * [CP_Matrix](Types/#CP_Matrix)
-* [CP_Vector_Set](#CP_Vector_Set)
+* [CP_Vector_Set](Vector/#CP_Vector_Set)
 
 # CP_Matrix_Rotate
 Creates a rotation [CP_Matrix](Types/#CP_Matrix) using the given angle in degrees.

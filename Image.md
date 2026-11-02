@@ -472,8 +472,8 @@ void update()
 
 ## Related
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
-* [CP_System_GetWindowWidth](System/#GetWindowWidth)
-* [CP_System_GetWindowHeight](System/#GetWindowHeight)
+* [CP_System_GetWindowWidth](System/#CP_System_GetWindowWidth)
+* [CP_System_GetWindowHeight](System/#CP_System_GetWindowHeight)
 
 # CP_Image_GetPixelData
 This function allows you to get an array of [CP_Color](Types/#CP_Color) variables that correspond to the pixels in a [CP_Image](Types/#CP_Image). You must create and delete the array yourself, and its length must be the same as the number of pixels in the image (in other words, the image width times the image height).

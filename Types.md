@@ -132,7 +132,7 @@ Chooses what math to use when anti-aliasing images.
 * CP_IMAGE_FILTER_LINEAR - Attempts to blend all nearby pixels together to have smoother edges/lines
 
 ## Related
-* [CP_Settings_ImageFilterMode](Image/#CP_Settings_ImageFilterMode)
+* [CP_Settings_ImageFilterMode](Settings/#CP_Settings_ImageFilterMode)
 
 # CP_IMAGE_WRAP_MODE
 Controls the math for what happens at the edge of textures.

@@ -3,6 +3,7 @@ This section contains all functions relating to CP_Font.
 # Table Of Contents
 * [CP_Font_GetDefault](#CP_Font_GetDefault)
 * [CP_Font_Load](#CP_Font_Load)
+* [CP_Font_Free](#CP_Font_Free)
 * [CP_Font_Set](#CP_Font_Set)
 * [CP_Font_DrawText](#CP_Font_DrawText)
 * [CP_Font_DrawTextBox](#CP_Font_DrawTextBox)
@@ -69,7 +70,7 @@ void update()
 
 void shutdown()
 {
-    CP_Font_Free(myFont);
+    CP_Font_Free(&myFont);
 }
 
 ```
@@ -81,6 +82,40 @@ void shutdown()
 * [CP_Font_DrawText](#CP_Font_DrawText)
 * [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+
+# CP_Font_Free
+Releases a font previously loaded with [CP_Font_Load](#CP_Font_Load) and sets its handle to NULL. The built-in default font cannot be freed.
+
+## Function
+```C
+void CP_Font_Free(CP_Font* font);
+```
+
+### Parameters
+* font ([CP_Font](Types/#CP_Font)*) - A pointer to the font handle to release. Passing NULL or a pointer to a NULL handle has no effect.
+
+### Return
+This function does not return anything.
+
+## Example
+```C
+CP_Font myFont;
+
+void init()
+{
+    myFont = CP_Font_Load("Assets/Justins_Font.ttf");
+}
+
+void shutdown()
+{
+    CP_Font_Free(&myFont);
+}
+```
+
+## Related
+* [CP_Font](Types/#CP_Font)
+* [CP_Font_Load](#CP_Font_Load)
+* [CP_Font_GetDefault](#CP_Font_GetDefault)
 
 # CP_Font_Set
 Sets a given [CP_Font](Types/#CP_Font) as the font to use when drawing text.
@@ -115,7 +150,7 @@ void update()
 
 void shutdown()
 {
-    CP_Font_Free(myFont);
+    CP_Font_Free(&myFont);
 }
 ```
 

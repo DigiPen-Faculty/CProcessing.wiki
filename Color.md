@@ -274,9 +274,9 @@ void update()
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 
 # CP_ColorHSL_FromColor
-Converts a [CP_Color](Types/#CP_Color) to a [CP_ColorHSL](Color/#CP_ColorHSL).
+Converts a [CP_Color](Types/#CP_Color) to a [CP_ColorHSL](Types/#CP_ColorHSL).
 
-NOTE: All graphics and settings functions within CProcessing expect colors in RGB format ([CP_Color](Color/#CP_Color)) so you will be required to convert if you are using HSL ([CP_ColorHSL](Types/#CP_ColorHSL)) formats for various effects.
+NOTE: All graphics and settings functions within CProcessing expect colors in RGB format ([CP_Color](Types/#CP_Color)) so you will be required to convert if you are using HSL ([CP_ColorHSL](Types/#CP_ColorHSL)) formats for various effects.
 
 ## Function
 ```C
@@ -284,7 +284,7 @@ CP_ColorHSL CP_ColorHSL_FromColor(CP_Color rgb);
 ```
 
 ### Parameters
-* rgb ([CP_Color](Types/#CP_ColorL)) - The RGB value to be converted to HSL.
+* rgb ([CP_Color](Types/#CP_Color)) - The RGB value to be converted to HSL.
 
 ### Return
 * [CP_ColorHSL](Types/#CP_ColorHSL) - The new C_ColorHSL variable.

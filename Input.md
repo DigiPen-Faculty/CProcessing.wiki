@@ -35,7 +35,7 @@ This section contains all functions relating to keyboard, mouse, and gamepad inp
 * [CP_Input_GamepadLeftStick](#CP_Input_GamepadLeftStick)
 * [CP_Input_GamepadLeftStickAdvanced](#CP_Input_GamepadLeftStickAdvanced)
 * [CP_Input_GamepadConnected](#CP_Input_GamepadConnected)
-* [CP_Input_GamepadConnectedAdvanced](#CP_Sound_Load)
+* [CP_Input_GamepadConnectedAdvanced](#CP_Input_GamepadConnectedAdvanced)
 
 # CP_Input_KeyTriggered
 Returns TRUE if the specified key was just pressed this frame. Returns FALSE otherwise, including when the key is held down.
@@ -466,14 +466,14 @@ void update(void)
         }
     }
 
-    CP_Settings_Background(CP_Color_Create(255, 255, 255, 255));
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
     CP_Graphics_DrawCircle(CP_System_GetWindowWidth() / 2.0f + delta, (float)CP_System_GetWindowHeight() / 2.0f, 4.0f);
 }
 ```
 
 ## Related
 * [CP_MOUSE](Types/#CP_MOUSE)
-* [CP_Settings_Background](Settings/#CP_Settings_Background)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 * [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Graphics_DrawCircle](Graphics/#CP_Graphics_DrawCircle)
 * [CP_System_GetWindowWidth](System/#CP_System_GetWindowWidth)
