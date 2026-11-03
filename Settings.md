@@ -6,11 +6,11 @@ This section contains all Settings functions.
 * [CP_Settings_Stroke](#CP_Settings_Stroke)
 * [CP_Settings_NoStroke](#CP_Settings_NoStroke)
 * [CP_Settings_StrokeWeight](#CP_Settings_StrokeWeight)
-* [CP_Settings_Tint](#CP_Settings_Tint) NEW
-* [CP_Settings_NoTint](#CP_Settings_NoTint) NEW
-* [CP_Settings_AntiAlias](#CP_Settings_AntiAlias) NEW
-* [CP_Settings_LineCapMode](#CP_Settings_LineCapMode) NEW
-* [CP_Settings_LineJointMode](#CP_Settings_LineJointMode) NEW
+* [CP_Settings_Tint](#CP_Settings_Tint)
+* [CP_Settings_NoTint](#CP_Settings_NoTint)
+* [CP_Settings_AntiAlias](#CP_Settings_AntiAlias)
+* [CP_Settings_LineCapMode](#CP_Settings_LineCapMode)
+* [CP_Settings_LineJointMode](#CP_Settings_LineJointMode)
 * [CP_Settings_RectMode](#CP_Settings_RectMode)
 * [CP_Settings_EllipseMode](#CP_Settings_EllipseMode)
 * [CP_Settings_ImageMode](#CP_Settings_ImageMode)
@@ -165,7 +165,7 @@ void CP_Settings_StrokeWeight(float weight);
 ```
 
 ### Parameters
-* width (float) - The thickness to set the stroke to.
+* weight (float) - The thickness to set the stroke to.
 
 ### Return
 This function does not return anything.
@@ -376,7 +376,7 @@ void CP_Settings_RectMode(CP_POSITION_MODE mode);
 ```
 
 ### Parameters
-mode ([CP_POSITION_MODE](Types/#CP_POSITION_MODE)) - The mode to use for where rectangles are drawn.
+* mode ([CP_POSITION_MODE](Types/#CP_POSITION_MODE)) - The mode to use for where rectangles are drawn.
 
 ### Return
 This function does not return anything.
@@ -414,7 +414,7 @@ void CP_Settings_EllipseMode(CP_POSITION_MODE mode);
 ```
 
 ### Parameters
-mode ([CP_POSITION_MODE](Types/#CP_POSITION_MODE)) - The mode to use for where elipses are drawn.
+* mode ([CP_POSITION_MODE](Types/#CP_POSITION_MODE)) - The mode to use for where elipses are drawn.
 
 ### Return
 This function does not return anything.
@@ -452,7 +452,7 @@ void CP_Settings_ImageMode(CP_POSITION_MODE mode);
 ```
 
 ### Parameters
-mode ([CP_POSITION_MODE](Types/#CP_POSITION_MODE)) - The mode to use when drawing images.
+* mode ([CP_POSITION_MODE](Types/#CP_POSITION_MODE)) - The mode to use when drawing images.
 
 ### Return
 This function does not return anything.
@@ -627,7 +627,9 @@ void update()
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 
 # CP_Settings_TextSize
-Sets the size of text displayed using [CP_Font_DrawText](Font/#CP_Font_DrawText).
+Sets the size of text displayed using [CP_Font_DrawText](Font/#CP_Font_DrawText) and [CP_Font_DrawTextBox](Font/#CP_Font_DrawTextBox). The size is the font's em size in pixels, as in Processing and CSS: with the default font, a capital letter at size 100 is about 69 pixels tall.
+
+Before version 3.0 the size was the font's full height from the top of its tallest letters to the bottom of its descenders, so text was smaller at the same size. To get the old look with the default font, multiply the size by 0.83.
 
 ## Function
 ```C
@@ -893,11 +895,11 @@ Multiplies the current camera transform matrix with the an input matrix.
 
 ## Function
 ```C
-void CP_Settings_ApplyMatrix(CP_Matrix m);
+void CP_Settings_ApplyMatrix(CP_Matrix matrix);
 ```
 
 ### Parameters
-* m ([CP_Matrix](Types/#CP_Matrix)) - The matrix to apply to the camera transform.
+* matrix ([CP_Matrix](Types/#CP_Matrix)) - The matrix to apply to the camera transform.
 
 ### Return
 This function does not return anything.

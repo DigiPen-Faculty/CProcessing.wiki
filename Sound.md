@@ -1,5 +1,7 @@
 This section contains all Sound functions.
 
+If the computer has no audio device (for example a server or a virtual machine without sound), sounds still load and play silently instead of causing errors.
+
 # Table Of Contents
 * [CP_Sound_Load          ](#CP_Sound_Load)
 * [CP_Sound_LoadStream    ](#CP_Sound_LoadStream)
@@ -18,7 +20,9 @@ This section contains all Sound functions.
 * [CP_Sound_GetGroupPitch ](#CP_Sound_GetGroupPitch)
 
 # CP_Sound_Load
-Load a [CP_Sound](Sound) by inputting the file path of the sound file as a string (const char*).
+Load a [CP_Sound](Types/#CP_Sound) by inputting the file path of the sound file as a string (const char*).
+
+A relative path, such as "Assets/jump.wav", is looked for from the current folder, and then next to the program (in 3.0.2 and later). So a game finds its Assets folder whether it's started from Visual Studio, a terminal, or by double-clicking it, which on macOS starts it in the home folder.
 
 ## Function
 ```C
@@ -60,6 +64,8 @@ void Shutdown()
 
 # CP_Sound_LoadStream
 Loads a [CP_Sound](Types/#CP_Sound) from the given file path, and streams the audio from disk while it is playing instead of loading the entire file into memory.  This is meant to be used on longer music tracks.  It will also set the file to loop and place it in the CP_SOUND_GROUP_MUSIC by default.
+
+A relative path, such as "Assets/music.wav", is looked for from the current folder, and then next to the program (in 3.0.2 and later). So a game finds its Assets folder whether it's started from Visual Studio, a terminal, or by double-clicking it, which on macOS starts it in the home folder.
 
 ## Function
 ```C
@@ -230,7 +236,7 @@ Pauses all [CP_Sounds](Types/#CP_Sound) that are currently playing.
 
 ## Function
 ```C
-void CP_Sound_PauseAll();
+void CP_Sound_PauseAll(void);
 ```
 
 ### Parameters
@@ -402,7 +408,7 @@ Resumes all [CP_Sounds](Types/#CP_Sound) that are currently paused within the gi
 
 ## Function
 ```C
-void CP_Sound_PauseGroup(CP_SOUND_GROUP group);
+void CP_Sound_ResumeGroup(CP_SOUND_GROUP group);
 ```
 
 ### Parameters
@@ -567,9 +573,11 @@ void shutdown()
 # CP_Sound_SetGroupVolume
 Sets the volume of all [CP_Sounds](Types/#CP_Sound) within the given [CP_SOUND_GROUP](Types/#CP_SOUND_GROUP).
 
+A sound played in the group afterwards plays at its own volume times the group's. Sounds already playing in the group change to the new group volume itself: the volume each one was played with is replaced, not multiplied. To change sounds by different amounts while they play, put them in different groups.
+
 ## Function
 ```C
-void CP_Sound_SetGroupVolume(CP_SOUND_GROUP group, float volume)
+void CP_Sound_SetGroupVolume(CP_SOUND_GROUP group, float volume);
 ```
 
 ### Parameters
@@ -684,6 +692,8 @@ void shutdown()
 
 # CP_Sound_SetGroupPitch
 Sets the pitch modifier of all [CP_Sounds](Types/#CP_Sound) within the given [CP_SOUND_GROUP](Types/#CP_SOUND_GROUP).
+
+A sound played in the group afterwards plays at its own pitch times the group's. (Before 3.0.2, sounds played at a pitch of 1.0, which includes CP_Sound_Play, ignored the group's pitch.) Sounds already playing in the group change to the new group pitch itself: the pitch each one was played with is replaced, not multiplied. To change sounds by different amounts while they play, put them in different groups.
 
 ## Function
 ```C

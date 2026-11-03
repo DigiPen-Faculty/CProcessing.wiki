@@ -85,7 +85,7 @@ Linearly interpolate (lerp) between two given [CP_Color](Types/#CP_Color) inputs
 The calculation applied to each component of the color:
 
 ```C
-new_color = (1.0f - lerp_factor) * a + lerp_factor * b;
+new_color = (1.0f - t) * a + t * b;
 ```
 
 ## Function
@@ -94,9 +94,9 @@ CP_Color CP_Color_Lerp(CP_Color a, CP_Color b, float t);
 ```
 
 ### Parameters
-* a ([CP_Color](Types/#CP_Color)) - The base color to lerp from. The return value is `a` when `lerp_factor` = 0.0.
-* b ([CP_Color](Types/#CP_Color)) - The end color to lerp to. The return values is `b` when `lerp_factor` = 1.0.
-* lerp_factor (float) - The value between 0.0 and 1.0 used to linearly interpolate from `a` to `b`.
+* a ([CP_Color](Types/#CP_Color)) - The base color to lerp from. The return value is `a` when `t` = 0.0.
+* b ([CP_Color](Types/#CP_Color)) - The end color to lerp to. The return values is `b` when `t` = 1.0.
+* t (float) - The value between 0.0 and 1.0 used to linearly interpolate from `a` to `b`.
 
 ### Return
 * [CP_Color](Types/#CP_Color) - The new CP_Color variable with the interpolated colors.
@@ -192,7 +192,7 @@ CP_ColorHSL CP_ColorHSL_Create(int h, int s, int l, int a);
 ### Parameters
 * h (int) - The hue of the color. Range of 0-360
 * s (int) - The saturation of the color. Range of 0-100.
-* v (int) - The value of the color. Range of 0-100.
+* l (int) - The lightness of the color. Range of 0-100.
 * a (int) - The alpha of the color. Range of 0-255.
 
 ### Return
@@ -227,7 +227,7 @@ Linearly interpolate (lerp) between two given [CP_ColorHSL](Types/#CP_ColorHSL) 
 The calculation applied to each component of the color:
 
 ```C
-new_color = (1.0f - lerp_factor) * a + lerp_factor * b;
+new_color = (1.0f - t) * a + t * b;
 ```
 
 ## Function
@@ -236,9 +236,9 @@ CP_ColorHSL CP_ColorHSL_Lerp(CP_ColorHSL a, CP_ColorHSL b, float t);
 ```
 
 ### Parameters
-* a ([CP_ColorHSL](Types/#CP_ColorHSL)) - The base color to lerp from. The return value is `a` when `lerp_factor` = 0.0.
-* b ([CP_ColorHSL](Types/#CP_ColorHSL)) - The end color to lerp to. The return values is `b` when `lerp_factor` = 1.0.
-* lerp_factor (float) - The value between 0.0 and 1.0 used to linearly interpolate from `a` to `b`.
+* a ([CP_ColorHSL](Types/#CP_ColorHSL)) - The base color to lerp from. The return value is `a` when `t` = 0.0.
+* b ([CP_ColorHSL](Types/#CP_ColorHSL)) - The end color to lerp to. The return values is `b` when `t` = 1.0.
+* t (float) - The value between 0.0 and 1.0 used to linearly interpolate from `a` to `b`.
 
 ### Return
 * [CP_ColorHSL](Types/#CP_ColorHSL) - The new CP_ColorHSL variable.

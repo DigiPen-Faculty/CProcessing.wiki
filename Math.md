@@ -133,7 +133,7 @@ int CP_Math_LerpInt(int a, int b, float lerpFactor);
 ### Parameters
 * a (int) - The value the function returns when lerp_factor is 0.0, the starting value.
 * b (int) - The value the function returns when lerp_factor is 1.0, the ending value.
-* lerp_factor (float) - The ratio used to determine what value to return between a and b.
+* lerpFactor (float) - The ratio used to determine what value to return between a and b.
 
 ### Return
 * int - The interpolated value between `a` and `b` according to `lerp_factor`.
@@ -179,7 +179,7 @@ float CP_Math_LerpFloat(float a, float b, float lerpFactor);
 ### Parameters
 * a (float) - The value the function returns when lerp_factor is 0.0, the starting value.
 * b (float) - The value the function returns when lerp_factor is 1.0, the ending value.
-* lerp_factor (float) - The ratio used to determine what value to return between a and b.
+* lerpFactor (float) - The ratio used to determine what value to return between a and b.
 
 ### Return
 * float - The interpolated value between `a` and `b` according to `lerp_factor`.
@@ -223,11 +223,11 @@ Takes in a float and returns its squared value.
 
 ## Function
 ```C
-float CP_Math_Square(float number);
+float CP_Math_Square(float value);
 ```
 
 ### Parameters
-* number (float) - The number to square.
+* value (float) - The number to square.
 
 ### Return
 * float - The squared value.
@@ -255,7 +255,7 @@ void square_update()
         time_elapsed += dt();
 
     char num_string[128] = { 0 };
-    sprintf_s(num_string, 128, "The square of %.2f is %.2f", random_value, CP_Math_Square(random_value));
+    snprintf(num_string, sizeof(num_string), "The square of %.2f is %.2f", random_value, CP_Math_Square(random_value));
     CP_Font_DrawTextBox(num_string, 0, canvasHeight / 2, canvasWidth);
 }
 ```
@@ -338,7 +338,7 @@ void update()
 
     // Print out number of radians and convert to degrees
     char buffer[128] = { 0 };
-    sprintf_s(buffer, 128, "Radians: %.3f\nis equal to\nDegrees: %.3f", r_radians, CP_Math_Degrees(r_radians));
+    snprintf(buffer, sizeof(buffer), "Radians: %.3f\nis equal to\nDegrees: %.3f", r_radians, CP_Math_Degrees(r_radians));
     CP_Font_DrawTextBox(buffer, 100, 150, 200);
 }
 ```
@@ -394,7 +394,7 @@ void update()
 
     // Print out number of degrees and convert to radians
     char buffer[128] = { 0 };
-    sprintf_s(buffer, 128, "Degrees: %.3f\nis equal to\nRadians: %.3f", r_degrees, CP_Math_Radians(r_degrees));
+    snprintf(buffer, sizeof(buffer), "Degrees: %.3f\nis equal to\nRadians: %.3f", r_degrees, CP_Math_Radians(r_degrees));
     CP_Font_DrawTextBox(buffer, 100, 150, 200);
 }
 ```
@@ -456,7 +456,7 @@ Takes given set of coordinates in world space and transforms it to screen coordi
 
 ## Function
 ```C
-void CP_Math_WorldToScreen)(float xIn, float yIn, float* xOut, float* yOut);
+void CP_Math_WorldToScreen(float xIn, float yIn, float* xOut, float* yOut);
 ```
 
 ### Parameters

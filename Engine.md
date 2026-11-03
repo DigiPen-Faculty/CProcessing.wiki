@@ -5,15 +5,14 @@ This section contains all of the Engine functions.
 * [CP_Engine_Terminate](#CP_Engine_Terminate)
 * [CP_Engine_SetNextGameState](#CP_Engine_SetNextGameState)
 * [CP_Engine_SetNextGameStateForced](#CP_Engine_SetNextGameStateForced)
-* [CP_Engine_SetPreUpdateFunction](#CP_Engine_SetPreUpdateFunction) NEW
-* [CP_Engine_SetPostUpdateFunction](#CP_Engine_SetPostUpdateFunction) NEW
-
-# CP_Engine_Run()
+* [CP_Engine_SetPreUpdateFunction](#CP_Engine_SetPreUpdateFunction)
+* [CP_Engine_SetPostUpdateFunction](#CP_Engine_SetPostUpdateFunction)
+# CP_Engine_Run
 This function is what starts the CProcessing engine. Before calling **CP_Engine_Run()**, [CP_Engine_SetNextGameState](#CP_Engine_SetNextGameState) or [CP_Engine_SetNextGameStateForced](#CP_Engine_SetNextGameStateForced) must be called to set the initial state of the program. Failing to do so will cause the program to end immediately.
 
 ## Function
 ```C
-void CP_Engine_Run();
+void CP_Engine_Run(void);
 ```
 
 ### Parameters
@@ -58,12 +57,12 @@ int main()
 * [CP_Input_GetMouseX](Input/#CP_Input_GetMouseX)
 * [CP_Input_GetMouseY](Input/#CP_Input_GetMouseY)
 
-# CP_Engine_Terminate()
+# CP_Engine_Terminate
 This will end the program after completing the current frame.
 
 ## Function
 ```C
-void CP_Engine_Terminate();
+void CP_Engine_Terminate(void);
 ```
 
 ### Parameters
@@ -125,18 +124,18 @@ int main(void)
 * [CP_Settings_Fill](Settings/#CP_Settings_Fill)
 * [CP_System_GetWindowHeight](System/#CP_System_GetWindowHeight)
 
-# CP_Engine_SetNextGameState()
+# CP_Engine_SetNextGameState
 This sets the next state for the program to enter. This will call the shutdown function of the current state if own exists. Calling **CP_Engine_SetNextGameState()** on the same state you are currently in will have no effect, but calling [CP_Engine_SetNextGameStateForced](#CP_Engine_SetNextGameStateForced) will restart the current state.
 
 ## Function
 ```C
-void CP_Engine_SetNextGameState(FunctionPtr init, FunctionPtr update, FunctionPtr shutdown);
+void CP_Engine_SetNextGameState(FunctionPtr init, FunctionPtr update, FunctionPtr exit);
 ```
 
 ### Parameters
 * init (FunctionPtr) - The name of the function called once when the state first begins. This can be NULL if no initialization is needed for your state.
 * update (FunctionPtr) - The name of the function called every frame to update the state.
-* shutdown (FunctionPtr) - The name of the function called when you leave a state. This occurs when you call **CP_Engine_SetNextGameState** or [CP_Engine_SetNextGameStateForced](#CP_Engine_SetNextGameStateForced) to change states. This can be NULL if no cleanup is needed for your state.
+* exit (FunctionPtr) - The name of the function called when you leave a state. This occurs when you call **CP_Engine_SetNextGameState** or [CP_Engine_SetNextGameStateForced](#CP_Engine_SetNextGameStateForced) to change states. This can be NULL if no cleanup is needed for your state.
 
 ### Return
 This function does not return anything.
@@ -175,18 +174,18 @@ int main()
 * [CP_Input_GetMouseX](Input/#CP_Input_GetMouseX)
 * [CP_System_SetWindowSize](System/#CP_System_SetWindowSize)
 
-# CP_Engine_SetNextGameStateForced()
+# CP_Engine_SetNextGameStateForced
 This sets the next state for the program to enter. This will call the shutdown function of the current state if it exists. Calling **CP_Engine_SetNextGameStateForced()** allows you to reset your current game state, while [CP_Engine_SetNextGameState](#CP_Engine_SetNextGameState) with the current game state will not.
 
 ## Function
 ```C
-void CP_Engine_SetNextGameStateForced(FunctionPtr init, FunctionPtr update, FunctionPtr shutdown);
+void CP_Engine_SetNextGameStateForced(FunctionPtr init, FunctionPtr update, FunctionPtr exit);
 ```
 
 ### Parameters
 * init (FunctionPtr) - The name of the function called once when the state first begins. This can be NULL if no initialization is needed for your state.
 * update (FunctionPtr) - The name of the function called every frame to update the state.
-* shutdown (FunctionPtr) - The name of the function called when you leave a state. This occurs when you call [CP_Engine_SetNextGameState](#CP_Engine_SetNextGameState) or **CP_Engine_SetNextGameStateForced()** to change states. This can be NULL if no cleanup is needed for your state.
+* exit (FunctionPtr) - The name of the function called when you leave a state. This occurs when you call [CP_Engine_SetNextGameState](#CP_Engine_SetNextGameState) or **CP_Engine_SetNextGameStateForced()** to change states. This can be NULL if no cleanup is needed for your state.
 
 ### Return
 This function does not return anything.
@@ -236,16 +235,16 @@ int main(void)
 * [CP_Settings_Fill](Settings/#CP_Settings_Fill)
 * [CP_System_GetWindowHeight](System/#CP_System_GetWindowHeight)
 
-# CP_Engine_SetPreUpdateFunction()
+# CP_Engine_SetPreUpdateFunction
 This sets a function which will be called immediately before the current state's update function. This function is independent of the game state: it will continue to be called even if the game state is changed.
 
 ## Function
 ```C
-void CP_Engine_SetPreUpdateFunction(FunctionPtr function);
+void CP_Engine_SetPreUpdateFunction(FunctionPtr preUpdateFunction);
 ```
 
 ### Parameters
-* function (FunctionPtr) - The name of the function to be called before the update.
+* preUpdateFunction (FunctionPtr) - The name of the function to be called before the update.
 
 ### Return
 This function does not return anything.
@@ -267,16 +266,16 @@ void init()
 ## Related
 * [CP_Settings_Fill](Settings/#CP_Settings_Fill)
 
-# CP_Engine_SetPostUpdateFunction()
+# CP_Engine_SetPostUpdateFunction
 This sets a function which will be called immediately after the current state's update function. This function is independent of the game state: it will continue to be called even if the game state is changed.
 
 ## Function
 ```C
-void CP_Engine_SetPostUpdateFunction(FunctionPtr function);
+void CP_Engine_SetPostUpdateFunction(FunctionPtr postUpdateFunction);
 ```
 
 ### Parameters
-* function (FunctionPtr) - The name of the function to be called after the update.
+* postUpdateFunction (FunctionPtr) - The name of the function to be called after the update.
 
 ### Return
 This function does not return anything.

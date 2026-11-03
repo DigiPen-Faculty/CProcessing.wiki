@@ -1,5 +1,9 @@
 This section contains all functions relating to keyboard, mouse, and gamepad input.
 
+Gamepads use GLFW's gamepad support on every platform. Xbox controllers work on Windows, and most other controllers work on Windows, Linux and macOS. Buttons follow the Xbox layout. Gamepad index 0 is the first connected controller, 1 the second, and so on, up to 4.
+
+On macOS, connect Xbox controllers over Bluetooth. On a USB cable, macOS doesn't recognize them as game controllers, so CProcessing can't see them, even though a gamepad test website can (browsers include their own Xbox driver).
+
 # Table Of Contents
 * [CP_Input_KeyTriggered](#CP_Input_KeyTriggered)
 * [CP_Input_KeyReleased](#CP_Input_KeyReleased)
@@ -46,7 +50,7 @@ CP_BOOL CP_Input_KeyTriggered(CP_KEY keyCode);
 ```
 
 ### Parameters
-* keyCode [CP_KEY](Types/#CP_KEY) - The key being checked.
+* keyCode ([CP_KEY](Types/#CP_KEY)) - The key being checked.
 
 ### Return
 * [CP_BOOL](Types/#CP_BOOL) - Will be TRUE if the key was pressed this frame, FALSE otherwise.
@@ -95,7 +99,7 @@ CP_BOOL CP_Input_KeyReleased(CP_KEY keyCode);
 ```
 
 ### Parameters
-* keyCode [CP_KEY](Types/#CP_KEY) - The key being checked.
+* keyCode ([CP_KEY](Types/#CP_KEY)) - The key being checked.
 
 ### Return
 * [CP_BOOL](Types/#CP_BOOL) - Will be TRUE if the key was just released, FALSE otherwise.
@@ -144,7 +148,7 @@ CP_BOOL CP_Input_KeyDown(CP_KEY keyCode);
 ```
 
 ### Parameters
-* keyCode [CP_KEY](Types/#CP_KEY) - The key being checked.
+* keyCode ([CP_KEY](Types/#CP_KEY)) - The key being checked.
 
 ### Return
 * [CP_BOOL](Types/#CP_BOOL) - Will be TRUE if the key is being held down, FALSE otherwise.
@@ -193,7 +197,7 @@ CP_BOOL CP_Input_MouseTriggered(CP_MOUSE button);
 ```
 
 ### Parameters
-* button [CP_MOUSE](Types/#CP_MOUSE) - The mouse button being checked.
+* button ([CP_MOUSE](Types/#CP_MOUSE)) - The mouse button being checked.
 
 ### Return
 * [CP_BOOL](Types/#CP_BOOL) - Will be TRUE when the button was just pressed, FALSE otherwise.
@@ -242,7 +246,7 @@ CP_BOOL CP_Input_MouseReleased(CP_MOUSE button);
 ```
 
 ### Parameters
-* button [CP_MOUSE](Types/#CP_MOUSE) - The mouse button being checked.
+* button ([CP_MOUSE](Types/#CP_MOUSE)) - The mouse button being checked.
 
 ### Return
 * [CP_BOOL](Types/#CP_BOOL) - Will be TRUE if the button was just released, otherwise FALSE.
@@ -291,7 +295,7 @@ CP_BOOL CP_Input_MouseDown(CP_MOUSE button);
 ```
 
 ### Parameters
-* button [CP_MOUSE](Types/#CP_MOUSE) - The mouse button being checked.
+* button ([CP_MOUSE](Types/#CP_MOUSE)) - The mouse button being checked.
 
 ### Return
 * [CP_BOOL](Types/#CP_BOOL) - Will be TRUE when the button is pressed, FALSE otherwise.
@@ -369,7 +373,7 @@ This function returns TRUE if the left mouse button was **released** this frame.
 
 ## Function
 ```C
-CP_Bool CP_Input_MouseClicked(void);
+CP_BOOL CP_Input_MouseClicked(void);
 ```
 
 ### Parameters
@@ -404,7 +408,7 @@ This function returns TRUE if the left mouse button has been double-clicked. Ret
 
 ## Function
 ```C
-CP_Bool CP_Input_MouseDoubleClicked(void);
+CP_BOOL CP_Input_MouseDoubleClicked(void);
 ```
 
 ### Parameters
@@ -439,11 +443,11 @@ This function returns TRUE if the specified mouse button is being held while the
 
 ## Function
 ```C
-CP_Bool CP_Input_MouseDragged(CP_Mouse button);
+CP_BOOL CP_Input_MouseDragged(CP_MOUSE button);
 ```
 
 ### Parameters
-* button [CP_MOUSE](Types/#CP_MOUSE) - The mouse button being checked.
+* button ([CP_MOUSE](Types/#CP_MOUSE)) - The mouse button being checked.
 
 ### Return
 * [CP_BOOL](Types/#CP_BOOL) - Will be TRUE if the specified button is held and moved, FALSE otherwise.
@@ -718,7 +722,7 @@ Returns the current vertical coordinate of the mouse in world space. This means 
 
 ## Function
 ```C
-float CP_Input_GetMouseWorldX(void);
+float CP_Input_GetMouseWorldY(void);
 ```
 
 ### Parameters
@@ -784,12 +788,12 @@ Allows you to specify the index for a specific gamepad to check. This index shou
 
 ## Function
 ```C
-CP_BOOL CP_Input_GamepadTriggeredAdvanced(CP_GAMEPAD button, int gamepadIndex);
+CP_BOOL CP_Input_GamepadTriggeredAdvanced(CP_GAMEPAD button, unsigned gamepadIndex);
 ```
 
 ### Parameters
 * button ([CP_GAMEPAD](Types/#CP_GAMEPAD)) - The enum value corresponding to the button you want to check.
-* gamepadIndex (int) - The index of the gamepad to check.
+* gamepadIndex (unsigned) - The index of the gamepad to check.
 
 ### Return
 * [CP_BOOL](Types/#CP_BOOL) - Will be TRUE when the specified button on the specified gamepad is triggered, FALSE otherwise.
@@ -852,12 +856,12 @@ Allows you to specify the index for a specific gamepad to check. This index shou
 
 ## Function
 ```C
-CP_BOOL CP_Input_GamepadReleasedAdvanced(CP_GAMEPAD button, int gamepadIndex);
+CP_BOOL CP_Input_GamepadReleasedAdvanced(CP_GAMEPAD button, unsigned gamepadIndex);
 ```
 
 ### Parameters
 * button ([CP_GAMEPAD](Types/#CP_GAMEPAD)) - The enum value corresponding to the button you want to check.
-* gamepadIndex (int) - The index of the gamepad to check.
+* gamepadIndex (unsigned) - The index of the gamepad to check.
 
 ### Return
 * [CP_BOOL](Types/#CP_BOOL) - Will be TRUE when the specified button and gamepad is released, FALSE otherwise.
@@ -921,12 +925,12 @@ Allows you to specify the index for a specific gamepad to check. This index shou
 
 ## Function
 ```C
-CP_BOOL CP_Input_GamepadDownAdvanced(CP_GAMEPAD button, int gamepadIndex);
+CP_BOOL CP_Input_GamepadDownAdvanced(CP_GAMEPAD button, unsigned gamepadIndex);
 ```
 
 ### Parameters
 * button ([CP_GAMEPAD](Types/#CP_GAMEPAD)) - The enum value corresponding to the button you want to check.
-* gamepadIndex (int) - The index of the gamepad to check.
+* gamepadIndex (unsigned) - The index of the gamepad to check.
 
 ### Return
 * [CP_BOOL](Types/#CP_BOOL) - Will be TRUE when the specified button and gamepad is held down, FALSE otherwise.
@@ -976,11 +980,11 @@ Allows you to specify the index for a specific gamepad to check. This index shou
 
 ## Function
 ```C
-float CP_Input_GamepadRightTriggerAdvanced(int gamepadIndex);
+float CP_Input_GamepadRightTriggerAdvanced(unsigned gamepadIndex);
 ```
 
 ### Parameters
-* button (int) - The index of the gamepad you want to check.
+* gamepadIndex (unsigned) - The index of the gamepad you want to check.
 
 ### Return
 * float - The value of the right trigger on the specified gamepad.
@@ -1018,11 +1022,11 @@ Allows you to specify the index for a specific gamepad to check. This index shou
 
 ## Function
 ```C
-float CP_Input_GamepadLeftTriggerAdvanced(int gamepadIndex);
+float CP_Input_GamepadLeftTriggerAdvanced(unsigned gamepadIndex);
 ```
 
 ### Parameters
-* button (int) - The index of the gamepad you want to check.
+* gamepadIndex (unsigned) - The index of the gamepad you want to check.
 
 ### Return
 * float - The value of the left trigger on the specified gamepad.
@@ -1060,11 +1064,11 @@ Allows you to specify the index for a specific gamepad to check. This index shou
 
 ## Function
 ```C
-CP_Vector CP_Input_GamepadRightStickAdvanced(int gamepadIndex);
+CP_Vector CP_Input_GamepadRightStickAdvanced(unsigned gamepadIndex);
 ```
 
 ### Parameters
-* button (int) - The index of the gamepad you want to check.
+* gamepadIndex (unsigned) - The index of the gamepad you want to check.
 
 ### Return
 * [CP_Vector](Types/#CP_Vector) - The right stick X and Y values on the specified gamepad.
@@ -1102,11 +1106,11 @@ Allows you to specify the index for a specific gamepad to check. This index shou
 
 ## Function
 ```C
-CP_Vector CP_Input_GamepadLeftStickAdvanced(int gamepadIndex);
+CP_Vector CP_Input_GamepadLeftStickAdvanced(unsigned gamepadIndex);
 ```
 
 ### Parameters
-* button (int) - The index of the gamepad you want to check.
+* gamepadIndex (unsigned) - The index of the gamepad you want to check.
 
 ### Return
 * [CP_Vector](Types/#CP_Vector) - The left stick X and Y values on the specified gamepad.
@@ -1160,11 +1164,11 @@ Returns TRUE if there is a gamepad connected at the specified index, and FALSE i
 
 ## Function
 ```C
-CP_BOOL CP_Input_GamepadConnectedAdvanced(int gamepadIndex);
+CP_BOOL CP_Input_GamepadConnectedAdvanced(unsigned gamepadIndex);
 ```
 
 ### Parameters
-* button (int) - The index of the gamepad you want to check for.
+* gamepadIndex (unsigned) - The index of the gamepad you want to check for.
 
 ### Return
 * [CP_BOOL](Types/#CP_BOOL) - Will be TRUE if there is a gamepad connected at the specified index, FALSE otherwise.

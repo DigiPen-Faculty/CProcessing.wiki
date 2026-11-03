@@ -8,6 +8,7 @@ This section contains all functions relating to CP_Image.
 * [CP_Image_Draw](#CP_Image_Draw)
 * [CP_Image_DrawAdvanced](#CP_Image_DrawAdvanced)
 * [CP_Image_DrawSubImage](#CP_Image_DrawSubImage)
+* [CP_Image_DrawSubImageAdvanced](#CP_Image_DrawSubImageAdvanced)
 * [CP_Image_CreateFromData](#CP_Image_CreateFromData)
 * [CP_Image_Screenshot](#CP_Image_Screenshot)
 * [CP_Image_GetPixelData](#CP_Image_GetPixelData)
@@ -15,6 +16,10 @@ This section contains all functions relating to CP_Image.
 
 # CP_Image_Load
 Load a [CP_Image](Types/#CP_Image) by inputting the file path of the image file as a string (const char*). When finished, the image should be released using [CP_Image_Free](#CP_Image_Free).
+
+PNG, JPEG, BMP and TGA files work, and GIFs load their first frame only. PNGs can have 8 or 16 bits per channel; versions before 3.0 couldn't load 16-bit PNGs.
+
+A relative path, such as "Assets/player.png", is looked for from the current folder, and then next to the program (in 3.0.2 and later). So a game finds its Assets folder whether it's started from Visual Studio, a terminal, or by double-clicking it, which on macOS starts it in the home folder.
 
 ## Function
 ```C
@@ -70,7 +75,7 @@ void CP_Image_Free(CP_Image* img);
 ```
 
 ### Parameters
-* image ([CP_Image](Types/#CP_Image)) - The image that you want to free.
+* img ([CP_Image](Types/#CP_Image)) - The image that you want to free.
 
 ### Return
 This function does not return anything.
@@ -118,7 +123,7 @@ int CP_Image_GetWidth(CP_Image img);
 ```
 
 ### Parameters
-* image ([CP_Image](Types/#CP_Image)) - The image that you want to know the width of.
+* img ([CP_Image](Types/#CP_Image)) - The image that you want to know the width of.
 
 ### Return
 * int - The width of the image in pixels.
@@ -169,7 +174,7 @@ int CP_Image_GetHeight(CP_Image img);
 ```
 
 ### Parameters
-* image ([CP_Image](Types/#CP_Image)) - The image that you want to know the height of.
+* img ([CP_Image](Types/#CP_Image)) - The image that you want to know the height of.
 
 ### Return
 * int - The height of the image in pixels.
@@ -220,7 +225,7 @@ void CP_Image_Draw(CP_Image img, float x, float y, float w, float h, int alpha);
 ```
 
 ### Parameters
-* image ([CP_Image](Types/#CP_Image)) - The image that you want to draw to the screen.
+* img ([CP_Image](Types/#CP_Image)) - The image that you want to draw to the screen.
 * x (float) - The x coordinate of the image in screen coordinates.
 * y (float) - The y coordinate of the image in screen coordinates.
 * w (float) - The width to draw the image in pixels.
@@ -274,7 +279,7 @@ void CP_Image_DrawAdvanced(CP_Image img, float x, float y, float w, float h, int
 ```
 
 ### Parameters
-* image ([CP_Image](Types/#CP_Image)) - The image that you want to draw to the screen.
+* img ([CP_Image](Types/#CP_Image)) - The image that you want to draw to the screen.
 * x (float) - The x coordinate of the image in screen coordinates.
 * y (float) - The y coordinate of the image in screen coordinates.
 * w (float) - The width to draw the image in pixels.
@@ -328,15 +333,15 @@ void CP_Image_DrawSubImage(CP_Image img, float x, float y, float w, float h, flo
 ```
 
 ### Parameters
-* image ([CP_Image](Types/#CP_Image)) - The image that you want to draw to the screen.
+* img ([CP_Image](Types/#CP_Image)) - The image that you want to draw to the screen.
 * x (float) - The x coordinate of the image in screen coordinates.
 * y (float) - The y coordinate of the image in screen coordinates.
 * w (float) - The width to draw the image in pixels.
 * h (float) - The height to draw the image in pixels.
-* s0 (float) - The left most pixel of the sub-image(far left = 0).
-* t0 (float) - The top most pixel of the sub-image (top = 0).
-* s1 (float) - The right most pixel for the sub-image (far right = image width).
-* t0 (float) - The bottom most pixel for the sub-image (bottom = image height).
+* u0 (float) - The left edge of the part of the image to draw, in image pixels (far left = 0).
+* v0 (float) - The top edge of the part of the image to draw, in image pixels (top = 0).
+* u1 (float) - The right edge of the part of the image to draw, in image pixels (far right = image width).
+* v1 (float) - The bottom edge of the part of the image to draw, in image pixels (bottom = image height).
 * alpha (int) - The alpha value to draw the image with (0-255).
 
 ### Return
@@ -381,6 +386,64 @@ void shutdown()
 * [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_System_GetWindowWidth](System/#CP_System_GetWindowWidth)
 * [CP_System_GetWindowHeight](System/#CP_System_GetWindowHeight)
+
+# CP_Image_DrawSubImageAdvanced
+Draws part of a given [CP_Image](Types/#CP_Image) to the screen, like [CP_Image_DrawSubImage](#CP_Image_DrawSubImage), and rotates it.
+
+## Function
+```C
+void CP_Image_DrawSubImageAdvanced(CP_Image img, float x, float y, float w, float h, float u0, float v0, float u1, float v1, int alpha, float degrees);
+```
+
+### Parameters
+* img ([CP_Image](Types/#CP_Image)) - The image that you want to draw to the screen.
+* x (float) - The x coordinate of the image in screen coordinates.
+* y (float) - The y coordinate of the image in screen coordinates.
+* w (float) - The width to draw the image in pixels.
+* h (float) - The height to draw the image in pixels.
+* u0 (float) - The left edge of the part of the image to draw, in image pixels (far left = 0).
+* v0 (float) - The top edge of the part of the image to draw, in image pixels (top = 0).
+* u1 (float) - The right edge of the part of the image to draw, in image pixels (far right = image width).
+* v1 (float) - The bottom edge of the part of the image to draw, in image pixels (bottom = image height).
+* alpha (int) - The alpha value to draw the image with (0-255).
+* degrees (float) - The degrees to rotate the image.
+
+### Return
+This function does not return anything.
+
+## Example
+```C
+CP_Image spriteSheet = NULL;
+float angle = 0.0f;
+
+void init()
+{
+    spriteSheet = CP_Image_Load("./Assets/sprites.png");
+}
+
+void update()
+{
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+
+    // Draw the sprite in the top-left 64x64 corner of the sheet, spinning
+    angle += 90.0f * CP_System_GetDt();
+    CP_Image_DrawSubImageAdvanced(spriteSheet, CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f,
+                                  128, 128, 0, 0, 64, 64, 255, angle);
+}
+
+void shutdown()
+{
+    CP_Image_Free(&spriteSheet);
+}
+```
+
+## Related
+* [CP_Image](Types/#CP_Image)
+* [CP_Image_DrawSubImage](Image/#CP_Image_DrawSubImage)
+* [CP_Image_DrawAdvanced](Image/#CP_Image_DrawAdvanced)
+* [CP_Image_Load](Image/#CP_Image_Load)
+* [CP_Image_Free](Image/#CP_Image_Free)
+* [CP_System_GetDt](System/#CP_System_GetDt)
 
 # CP_Image_CreateFromData
 Creates a [CP_Image](Types/#CP_Image) from the given data.
@@ -439,7 +502,9 @@ void shutdown()
 * [CP_System_GetWindowHeight](System/#CP_System_GetWindowHeight)
 
 # CP_Image_Screenshot
-This function will capture an area of the screen and return it as a [CP_Image](Types/#CP_Image).
+This function will capture an area of the screen and return it as a [CP_Image](Types/#CP_Image). The area is in window coordinates, the same units as drawing, and the image is `w` by `h` pixels.
+
+On high-DPI screens, such as a Retina Mac, the window has more pixels than that, and each pixel of the screenshot is the average of the screen pixels it covers (in 3.0.1 and later).
 
 ## Function
 ```C

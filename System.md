@@ -9,11 +9,14 @@ This section contains all System functions.
 * [CP_System_GetWindowHeight   ](#CP_System_GetWindowHeight)
 * [CP_System_GetDisplayWidth   ](#CP_System_GetDisplayWidth)
 * [CP_System_GetDisplayHeight  ](#CP_System_GetDisplayHeight)
-* [CP_System_GetDisplayRefreshRate](#CP_System_GetDisplayRefreshRate) NEW
+* [CP_System_GetDisplayRefreshRate](#CP_System_GetDisplayRefreshRate)
 * [CP_System_GetWindowHandle   ](#CP_System_GetWindowHandle)
 * [CP_System_SetWindowTitle    ](#CP_System_SetWindowTitle)
-* [CP_System_GetWindowFocus    ](#CP_System_GetWindowFocus) NEW
+* [CP_System_GetWindowFocus    ](#CP_System_GetWindowFocus)
 * [CP_System_ShowCursor        ](#CP_System_ShowCursor)
+* [CP_System_GetCursorVisible  ](#CP_System_GetCursorVisible)
+* [CP_System_ShowConsole       ](#CP_System_ShowConsole)
+* [CP_System_GetConsoleVisible ](#CP_System_GetConsoleVisible)
 * [CP_System_GetFrameCount     ](#CP_System_GetFrameCount)
 * [CP_System_GetFrameRate      ](#CP_System_GetFrameRate)
 * [CP_System_SetFrameRate      ](#CP_System_SetFrameRate)
@@ -80,7 +83,7 @@ void init()
 ## Related
 
 # CP_System_Fullscreen
-This function sets the window to fullscreen. It will automatically sets the window's pixel width and height to the monitor's width and height. Use [CP_System_FullscreenAdvanced](#CP_System_FullscreenAdvanced) to specify a pixel width and height for the fullscreen window.
+This function sets the window to fullscreen. It automatically sets the window's width and height to the monitor's width and height. With more than one monitor, the window goes fullscreen on the monitor it is on (in 3.0.2 and later; before that, always on the primary monitor). Use [CP_System_FullscreenAdvanced](#CP_System_FullscreenAdvanced) to specify a pixel width and height for the fullscreen window.
 
 ## Function
 ```C
@@ -169,7 +172,9 @@ void update()
 * [CP_System_GetWindowHeight](System/#CP_System_GetWindowHeight)
 
 # CP_System_GetWindowWidth
-Gets the display width of the window excluding the window frame. This is the width of the canvas you are drawing to.
+Gets the width of the window's drawing area, excluding the window frame. It is in the same units as drawing and the mouse position, so `CP_System_GetWindowWidth() / 2.0f` is the middle of the window.
+
+On high-DPI screens, such as a Retina Mac, the window has more pixels than that. Before version 3.0.1, this function returned the pixel count there instead, twice the drawing size on a Retina Mac.
 
 ## Function
 ```C
@@ -189,7 +194,7 @@ void update()
     // Clear the background to a blue color
     CP_Graphics_ClearBackground(CP_Color_Create(20, 200, 255, 255));
 
-    // Draw a rectangle at the mouse position
+    // Draw a rectangle in the middle of the window
     CP_Graphics_DrawRect(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f, 25.0f, 25.0f);
 }
 ```
@@ -201,7 +206,9 @@ void update()
 * [CP_System_GetWindowHeight](System/#CP_System_GetWindowHeight)
 
 # CP_System_GetWindowHeight
-Gets the display height of the window excluding the window frame. This is the height of the canvas you are drawing to.
+Gets the height of the window's drawing area, excluding the window frame. It is in the same units as drawing and the mouse position, so `CP_System_GetWindowHeight() / 2.0f` is the middle of the window.
+
+On high-DPI screens, such as a Retina Mac, the window has more pixels than that. Before version 3.0.1, this function returned the pixel count there instead, twice the drawing size on a Retina Mac.
 
 ## Function
 ```C
@@ -221,7 +228,7 @@ void update()
     // Clear the background to a blue color
     CP_Graphics_ClearBackground(CP_Color_Create(20, 200, 255, 255));
 
-    // Draw a rectangle at the mouse position
+    // Draw a rectangle in the middle of the window
     CP_Graphics_DrawRect(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f, 25.0f, 25.0f);
 }
 ```
@@ -233,7 +240,7 @@ void update()
 * [CP_System_GetWindowWidth](System/#CP_System_GetWindowWidth)
 
 # CP_System_GetDisplayWidth
-Gets the width of the user's monitor in pixels.
+Gets the width of the monitor the window is on, in the same units as [CP_System_GetWindowWidth](#CP_System_GetWindowWidth). With more than one monitor, that is the monitor with most of the window on it (in 3.0.2 and later; before that, always the primary monitor).
 
 ## Function
 ```C
@@ -260,7 +267,7 @@ void init()
 * [CP_System_GetDisplayHeight](System/#CP_System_GetDisplayHeight)
 
 # CP_System_GetDisplayHeight
-Gets the height of the user's monitor in pixels.
+Gets the height of the monitor the window is on, in the same units as [CP_System_GetWindowHeight](#CP_System_GetWindowHeight). With more than one monitor, that is the monitor with most of the window on it (in 3.0.2 and later; before that, always the primary monitor).
 
 ## Function
 ```C
@@ -287,7 +294,7 @@ void init()
 * [CP_System_GetDisplayWidth](System/#CP_System_GetDisplayWidth)
 
 # CP_System_GetDisplayRefreshRate
-Gets the refresh rate of the user's monitor in Hz.
+Gets the refresh rate of the monitor the window is on, in Hz (in 3.0.2 and later; before that, the primary monitor's). It returns 0 before [CP_Engine_Run](Engine/#CP_Engine_Run).
 
 ## Function
 ```C
@@ -316,21 +323,41 @@ void init()
 * [CP_System_GetDisplayHeight](System/#CP_System_GetDisplayHeight)
 
 # CP_System_GetWindowHandle
-Returns the window handle (HWND) of the program running. See https://docs.microsoft.com/en-us/windows/win32/apiindex/windows-api-list for windows.h documentation and examples.
+Returns the operating system's handle for the program's window, for use with that platform's own APIs. Most programs never need it.
+
+The handle is returned as a `CP_WindowHandle`, which is a `void*`. Cast it to the platform's type:
+* Windows - `HWND` (include `<windows.h>` yourself; `cprocessing.h` doesn't include it)
+* macOS - `NSWindow*`
+* Linux - the X11 `Window` id, or `NULL` under Wayland
+
+Before version 3.0 this function returned an `HWND`.
 
 ## Function
 ```C
-HWND CP_System_GetWindowHandle(void);
+CP_WindowHandle CP_System_GetWindowHandle(void);
 ```
 
 ### Parameters
 This function has no parameters.
 
 ### Return
-* HWND - Windows type that represents the handle to the window.
+* CP_WindowHandle (void*) - The native window handle, or NULL if there is none (before CP_Engine_Run, or under Wayland).
+
+## Example
+```C
+#include <windows.h>
+#include "cprocessing.h"
+
+void init()
+{
+    // Flash the window's taskbar button (Windows only)
+    HWND hwnd = (HWND)CP_System_GetWindowHandle();
+    FlashWindow(hwnd, TRUE);
+}
+```
 
 # CP_System_SetWindowTitle
-Sets the title of the running program.
+Sets the title of the running program. It can be called before [CP_Engine_Run](Engine/#CP_Engine_Run); the title is used when the window opens.
 
 ## Function
 ```C
@@ -349,7 +376,7 @@ void update()
 {
     // Set the window title to the number of frames that have passed.
     char buffer[256] = { 0 };
-    sprintf_s(buffer, 256, "%d frames have passed", frameCount);
+    snprintf(buffer, sizeof(buffer), "%u frames have passed", CP_System_GetFrameCount());
     CP_System_SetWindowTitle(buffer);
 }
 ```
@@ -381,7 +408,7 @@ void update()
 ```
 
 # CP_System_ShowCursor
-This function sets whether the cursor is visible or not. Typically, it is used in the init function.
+This function sets whether the cursor is visible or not. Typically, it is used in the init function. It can be called before [CP_Engine_Run](Engine/#CP_Engine_Run); the setting is applied when the window opens. Use [CP_System_GetCursorVisible](#CP_System_GetCursorVisible) to check the current setting.
 
 ## Function
 ```C
@@ -421,23 +448,138 @@ void update()
 
 ## Related
 * [CP_System_Fullscreen](System/#CP_System_Fullscreen)
+* [CP_System_GetCursorVisible](System/#CP_System_GetCursorVisible)
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 
-# CP_System_GetFrameCount
-Returns the current frame count. The frame count starts at 0 when the program launches and increments every frame until the program ends.
-
-Note: the frame count can't be set by the user and isn't reset when changing game states.
+# CP_System_GetCursorVisible
+Returns whether the mouse cursor is set to be visible, as last set by [CP_System_ShowCursor](#CP_System_ShowCursor). The cursor is visible by default.
 
 ## Function
 ```C
-int CP_System_GetFrameCount();
+CP_BOOL CP_System_GetCursorVisible(void);
 ```
 
 ### Parameters
 This function has no parameters.
 
 ### Return
-* int - The current frame count.
+* CP_BOOL - TRUE if the cursor is visible, FALSE if it is hidden.
+
+## Example
+```C
+void update()
+{
+    // Toggle the cursor when H is pressed
+    if (CP_Input_KeyTriggered(KEY_H))
+    {
+        CP_System_ShowCursor(!CP_System_GetCursorVisible());
+    }
+}
+```
+
+## Related
+* [CP_System_ShowCursor](System/#CP_System_ShowCursor)
+* [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
+
+# CP_System_ShowConsole
+Shows or hides a console where `printf` output appears, for printf debugging.
+
+On Windows, a CProcessing program normally starts without a console. The first time the console is shown, the program uses the terminal it was started from, or else opens a console window. Hiding the console only hides it; output printed while it is hidden is still there when it is shown again. The console window has no close button, because closing it would end the whole program. A terminal the program was started from is never hidden.
+
+On Linux and macOS, `printf` output goes to the terminal the program was started from. There is no console window to open, so run the program from a terminal to see its output.
+
+On every platform, showing the console makes each `printf` appear immediately, so output isn't lost if the program crashes right after printing.
+
+It can be called at any time, including in main before [CP_Engine_Run](Engine/#CP_Engine_Run).
+
+## Function
+```C
+void CP_System_ShowConsole(CP_BOOL show);
+```
+
+### Parameters
+* show (CP_BOOL) - TRUE to show the console, FALSE to hide it.
+
+### Return
+This function does not return anything.
+
+## Example
+```C
+#include <stdio.h>
+#include "cprocessing.h"
+
+void game_update(void)
+{
+    if (CP_Input_MouseClicked())
+    {
+        printf("Clicked at %.0f, %.0f\n", CP_Input_GetMouseX(), CP_Input_GetMouseY());
+    }
+
+    // C shows or hides the console
+    if (CP_Input_KeyTriggered(KEY_C))
+    {
+        CP_System_ShowConsole(!CP_System_GetConsoleVisible());
+    }
+}
+
+int main(void)
+{
+    CP_System_ShowConsole(TRUE);
+    CP_Engine_SetNextGameState(NULL, game_update, NULL);
+    CP_Engine_Run();
+    return 0;
+}
+```
+
+## Related
+* [CP_System_GetConsoleVisible](System/#CP_System_GetConsoleVisible)
+
+# CP_System_GetConsoleVisible
+Returns whether a console showing the program's output is visible.
+
+On Windows this is TRUE while a console is shown, and FALSE before the first CP_System_ShowConsole(TRUE) or after the console is hidden. On Linux and macOS it is TRUE when the program's output goes to a terminal.
+
+## Function
+```C
+CP_BOOL CP_System_GetConsoleVisible(void);
+```
+
+### Parameters
+This function has no parameters.
+
+### Return
+* CP_BOOL - TRUE if the console is visible, FALSE otherwise.
+
+## Example
+```C
+void update()
+{
+    // Toggle the console when C is pressed
+    if (CP_Input_KeyTriggered(KEY_C))
+    {
+        CP_System_ShowConsole(!CP_System_GetConsoleVisible());
+    }
+}
+```
+
+## Related
+* [CP_System_ShowConsole](System/#CP_System_ShowConsole)
+
+# CP_System_GetFrameCount
+Returns the current frame count. The frame count is 1 during the first frame and goes up by one every frame until the program ends.
+
+Note: the frame count can't be set by the user and isn't reset when changing game states.
+
+## Function
+```C
+unsigned CP_System_GetFrameCount(void);
+```
+
+### Parameters
+This function has no parameters.
+
+### Return
+* unsigned - The current frame count.
 
 ## Example
 ```C
@@ -452,7 +594,7 @@ void update(void)
     int currentFrameCount = CP_System_GetFrameCount();
 
     char buffer[16] = { 0 };
-    sprintf_s(buffer, _countof(buffer), "%i", currentFrameCount);
+    snprintf(buffer, sizeof(buffer), "%i", currentFrameCount);
     CP_Font_DrawText(buffer, 200, 200);
 }
 ```
@@ -491,7 +633,7 @@ void update(void)
     float currentFrameRate = CP_System_GetFrameRate();
 
     char buffer[16] = { 0 };
-    sprintf_s(buffer, _countof(buffer), "%.1f", currentFrameRate );
+    snprintf(buffer, sizeof(buffer), "%.1f", currentFrameRate );
     CP_Font_DrawText(buffer, 200, 200);
 }
 ```
@@ -511,11 +653,11 @@ The internal frame rate controller manages when each update call happens. If the
 
 ## Function
 ```C
-void CP_System_SetFrameRate(float fps)
+void CP_System_SetFrameRate(float fps);
 ```
 
 ### Parameters
-* fps - the target application update speed in frames per second.
+* fps (float) - The target application update speed in frames per second.
 
 ### Return
 This function does not return anything.
@@ -542,7 +684,7 @@ void update(void)
     int currentFrameCount = CP_System_GetFrameCount();
 
     char buffer[16] = { 0 };
-    sprintf_s(buffer, _countof(buffer), "%i", currentFrameCount);
+    snprintf(buffer, sizeof(buffer), "%i", currentFrameCount);
     CP_Font_DrawText(buffer, 200, 200);
 }
 ```
@@ -591,7 +733,7 @@ void update(void)
     totalElapsedTime += currentElapsedTime;
 
     char buffer[16] = { 0 };
-    sprintf_s(buffer, _countof(buffer), "%.2f", totalElapsedTime);
+    snprintf(buffer, sizeof(buffer), "%.2f", totalElapsedTime);
     CP_Font_DrawText(buffer, 200, 200);
 }
 ```
@@ -639,7 +781,7 @@ void update(void)
     float totalMillis = CP_System_GetMillis();
 
     char buffer[16] = { 0 };
-    sprintf_s(buffer, _countof(buffer), "%.1f", totalMillis);
+    snprintf(buffer, sizeof(buffer), "%.1f", totalMillis);
     CP_Font_DrawText(buffer, 200, 200);
 }
 ```
@@ -687,7 +829,7 @@ void update(void)
     float totalSeconds = CP_System_GetSeconds();
 
     char buffer[16] = { 0 };
-    sprintf_s(buffer, _countof(buffer), "%.2f", totalSeconds);
+    snprintf(buffer, sizeof(buffer), "%.2f", totalSeconds);
     CP_Font_DrawText(buffer, 200, 200);
 }
 ```

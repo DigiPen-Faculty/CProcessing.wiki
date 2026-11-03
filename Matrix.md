@@ -54,7 +54,7 @@ Creates a [CP_Matrix](Types/#CP_Matrix) which is a 3x3 identity matrix.
 
 ## Function
 ```C
-CP_Matrix CP_Matrix_Identity();
+CP_Matrix CP_Matrix_Identity(void);
 ```
 
 ### Parameters
@@ -83,13 +83,13 @@ Creates a [CP_Matrix](Types/#CP_Matrix) by inputting each column of the matrix f
 
 ## Function
 ```C
-CP_Matrix CP_Matrix_FromVector(CP_Vector col0, CP_Vector col1, CP_Vector col2);
+CP_Matrix CP_Matrix_FromVector(CP_Vector col1, CP_Vector col2, CP_Vector col3);
 ```
 
 ### Parameters
-* col0 ([CP_Vector](Types/#CP_Vector)) - The first column in the matrix.
-* col1 ([CP_Vector](Types/#CP_Vector)) - The second column in the matrix.
-* col2 ([CP_Vector](Types/#CP_Vector)) - The third column in the matrix.
+* col1 ([CP_Vector](Types/#CP_Vector)) - The first column in the matrix.
+* col2 ([CP_Vector](Types/#CP_Vector)) - The second column in the matrix.
+* col3 ([CP_Vector](Types/#CP_Vector)) - The third column in the matrix.
 
 ### Return
 * [CP_Matrix](Types/#CP_Matrix) - A 3x3 [CP_Matrix](Types/#CP_Matrix) with the given columns.
@@ -143,11 +143,11 @@ Creates a translation [CP_Matrix](Types/#CP_Matrix) using the given [CP_Vector](
 
 ## Function
 ```C
-CP_Matrix CP_Matrix_Translate(CP_Vector translation);
+CP_Matrix CP_Matrix_Translate(CP_Vector offset);
 ```
 
 ### Parameters
-* translation ([CP_Vector](Types/#CP_Vector)) - The x and y translation that you want the matrix to hold.
+* offset ([CP_Vector](Types/#CP_Vector)) - The x and y translation that you want the matrix to hold.
 
 ### Return
 * [CP_Matrix](Types/#CP_Matrix) - A translation matrix using the given values.
@@ -219,11 +219,11 @@ Creates a [CP_Matrix](Types/#CP_Matrix) that is the transposition of the given [
 
 ## Function
 ```C
-CP_Matrix CP_Matrix_Transpose(CP_Matrix matrix);
+CP_Matrix CP_Matrix_Transpose(CP_Matrix original);
 ```
 
 ### Parameters
-* matrix ([CP_Matrix](Types/#CP_Matrix)) - The matrix you want to transpose.
+* original ([CP_Matrix](Types/#CP_Matrix)) - The matrix you want to transpose.
 
 ### Return
 * [CP_Matrix](Types/#CP_Matrix) - The transposition of the given matrix.
@@ -246,11 +246,11 @@ Creates a [CP_Matrix](Types/#CP_Matrix) that is the inverse of the given [CP_Mat
 
 ## Function
 ```C
-CP_Matrix CP_Matrix_Inverse(CP_Matrix matrix);
+CP_Matrix CP_Matrix_Inverse(CP_Matrix original);
 ```
 
 ### Parameters
-* matrix ([CP_Matrix](Types/#CP_Matrix)) - The matrix you want to inverse.
+* original ([CP_Matrix](Types/#CP_Matrix)) - The matrix you want to inverse.
 
 ### Return
 * [CP_Matrix](Types/#CP_Matrix) - The inverse of the given matrix.
@@ -273,15 +273,15 @@ Creates a new [CP_Matrix](Types/#CP_Matrix) that is the result of multiplying th
 
 ## Function
 ```C
-CP_Matrix CP_Matrix_Multiply(CP_Matrix mat1, CP_Matrix mat2);
+CP_Matrix CP_Matrix_Multiply(CP_Matrix a, CP_Matrix b);
 ```
 
 ### Parameters
-* mat1 ([CP_Matrix](Types/#CP_Matrix)) - The matrix on the left of the multiplication.
-* mat2 ([CP_Matrix](Types/#CP_Matrix)) - The matrix on the right side of the multiplication.
+* a ([CP_Matrix](Types/#CP_Matrix)) - The matrix on the left of the multiplication.
+* b ([CP_Matrix](Types/#CP_Matrix)) - The matrix on the right side of the multiplication.
 
 ### Return
-* [CP_Matrix](Types/#CP_Matrix) - The result of mat1 * mat2.
+* [CP_Matrix](Types/#CP_Matrix) - The result of a * b.
 
 ## Example
 ```C

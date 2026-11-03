@@ -12,36 +12,37 @@ This section contains all Random functions.
 * [CP_Random_NoiseSeed](#CP_Random_NoiseSeed)
 
 # CP_Random_GetBool
-Returns a random TRUE or FALSE [CP_Bool](Types/#CP_Bool).
+Returns a random TRUE or FALSE [CP_BOOL](Types/#CP_BOOL).
 
 ## Function
 ```C
-CP_Bool CP_Random_GetBool();
+CP_BOOL CP_Random_GetBool(void);
 ```
 
 ### Parameters
 This function has no parameters
 
 ### Return
-* [CP_Bool](Types/#CP_Bool) - Will be randomly TRUE or FALSE.
+* [CP_BOOL](Types/#CP_BOOL) - Will be randomly TRUE or FALSE.
 
 ## Example
 ```C
 void update()
 {
-    CP_Bool bool = CP_Random_GetBool();
+    // flip a coin
+    CP_BOOL heads = CP_Random_GetBool();
 }
 ```
 
 ## Related
-* [CP_Bool](Types/#CP_Bool)
+* [CP_BOOL](Types/#CP_BOOL)
 
 # CP_Random_GetInt
 Returns a random unsigned integer. The returned value will be between 0 and the maximum unsigned int value.
 
 ## Function
 ```C
-unsigned int CP_Random_GetInt();
+unsigned int CP_Random_GetInt(void);
 ```
 
 ### Parameters
@@ -66,12 +67,12 @@ Returns a random integer equal to or between the two given values.
 
 ## Function
 ```C
-int CP_Random_RangeInt(int lowerbound, int higherbound);
+unsigned int CP_Random_RangeInt(unsigned int lowerBound, unsigned int upperBound);
 ```
 
 ### Parameters
-* lowerbound (unsigned int) - The minimum value of the random number.
-* higherbound (unsigned int) - The maximum value of the random number.
+* lowerBound (unsigned int) - The minimum value of the random number.
+* upperBound (unsigned int) - The maximum value of the random number.
 
 ### Return
 * unsigned int - A randomly valued unsigned int equal to or between the given bounds.
@@ -92,7 +93,7 @@ Returns a random float value from 0.0 to 1.0.
 
 ## Function
 ```C
-float CP_Random_GetFloat();
+float CP_Random_GetFloat(void);
 ```
 
 ### Parameters
@@ -118,12 +119,12 @@ Returns a random float equal to or between the two given values.
 
 ## Function
 ```C
-float CP_Random_RangeFloat(float lowerbound, float higherbound);
+float CP_Random_RangeFloat(float lowerBound, float upperBound);
 ```
 
 ### Parameters
-* lowerbound (float) - The minimum value of the random number.
-* higherbound (float) - The maximum value of the random number
+* lowerBound (float) - The minimum value of the random number.
+* upperBound (float) - The maximum value of the random number
 
 ### Return
 * float - A randomly valued float equal to or between the given bounds.

@@ -14,9 +14,8 @@ This section contains all functions relating to CP_Vector.
 * [CP_Vector_DotProduct](#CP_Vector_DotProduct)
 * [CP_Vector_CrossProduct](#CP_Vector_CrossProduct)
 * [CP_Vector_Angle](#CP_Vector_Angle)
-* [CP_Vector_AngleCW](#CP_Vector_AngleCW) NEW
-* [CP_Vector_AngleCCW](#CP_Vector_AngleCCW) NEW
-
+* [CP_Vector_AngleCW](#CP_Vector_AngleCW)
+* [CP_Vector_AngleCCW](#CP_Vector_AngleCCW)
 # CP_Vector_Set
 Manually create a [CP_Vector](Types/#CP_Vector) by inputting its two values.
 
@@ -48,7 +47,7 @@ Creates a [CP_Vector](Types/#CP_Vector) with both values being 0.
 
 ## Function
 ```C
-CP_Vector CP_Vector_Zero();
+CP_Vector CP_Vector_Zero(void);
 ```
 
 ### Parameters
@@ -74,11 +73,11 @@ Returns a vector with the negated values of a given CP_Vector
 
 ## Function
 ```C
-CP_Vector CP_Vector_Negate(CP_Vector v);
+CP_Vector CP_Vector_Negate(CP_Vector vec);
 ```
 
 ### Parameters
-* v ([CP_Vector](Types/#CP_Vector)) - The vector to negate the value in.
+* vec ([CP_Vector](Types/#CP_Vector)) - The vector to negate the value in.
 
 ### Return
 * [CP_Vector](Types/#CP_Vector) - A vector with the negated values.
@@ -159,11 +158,11 @@ Returns a new [CP_Vector](Types/#CP_Vector) that has the values of the given [CP
 
 ## Function
 ```C
-CP_Vector CP_Vector_Scale(CP_Vector a, float scale);
+CP_Vector CP_Vector_Scale(CP_Vector vec, float scale);
 ```
 
 ### Parameters
-* a ([CP_Vector](Types/#CP_Vector)) - The vector to scale.
+* vec ([CP_Vector](Types/#CP_Vector)) - The vector to scale.
 * scale (float) - The value to scale the vector by.
 
 ### Return
@@ -214,11 +213,11 @@ Creates a [CP_Vector](Types/#CP_Vector) by multiplying the given [CP_Vector](Typ
 
 ## Function
 ```C
-CP_Vector CP_Vector_MatrixMultiply(CP_Matrix matrix, CP_Vector vec);
+CP_Vector CP_Vector_MatrixMultiply(CP_Matrix mat, CP_Vector vec);
 ```
 
 ### Parameters
-* matrix ([CP_Matrix](Types/#CP_Matrix)) - The matrix to use in the multiplication.
+* mat ([CP_Matrix](Types/#CP_Matrix)) - The matrix to use in the multiplication.
 * vec ([CP_Vector](Types/#CP_Vector)) - The vector to use in the multiplication.
 
 ### Return

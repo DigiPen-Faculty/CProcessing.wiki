@@ -23,11 +23,11 @@ This function clears anything previously drawn to the screen and sets the entire
 
 ## Function
 ```C
-void CP_Graphics_ClearBackground(CP_Color color);
+void CP_Graphics_ClearBackground(CP_Color c);
 ```
 
 ### Parameters
-* color ([CP_Color](Types/#CP_Color)) - The color that will be used to clear the screen.
+* c ([CP_Color](Types/#CP_Color)) - The color that will be used to clear the screen.
 
 ### Return
 This function does not return anything.
@@ -153,7 +153,7 @@ void CP_Graphics_DrawLineAdvanced(float x1, float y1, float x2, float y2, float 
 * x1 (float) - The horizontal position of the start of the line.
 * y1 (float) - The vertical position of the start of the line.
 * x2 (float) - The horizontal position of the end of the line.
-* y1 (float) - The vertical position of the end of the line.
+* y2 (float) - The vertical position of the end of the line.
 * degrees (float) - The rotation in degrees.
 
 ### Return
