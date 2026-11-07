@@ -15,6 +15,8 @@ This section contains all System functions.
 * [CP_System_GetWindowFocus    ](#CP_System_GetWindowFocus)
 * [CP_System_ShowCursor        ](#CP_System_ShowCursor)
 * [CP_System_GetCursorVisible  ](#CP_System_GetCursorVisible)
+* [CP_System_SetCursorMode     ](#CP_System_SetCursorMode)
+* [CP_System_GetCursorMode     ](#CP_System_GetCursorMode)
 * [CP_System_ShowConsole       ](#CP_System_ShowConsole)
 * [CP_System_GetConsoleVisible ](#CP_System_GetConsoleVisible)
 * [CP_System_GetFrameCount     ](#CP_System_GetFrameCount)
@@ -410,6 +412,8 @@ void update()
 # CP_System_ShowCursor
 This function sets whether the cursor is visible or not. Typically, it is used in the init function. It can be called before [CP_Engine_Run](Engine/#CP_Engine_Run); the setting is applied when the window opens. Use [CP_System_GetCursorVisible](#CP_System_GetCursorVisible) to check the current setting.
 
+Showing the cursor sets the normal [cursor mode](#CP_System_SetCursorMode) and hiding it sets the hidden mode, so showing it also releases a captured or disabled cursor. To keep the cursor in the window, or for mouse look, see [CP_System_SetCursorMode](#CP_System_SetCursorMode).
+
 ## Function
 ```C
 void CP_System_ShowCursor(CP_BOOL show);
@@ -449,10 +453,11 @@ void update()
 ## Related
 * [CP_System_Fullscreen](System/#CP_System_Fullscreen)
 * [CP_System_GetCursorVisible](System/#CP_System_GetCursorVisible)
+* [CP_System_SetCursorMode](System/#CP_System_SetCursorMode)
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 
 # CP_System_GetCursorVisible
-Returns whether the mouse cursor is set to be visible, as last set by [CP_System_ShowCursor](#CP_System_ShowCursor). The cursor is visible by default.
+Returns whether the mouse cursor is set to be visible, as last set by [CP_System_ShowCursor](#CP_System_ShowCursor) or [CP_System_SetCursorMode](#CP_System_SetCursorMode). The cursor is visible by default. It is visible in the normal and captured cursor modes, and hidden in the hidden and disabled modes.
 
 ## Function
 ```C
@@ -479,6 +484,96 @@ void update()
 
 ## Related
 * [CP_System_ShowCursor](System/#CP_System_ShowCursor)
+* [CP_System_GetCursorMode](System/#CP_System_GetCursorMode)
+* [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
+
+# CP_System_SetCursorMode
+Sets how the mouse cursor behaves over the window. Added in version 3.1.
+
+* CP_CURSOR_NORMAL - The default: the cursor is visible and free to leave the window.
+* CP_CURSOR_HIDDEN - The cursor is hidden while it is over the window, the same as `CP_System_ShowCursor(FALSE)`.
+* CP_CURSOR_CAPTURED - The cursor is visible and kept inside the window. On macOS the cursor isn't kept in the window yet, because GLFW doesn't support it there; it acts like CP_CURSOR_NORMAL.
+* CP_CURSOR_DISABLED - The cursor is hidden and its movement is unlimited, for mouse look in first-person games. Use [CP_Input_GetMouseDeltaX](Input/#CP_Input_GetMouseDeltaX) and [CP_Input_GetMouseDeltaY](Input/#CP_Input_GetMouseDeltaY): the mouse position keeps going past the edges of the window. Where the computer supports it, the movement comes without the operating system's mouse acceleration.
+
+When the window loses focus, for example with Alt+Tab or Cmd+Tab, a captured or disabled cursor is released, and the mode comes back when the window has focus again.
+
+It can be called before [CP_Engine_Run](Engine/#CP_Engine_Run); the mode is applied when the window opens.
+
+## Function
+```C
+void CP_System_SetCursorMode(CP_CURSOR_MODE mode);
+```
+
+### Parameters
+* mode ([CP_CURSOR_MODE](Types/#CP_CURSOR_MODE)) - How the cursor behaves, one of the four modes above.
+
+### Return
+This function does not return anything.
+
+## Example
+```C
+float cameraAngle = 0.0f;
+
+void init()
+{
+    // Hide the cursor and let the mouse turn the camera
+    CP_System_SetCursorMode(CP_CURSOR_DISABLED);
+}
+
+void update()
+{
+    // Turn the camera by how far the mouse moved this frame
+    cameraAngle += CP_Input_GetMouseDeltaX() * 0.25f;
+
+    // P gives the cursor back, for a pause menu
+    if (CP_Input_KeyTriggered(KEY_P))
+    {
+        CP_System_SetCursorMode(CP_CURSOR_NORMAL);
+    }
+}
+```
+
+## Related
+* [CP_System_GetCursorMode](System/#CP_System_GetCursorMode)
+* [CP_System_ShowCursor](System/#CP_System_ShowCursor)
+* [CP_Input_GetMouseDeltaX](Input/#CP_Input_GetMouseDeltaX)
+* [CP_CURSOR_MODE](Types/#CP_CURSOR_MODE)
+
+# CP_System_GetCursorMode
+Returns the cursor mode last set by [CP_System_SetCursorMode](#CP_System_SetCursorMode) or [CP_System_ShowCursor](#CP_System_ShowCursor). The mode is CP_CURSOR_NORMAL by default. On macOS it returns CP_CURSOR_CAPTURED after that mode is set, even though the cursor isn't kept in the window there. Added in version 3.1.
+
+## Function
+```C
+CP_CURSOR_MODE CP_System_GetCursorMode(void);
+```
+
+### Parameters
+This function has no parameters.
+
+### Return
+* [CP_CURSOR_MODE](Types/#CP_CURSOR_MODE) - The current cursor mode.
+
+## Example
+```C
+void update()
+{
+    // Tab switches between mouse look and a normal cursor
+    if (CP_Input_KeyTriggered(KEY_TAB))
+    {
+        if (CP_System_GetCursorMode() == CP_CURSOR_DISABLED)
+        {
+            CP_System_SetCursorMode(CP_CURSOR_NORMAL);
+        }
+        else
+        {
+            CP_System_SetCursorMode(CP_CURSOR_DISABLED);
+        }
+    }
+}
+```
+
+## Related
+* [CP_System_SetCursorMode](System/#CP_System_SetCursorMode)
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 
 # CP_System_ShowConsole

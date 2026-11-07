@@ -22,6 +22,7 @@ This section contains all C_Processing types declared in cprocessing_common.h
 * [CP_MOUSE](#CP_MOUSE)
 * [CP_GAMEPAD](#CP_GAMEPAD)
 * [CP_MAX_GAMEPADS](#CP_MAX_GAMEPADS)
+* [CP_CURSOR_MODE](#CP_CURSOR_MODE)
 
 # CP_BOOL
 A TRUE (1) or FALSE (0) type.
@@ -423,3 +424,16 @@ An Enum to check gamepad operations.
 
 # CP_MAX_GAMEPADS
 An int indicating the max number of gamepads, the current max is 4.
+
+# CP_CURSOR_MODE
+How the mouse cursor behaves over the window. CP_CURSOR_NORMAL is the default. Added in version 3.1.
+
+## Valid Enums
+* CP_CURSOR_NORMAL - Visible and free to leave the window
+* CP_CURSOR_HIDDEN - Hidden while over the window
+* CP_CURSOR_CAPTURED - Visible and kept inside the window (not on macOS yet)
+* CP_CURSOR_DISABLED - Hidden, with unlimited movement for mouse look
+
+## Related
+* [CP_System_SetCursorMode](System/#CP_System_SetCursorMode)
+* [CP_System_GetCursorMode](System/#CP_System_GetCursorMode)
