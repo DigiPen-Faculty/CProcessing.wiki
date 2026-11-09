@@ -79,16 +79,22 @@ This function does not return anything.
 ```C
 void game_update(void)
 {
-    // Do not fill the shape
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+
+    // Only the outline: the background shows through the middle
     CP_Settings_NoFill();
 
-    // Draw a rectangle at the cursor position
-    CP_Graphics_DrawRect(mouseX, mouseY, 10.0f, 10.0f);
+    // Draw a rectangle at the mouse position
+    CP_Graphics_DrawRect(CP_Input_GetMouseX(), CP_Input_GetMouseY(), 100.0f, 60.0f);
 }
 ```
 
 ## Related
+* [CP_Settings_Fill](Settings/#CP_Settings_Fill)
 * [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
+* [CP_Input_GetMouseX](Input/#CP_Input_GetMouseX)
+* [CP_Input_GetMouseY](Input/#CP_Input_GetMouseY)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 
 # CP_Settings_Stroke
 This function sets the color of the stroke for subsequently drawn shapes. The stroke color starts as black.
@@ -460,30 +466,40 @@ This function does not return anything.
 
 ## Example
 ```C
-CP_Image justin_face;
+CP_Image logo = NULL;
+float rotation = 0.0f;
 
 void game_init(void)
 {
-    justin_face = CP_Image_Load("./Assets/justin1.png");
+    // The DigiPen logo from the template's Assets folder
+    logo = CP_Image_Load("Assets/DigiPen_RED.png");
+
+    // Position images by their top left corner, instead of their center
     CP_Settings_ImageMode(CP_POSITION_CORNER);
 }
 
-float rotation = 0;
 void game_update(void)
 {
+    // The logo hangs from the mouse and turns around its top left corner
+    rotation += 45.0f * CP_System_GetDt();
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
-    CP_Image_DrawAdvanced(justin_face, CP_Input_GetMouseX(), CP_Input_GetMouseY(), 100, 150, 255, rotation);
-    rotation++;
+    CP_Image_DrawAdvanced(logo, CP_Input_GetMouseX(), CP_Input_GetMouseY(), 257.0f, 62.0f, 255, rotation);
+}
+
+void game_exit(void)
+{
+    CP_Image_Free(&logo);
 }
 ```
 
 ## Related
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
-* [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Image_Load](Image/#CP_Image_Load)
 * [CP_Image_DrawAdvanced](Image/#CP_Image_DrawAdvanced)
+* [CP_Image_Free](Image/#CP_Image_Free)
+* [CP_System_GetDt](System/#CP_System_GetDt)
 * [CP_Input_GetMouseX](Input/#CP_Input_GetMouseX)
 * [CP_Input_GetMouseY](Input/#CP_Input_GetMouseY)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 
 # CP_Settings_BlendMode
 Set the blend mode for subsequent draw calls. See [CP_BLEND_MODE](Types/#CP_BLEND_MODE) for the different blend modes you can set and use.
@@ -530,7 +546,7 @@ void game_update(void)
 * [CP_Graphics_DrawCircle](Graphics/#CP_Graphics_DrawCircle)
 
 # CP_Settings_ImageFilterMode
-Sets the type of math to be used when doing anti-aliasing. See [CP_IMAGE_FILTER_MODE](Types/#CP_IMAGE_FILTER_MODE) for the different modes you can set and use.
+Sets how images are drawn bigger or smaller than their own size. CP_IMAGE_FILTER_LINEAR, the default, blends neighboring pixels for a smooth look; CP_IMAGE_FILTER_NEAREST uses the nearest pixel, which keeps pixel art sharp. It affects images only, not shapes. See [CP_IMAGE_FILTER_MODE](Types/#CP_IMAGE_FILTER_MODE).
 
 ## Function
 ```C
@@ -538,36 +554,51 @@ void CP_Settings_ImageFilterMode(CP_IMAGE_FILTER_MODE filterMode);
 ```
 
 ### Parameters
-* filterMode ([CP_IMAGE_FILTER_MODE](Types/#CP_IMAGE_FILTER_MODE)) - The mode to use when anti-aliasing.
+* filterMode ([CP_IMAGE_FILTER_MODE](Types/#CP_IMAGE_FILTER_MODE)) - The mode to use when drawing images.
 
 ### Return
 This function does not return anything.
 
 ## Example
 ```C
+CP_Image checker = NULL;
+
+void game_init(void)
+{
+    // A 2x2 image: red and yellow on top, blue and green below
+    unsigned char pixels[] = {
+        255, 0, 0, 255,   255, 255, 0, 255,
+        0, 0, 255, 255,   0, 255, 0, 255
+    };
+    checker = CP_Image_CreateFromData(2, 2, pixels);
+}
+
 void game_update(void)
 {
-    // Toggle between modes
+    // 1 for sharp squares, 2 for smooth blending
     if (CP_Input_KeyTriggered(KEY_1))
         CP_Settings_ImageFilterMode(CP_IMAGE_FILTER_NEAREST);
     else if (CP_Input_KeyTriggered(KEY_2))
         CP_Settings_ImageFilterMode(CP_IMAGE_FILTER_LINEAR);
 
-    // Set the background color
-    CP_Graphics_ClearBackground(CP_Color_Create(245, 240, 176, 255));
+    // Draw the tiny image 300 pixels across
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    CP_Image_Draw(checker, 200.0f, 200.0f, 300.0f, 300.0f, 255);
+}
 
-    // Draw a green circle
-    CP_Settings_Fill(CP_Color_Create(102, 186, 125, 255));
-    CP_Graphics_DrawCircle(100, 100, 150);
+void game_exit(void)
+{
+    CP_Image_Free(&checker);
 }
 ```
 
 ## Related
+* [CP_Image_CreateFromData](Image/#CP_Image_CreateFromData)
+* [CP_Image_Draw](Image/#CP_Image_Draw)
+* [CP_Image_Free](Image/#CP_Image_Free)
+* [CP_Settings_ImageWrapMode](Settings/#CP_Settings_ImageWrapMode)
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
-* [CP_Color_Create](Color/#CP_Color_Create)
-* [CP_Settings_Fill](Settings/#CP_Settings_Fill)
-* [CP_Graphics_DrawCircle](Graphics/#CP_Graphics_DrawCircle)
 
 # CP_Settings_ImageWrapMode
 Sets the behavior for what happens when a texture is sampled outside its bounds. See [CP_IMAGE_WRAP_MODE](Types/#CP_IMAGE_WRAP_MODE) for the different modes you can set and use. Defaults to CP_IMAGE_WRAP_CLAMP.
@@ -593,7 +624,8 @@ float halfHeight;
 
 void game_init(void)
 {
-    image = CP_Image_Load("./Assets/Sunflower.png");
+    // The DigiPen logo from the template's Assets folder
+    image = CP_Image_Load("Assets/DigiPen_RED.png");
     imageWidth = CP_Image_GetWidth(image);
     imageHeight = CP_Image_GetHeight(image);
     halfHeight = imageHeight * 0.5f;
@@ -708,8 +740,8 @@ void game_update(void)
     // Draw lines that cross at (100, 100)
     CP_Settings_Stroke(CP_Color_Create(70, 93, 130, 255));
     CP_Settings_StrokeWeight(1.0f);
-    CP_Graphics_DrawLine(0, 100, (float)CP_System_GetDisplayWidth(), 100);
-    CP_Graphics_DrawLine(100, 0, 100, (float)CP_System_GetDisplayHeight());
+    CP_Graphics_DrawLine(0, 100, (float)CP_System_GetWindowWidth(), 100);
+    CP_Graphics_DrawLine(100, 0, 100, (float)CP_System_GetWindowHeight());
 
     // Draw some text at (100, 100)
     CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
@@ -743,14 +775,14 @@ void game_update(void)
 * [CP_Settings_Stroke](Settings/#CP_Settings_Stroke)
 * [CP_Settings_StrokeWeight](Settings/#CP_Settings_StrokeWeight)
 * [CP_Graphics_DrawLine](Graphics/#CP_Graphics_DrawLine)
-* [CP_System_GetDisplayWidth](System/#CP_System_GetDisplayWidth)
-* [CP_System_GetDisplayHeight](System/#CP_System_GetDisplayHeight)
+* [CP_System_GetWindowWidth](System/#CP_System_GetWindowWidth)
+* [CP_System_GetWindowHeight](System/#CP_System_GetWindowHeight)
 * [CP_Settings_Fill](Settings/#CP_Settings_Fill)
 * [CP_Font_DrawText](Font/#CP_Font_DrawText)
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 
 # CP_Settings_Scale
-This function changes the scale of the canvas by the provided scalars. You can change the X and Y scale separately. Note: The scale values must be non-zero and positive, and this function must be called every frame before you draw to the screen.
+This function changes the scale of the canvas by the provided scalars. You can change the X and Y scale separately. A negative value mirrors the drawing: `CP_Settings_Scale(-1, 1)` flips it left to right, for example to turn a sprite around (text drawn mirrored shows up in 3.0 and later). Don't use 0, which squashes everything flat. Transforms reset at the start of every frame, so call this every frame before you draw.
 
 ## Function
 ```C

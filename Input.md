@@ -664,7 +664,7 @@ This function has no parameters.
 
 ## Example
 ```C
-float circleX = 300.0f;
+float circleX = 200.0f;
 
 void game_update(void)
 {
@@ -675,7 +675,7 @@ void game_update(void)
     }
 
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
-    CP_Graphics_DrawCircle(circleX, 300.0f, 80.0f);
+    CP_Graphics_DrawCircle(circleX, 200.0f, 80.0f);
 }
 ```
 
@@ -700,7 +700,7 @@ This function has no parameters.
 
 ## Example
 ```C
-float circleY = 300.0f;
+float circleY = 200.0f;
 
 void game_update(void)
 {
@@ -711,7 +711,7 @@ void game_update(void)
     }
 
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
-    CP_Graphics_DrawCircle(300.0f, circleY, 80.0f);
+    CP_Graphics_DrawCircle(200.0f, circleY, 80.0f);
 }
 ```
 

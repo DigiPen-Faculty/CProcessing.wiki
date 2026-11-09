@@ -49,8 +49,8 @@ void game_update(void)
     float centerX = CP_System_GetWindowWidth() / 2.0f;
     float centerY = CP_System_GetWindowHeight() / 2.0f;
 
-    // In the middle of the window, at half the logo's size
-    CP_Image_Draw(logo, centerX, centerY, 513.0f, 125.0f, 255);
+    // In the middle of the window, at a quarter of the logo's size
+    CP_Image_Draw(logo, centerX, centerY, 257.0f, 62.0f, 255);
 }
 
 void game_exit(void)
@@ -99,8 +99,8 @@ void game_update(void)
     float centerX = CP_System_GetWindowWidth() / 2.0f;
     float centerY = CP_System_GetWindowHeight() / 2.0f;
 
-    // In the middle of the window, at half the logo's size
-    CP_Image_Draw(logo, centerX, centerY, 513.0f, 125.0f, 255);
+    // In the middle of the window, at a quarter of the logo's size
+    CP_Image_Draw(logo, centerX, centerY, 257.0f, 62.0f, 255);
 }
 
 void game_exit(void)
@@ -146,9 +146,9 @@ void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
-    // Half the image's own size, so it keeps its shape
-    float width = CP_Image_GetWidth(logo) / 2.0f;
-    float height = CP_Image_GetHeight(logo) / 2.0f;
+    // A quarter of the image's own size, so it keeps its shape
+    float width = CP_Image_GetWidth(logo) / 4.0f;
+    float height = CP_Image_GetHeight(logo) / 4.0f;
 
     CP_Image_Draw(logo, CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f, width, height, 255);
 }
@@ -198,9 +198,9 @@ void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
-    // Half the image's own size, so it keeps its shape
-    float width = CP_Image_GetWidth(logo) / 2.0f;
-    float height = CP_Image_GetHeight(logo) / 2.0f;
+    // A quarter of the image's own size, so it keeps its shape
+    float width = CP_Image_GetWidth(logo) / 4.0f;
+    float height = CP_Image_GetHeight(logo) / 4.0f;
 
     CP_Image_Draw(logo, CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f, width, height, 255);
 }
@@ -258,8 +258,8 @@ void game_update(void)
     float centerX = CP_System_GetWindowWidth() / 2.0f;
     float centerY = CP_System_GetWindowHeight() / 2.0f;
 
-    // In the middle of the window, at half the logo's size
-    CP_Image_Draw(logo, centerX, centerY, 513.0f, 125.0f, 255);
+    // In the middle of the window, at a quarter of the logo's size
+    CP_Image_Draw(logo, centerX, centerY, 257.0f, 62.0f, 255);
 }
 
 void game_exit(void)
@@ -315,8 +315,8 @@ void game_update(void)
     float centerX = CP_System_GetWindowWidth() / 2.0f;
     float centerY = CP_System_GetWindowHeight() / 2.0f;
 
-    // In the middle of the window, at half size, turned 15 degrees clockwise
-    CP_Image_DrawAdvanced(logo, centerX, centerY, 513.0f, 125.0f, 255, 15.0f);
+    // In the middle of the window, at a quarter of its size, turned 15 degrees clockwise
+    CP_Image_DrawAdvanced(logo, centerX, centerY, 257.0f, 62.0f, 255, 15.0f);
 }
 
 void game_exit(void)
@@ -378,8 +378,8 @@ void game_update(void)
     float imageHeight = (float)CP_Image_GetHeight(logo);
 
     // The left half of the logo (from x = 0 to half its width, top to bottom),
-    // drawn at its own size in the middle of the window
-    CP_Image_DrawSubImage(logo, centerX, centerY, imageWidth / 2.0f, imageHeight,
+    // drawn at half size in the middle of the window
+    CP_Image_DrawSubImage(logo, centerX, centerY, imageWidth / 4.0f, imageHeight / 2.0f,
                           0.0f, 0.0f, imageWidth / 2.0f, imageHeight, 255);
 }
 
@@ -636,7 +636,7 @@ void game_init(void)
 void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
-    CP_Image_Draw(myImage, CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f, 513.0f, 125.0f, 255);
+    CP_Image_Draw(myImage, CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f, 257.0f, 62.0f, 255);
 }
 ```
 
@@ -702,7 +702,7 @@ void game_init(void)
 void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
-    CP_Image_Draw(myImage, CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f, 513.0f, 125.0f, 255);
+    CP_Image_Draw(myImage, CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f, 257.0f, 62.0f, 255);
 }
 ```
 

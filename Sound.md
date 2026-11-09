@@ -41,13 +41,17 @@ CP_Sound mySound = NULL;
 
 void game_init(void)
 {
-     mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
+    // A sound from the template's Assets folder
+    mySound = CP_Sound_Load("Assets/Clap.wav");
 }
 
 void game_update(void)
 {
+    // S plays the sound once
     if (CP_Input_KeyTriggered(KEY_S))
+    {
         CP_Sound_Play(mySound);
+    }
 }
 
 void game_exit(void)
@@ -58,8 +62,8 @@ void game_exit(void)
 
 ## Related
 * [CP_Sound](Types/#CP_Sound)
-* [CP_Sound_Play](#CP_Sound_Play)
-* [CP_Sound_Free](#CP_Sound_Free)
+* [CP_Sound_Play](Sound/#CP_Sound_Play)
+* [CP_Sound_Free](Sound/#CP_Sound_Free)
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 
 # CP_Sound_LoadStream
@@ -80,31 +84,29 @@ CP_Sound CP_Sound_LoadStream(const char* filepath);
 
 ## Example
 ```C
-CP_Sound myMusic = NULL;
+CP_Sound music = NULL;
 
 void game_init(void)
 {
-    // load music and play once at the beginning of the level
-    myMusic = CP_Sound_LoadStream("./Assets/Justins_Dance_Song.wav");
-    CP_Sound_Play(myMusic);
-}
+    // A long music file you added to your Assets folder. Streaming plays it
+    // from the disk as it goes, instead of loading it all into memory first.
+    music = CP_Sound_LoadStream("Assets/music.ogg");
 
-void game_update(void)
-{
-
+    // Start the music once, at the beginning of the level: it loops by itself
+    CP_Sound_Play(music);
 }
 
 void game_exit(void)
 {
-     CP_Sound_Free(&myMusic);
+    CP_Sound_Free(&music);
 }
 ```
 
 ## Related
 * [CP_Sound](Types/#CP_Sound)
-* [CP_Sound_Free](#CP_Sound_Free)
-* [CP_Sound_Play](#CP_Sound_Play)
-* [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
+* [CP_Sound_Load](Sound/#CP_Sound_Load)
+* [CP_Sound_Play](Sound/#CP_Sound_Play)
+* [CP_Sound_Free](Sound/#CP_Sound_Free)
 
 # CP_Sound_Free
 Frees a given [CP_Sound](Types/#CP_Sound) from memory. The [CP_Sound](Types/#CP_Sound) will not be valid after this call.
@@ -126,20 +128,21 @@ CP_Sound mySound = NULL;
 
 void game_init(void)
 {
-    mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
+    mySound = CP_Sound_Load("Assets/Clap.wav");
 }
 
 void game_exit(void)
 {
+    // Free each sound you loaded when you're done with it
     CP_Sound_Free(&mySound);
 }
 ```
 
 ## Related
 * [CP_Sound](Types/#CP_Sound)
-* [CP_Sound_Load](#CP_Sound_Load)
-* [CP_Sound_Free](#CP_Sound_Free)
-* [CP_Sound_Play](#CP_Sound_Play)
+* [CP_Sound_Load](Sound/#CP_Sound_Load)
+* [CP_Sound_LoadStream](Sound/#CP_Sound_LoadStream)
+* [CP_Sound_Play](Sound/#CP_Sound_Play)
 
 # CP_Sound_Play
 Plays a given [CP_Sound](Types/#CP_Sound).  If the file was loaded with [CP_Sound_Load](#CP_Sound_Load) then it will play once in the [CP_SOUND_GROUP_SFX](Types/#CP_SOUND_GROUP) sound group.  If the file was loaded with [CP_Sound_LoadStream](#CP_Sound_LoadStream) then it will play looped in the [CP_SOUND_GROUP_MUSIC](Types/#CP_SOUND_GROUP) sound group.
@@ -161,13 +164,17 @@ CP_Sound mySound = NULL;
 
 void game_init(void)
 {
-    mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
+    // A sound from the template's Assets folder
+    mySound = CP_Sound_Load("Assets/Clap.wav");
 }
 
 void game_update(void)
 {
+    // S plays the sound once
     if (CP_Input_KeyTriggered(KEY_S))
+    {
         CP_Sound_Play(mySound);
+    }
 }
 
 void game_exit(void)
@@ -178,8 +185,9 @@ void game_exit(void)
 
 ## Related
 * [CP_Sound](Types/#CP_Sound)
-* [CP_Sound_Load](#CP_Sound_Load)
-* [CP_Sound_Free](#CP_Sound_Free)
+* [CP_Sound_PlayAdvanced](Sound/#CP_Sound_PlayAdvanced)
+* [CP_Sound_Load](Sound/#CP_Sound_Load)
+* [CP_Sound_Free](Sound/#CP_Sound_Free)
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 
 # CP_Sound_PlayAdvanced
@@ -206,15 +214,25 @@ CP_Sound mySound = NULL;
 
 void game_init(void)
 {
-    mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
+    // A sound from the template's Assets folder
+    mySound = CP_Sound_Load("Assets/Cowbell.wav");
 }
 
 void game_update(void)
 {
-    if (CP_Input_KeyTriggered(KEY_S))
+    // 1, 2 and 3 play the cowbell once: an octave down (half the pitch),
+    // as recorded, and an octave up (double the pitch). In the sound effects group.
+    if (CP_Input_KeyTriggered(KEY_1))
     {
-        // play a sound with double the pitch (1 octave up), looping, and put it in sound group 2
-        CP_Sound_PlayAdvanced(mySound, 1.0f, 2.0f, TRUE, CP_SOUND_GROUP_2);
+        CP_Sound_PlayAdvanced(mySound, 1.0f, 0.5f, FALSE, CP_SOUND_GROUP_SFX);
+    }
+    else if (CP_Input_KeyTriggered(KEY_2))
+    {
+        CP_Sound_PlayAdvanced(mySound, 1.0f, 1.0f, FALSE, CP_SOUND_GROUP_SFX);
+    }
+    else if (CP_Input_KeyTriggered(KEY_3))
+    {
+        CP_Sound_PlayAdvanced(mySound, 1.0f, 2.0f, FALSE, CP_SOUND_GROUP_SFX);
     }
 }
 
@@ -222,13 +240,13 @@ void game_exit(void)
 {
     CP_Sound_Free(&mySound);
 }
-
 ```
 
 ## Related
 * [CP_Sound](Types/#CP_Sound)
-* [CP_Sound_Load](#CP_Sound_LoadStream)
-* [CP_Sound_Free](#CP_Sound_Free)
+* [CP_Sound_Play](Sound/#CP_Sound_Play)
+* [CP_Sound_Load](Sound/#CP_Sound_Load)
+* [CP_Sound_Free](Sound/#CP_Sound_Free)
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 
 # CP_Sound_PauseAll
@@ -247,43 +265,44 @@ This function does not return anything.
 
 ## Example
 ```C
-CP_Sound mySound = NULL;
+CP_Sound hiHat = NULL;
+CP_Sound bassDrum = NULL;
 
 void game_init(void)
 {
-    mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
+    // Two drum sounds from the template's Assets folder, each looping in its own group
+    hiHat = CP_Sound_Load("Assets/HiHat.wav");
+    bassDrum = CP_Sound_Load("Assets/BassDrum.wav");
+    CP_Sound_PlayAdvanced(hiHat, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_2);
+    CP_Sound_PlayAdvanced(bassDrum, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_3);
 }
 
 void game_update(void)
 {
-    float songLength = 500;
-    static float timer = 0;
-
-    if(!timer)
-    {
-        CP_Sound_Play(mySound);
-    }
-
-    timer += CP_System_GetDt();
-
-    if(timer >= .5f * songLength)
+    // P pauses every sound, and R carries on from where they were
+    if (CP_Input_KeyTriggered(KEY_P))
     {
         CP_Sound_PauseAll();
+    }
+    else if (CP_Input_KeyTriggered(KEY_R))
+    {
+        CP_Sound_ResumeAll();
     }
 }
 
 void game_exit(void)
 {
-    CP_Sound_Free(&mySound);
+    CP_Sound_Free(&hiHat);
+    CP_Sound_Free(&bassDrum);
 }
 ```
 
 ## Related
 * [CP_Sound](Types/#CP_Sound)
-* [CP_Sound_Load](#CP_Sound_Load)
-* [CP_Sound_Free](#CP_Sound_Free)
-* [CP_Sound_Play](#CP_Sound_Play)
-* [CP_System_GetDt](System/#CP_System_GetDt)
+* [CP_Sound_ResumeAll](Sound/#CP_Sound_ResumeAll)
+* [CP_Sound_PauseGroup](Sound/#CP_Sound_PauseGroup)
+* [CP_Sound_PlayAdvanced](Sound/#CP_Sound_PlayAdvanced)
+* [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 
 # CP_Sound_PauseGroup
 Pauses all [CP_Sounds](Types/#CP_Sound) currently playing within the given [CP_SOUND_GROUP](Types/#CP_SOUND_GROUP).
@@ -301,44 +320,45 @@ This function does not return anything.
 
 ## Example
 ```C
-CP_Sound mySound = NULL;
-CP_Sound mySecondSound = NULL;
+CP_Sound hiHat = NULL;
+CP_Sound bassDrum = NULL;
 
 void game_init(void)
 {
-    mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
-    mySecondSound = CP_Sound_Load("./Assets/Justins_laugh.wav");
+    // Two drum sounds from the template's Assets folder, each looping in its own group
+    hiHat = CP_Sound_Load("Assets/HiHat.wav");
+    bassDrum = CP_Sound_Load("Assets/BassDrum.wav");
+    CP_Sound_PlayAdvanced(hiHat, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_2);
+    CP_Sound_PlayAdvanced(bassDrum, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_3);
 }
 
 void game_update(void)
 {
-    float songLength = 500;
-    static float timer = 0;
-
-    timer += 1;
-
-    CP_Sound_PlayAdvanced(mySound, 1, 1, TRUE, CP_SOUND_GROUP_3);
-    CP_Sound_PlayAdvanced(mySecondSound, 1, 1, TRUE, CP_SOUND_GROUP_5);
-
-    if (timer >= .5f * songLength)
+    // P pauses only the hi-hat's group: the bass drum keeps playing.
+    // R carries on with the hi-hat from where it was.
+    if (CP_Input_KeyTriggered(KEY_P))
     {
-        // this will pause mySound, but not mySecondSound, because mySecondSound is not in CP_SOUND_GROUP_3
-        CP_Sound_PauseGroup(CP_SOUND_GROUP_3);
+        CP_Sound_PauseGroup(CP_SOUND_GROUP_2);
+    }
+    else if (CP_Input_KeyTriggered(KEY_R))
+    {
+        CP_Sound_ResumeGroup(CP_SOUND_GROUP_2);
     }
 }
 
 void game_exit(void)
 {
-    CP_Sound_Free(&mySound);
-    CP_Sound_Free(&mySecondSound);
+    CP_Sound_Free(&hiHat);
+    CP_Sound_Free(&bassDrum);
 }
 ```
 
 ## Related
 * [CP_Sound](Types/#CP_Sound)
-* [CP_Sound_Load](#CP_Sound_Load)
-* [CP_Sound_Free](#CP_Sound_Free)
-* [CP_Sound_PlayAdvanced](#CP_Sound_PlayAdvanced)
+* [CP_Sound_ResumeGroup](Sound/#CP_Sound_ResumeGroup)
+* [CP_Sound_PauseAll](Sound/#CP_Sound_PauseAll)
+* [CP_Sound_PlayAdvanced](Sound/#CP_Sound_PlayAdvanced)
+* [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 
 # CP_Sound_ResumeAll
 Resumes all [CP_Sounds](Types/#CP_Sound) that are currently paused.
@@ -356,52 +376,44 @@ This function does not return anything.
 
 ## Example
 ```C
-CP_Sound mySound = NULL;
-CP_Sound mySecondSound = NULL;
+CP_Sound hiHat = NULL;
+CP_Sound bassDrum = NULL;
 
 void game_init(void)
 {
-    mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
-    mySecondSound = CP_Sound_Load("./Assets/Justins_laugh.wav");
+    // Two drum sounds from the template's Assets folder, each looping in its own group
+    hiHat = CP_Sound_Load("Assets/HiHat.wav");
+    bassDrum = CP_Sound_Load("Assets/BassDrum.wav");
+    CP_Sound_PlayAdvanced(hiHat, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_2);
+    CP_Sound_PlayAdvanced(bassDrum, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_3);
 }
 
 void game_update(void)
 {
-    float songLength = 5;
-    static float timer = 0;
-
-    timer += CP_System_GetDt();
-
-    CP_Sound_PlayAdvanced(mySound, 1, 1, TRUE, CP_SOUND_GROUP_3);
-    CP_Sound_PlayAdvanced(mySecondSound, 1, 1, TRUE, CP_SOUND_GROUP_5);
-
-    if(timer >= .5f * songLength)
+    // P pauses every sound, and R carries on from where they were
+    if (CP_Input_KeyTriggered(KEY_P))
     {
-        // this will pause mySound, but not mySecondSound, because mySecondSound is not in CP_SOUND_GROUP_3
-        CP_Sound_PauseGroup(CP_SOUND_GROUP_3);
+        CP_Sound_PauseAll();
     }
-
-    if(time >= songLength)
+    else if (CP_Input_KeyTriggered(KEY_R))
     {
-        CP_Sound_ResumeAll();  // play any paused sounds
-        timer = 0;             // reset the timer so that the sound pauses 50% further in
+        CP_Sound_ResumeAll();
     }
 }
 
 void game_exit(void)
 {
-    CP_Sound_Free(&mySound);
-    CP_Sound_Free(&mySecondSound);
+    CP_Sound_Free(&hiHat);
+    CP_Sound_Free(&bassDrum);
 }
 ```
 
 ## Related
 * [CP_Sound](Types/#CP_Sound)
-* [CP_Sound_Load](#CP_Sound_Load)
-* [CP_Sound_Free](#CP_Sound_Free)
-* [CP_Sound_PlayAdvanced](#CP_Sound_PlayAdvanced)
-* [CP_Sound_PauseGroup](#CP_Sound_PauseGroup)
-* [CP_System_GetDt](System/#CP_System_GetDt)
+* [CP_Sound_PauseAll](Sound/#CP_Sound_PauseAll)
+* [CP_Sound_ResumeGroup](Sound/#CP_Sound_ResumeGroup)
+* [CP_Sound_PlayAdvanced](Sound/#CP_Sound_PlayAdvanced)
+* [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 
 # CP_Sound_ResumeGroup
 Resumes all [CP_Sounds](Types/#CP_Sound) that are currently paused within the given [CP_SOUND_GROUP](Types/#CP_SOUND_GROUP).
@@ -419,52 +431,45 @@ This function does not return anything.
 
 ## Example
 ```C
-CP_Sound mySound = NULL;
-CP_Sound mySecondSound = NULL;
+CP_Sound hiHat = NULL;
+CP_Sound bassDrum = NULL;
 
 void game_init(void)
 {
-    mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
-    mySecondSound = CP_Sound_Load("./Assets/Justins_laugh.wav");
+    // Two drum sounds from the template's Assets folder, each looping in its own group
+    hiHat = CP_Sound_Load("Assets/HiHat.wav");
+    bassDrum = CP_Sound_Load("Assets/BassDrum.wav");
+    CP_Sound_PlayAdvanced(hiHat, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_2);
+    CP_Sound_PlayAdvanced(bassDrum, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_3);
 }
 
 void game_update(void)
 {
-    float songLength = 5;
-    static float timer = 0;
-
-    timer += CP_System_GetDt();
-
-    CP_Sound_PlayAdvanced(mySound, 1, 1, TRUE, CP_SOUND_GROUP_3);
-    CP_Sound_PlayAdvanced(mySecondSound, 1, 1, TRUE, CP_SOUND_GROUP_5);
-
-    if(timer >= .5f * songLength)
+    // P pauses only the hi-hat's group: the bass drum keeps playing.
+    // R carries on with the hi-hat from where it was.
+    if (CP_Input_KeyTriggered(KEY_P))
     {
-        // this will pause mySound, but not mySecondSound, because mySecondSound is not in CP_SOUND_GROUP_3
-        CP_Sound_PauseGroup(CP_SOUND_GROUP_3);
+        CP_Sound_PauseGroup(CP_SOUND_GROUP_2);
     }
-
-    if(timer >= songLength)
+    else if (CP_Input_KeyTriggered(KEY_R))
     {
-        CP_Sound_ResumeGroup(CP_SOUND_GROUP_3);  // resume playing all sounds in group 3, currently only mySound
-        timer = 0;                               // reset timer so that group 3 pauses another 50% into the timer
+        CP_Sound_ResumeGroup(CP_SOUND_GROUP_2);
     }
 }
 
 void game_exit(void)
 {
-    CP_Sound_Free(&mySound);
-    CP_Sound_Free(&mySecondSound);
+    CP_Sound_Free(&hiHat);
+    CP_Sound_Free(&bassDrum);
 }
 ```
 
 ## Related
 * [CP_Sound](Types/#CP_Sound)
-* [CP_Sound_Load](#CP_Sound_Load)
-* [CP_Sound_Free](#CP_Sound_Free)
-* [CP_Sound_PlayAdvanced](#CP_Sound_PlayAdvanced)
-* [CP_Sound_ResumeGroup](#CP_Sound_ResumeGroup)
-* [CP_System_GetDt](System/#CP_System_GetDt)
+* [CP_Sound_PauseGroup](Sound/#CP_Sound_PauseGroup)
+* [CP_Sound_ResumeAll](Sound/#CP_Sound_ResumeAll)
+* [CP_Sound_PlayAdvanced](Sound/#CP_Sound_PlayAdvanced)
+* [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 
 # CP_Sound_StopAll
 Stops all currently playing [CP_Sounds](Types/#CP_Sound) in all [CP_SOUND_GROUPS](Types/#CP_SOUND_GROUP) and resets them to their beginnings.
@@ -482,41 +487,46 @@ This function does not return anything.
 
 ## Example
 ```C
-CP_Sound mySound = NULL;
+CP_Sound hiHat = NULL;
+CP_Sound bassDrum = NULL;
 
 void game_init(void)
 {
-    mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
+    // Two drum sounds from the template's Assets folder, each looping in its own group
+    hiHat = CP_Sound_Load("Assets/HiHat.wav");
+    bassDrum = CP_Sound_Load("Assets/BassDrum.wav");
+    CP_Sound_PlayAdvanced(hiHat, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_2);
+    CP_Sound_PlayAdvanced(bassDrum, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_3);
 }
 
 void game_update(void)
 {
-    float songLength = 5;
-    static float timer = 0;
-
-    timer += CP_System_GetDt();
-
-    CP_Sound_Play(mySound);
-
-    if(timer >= .5f * songLength)
+    // S stops every sound. Stopped sounds don't resume:
+    // Space starts both again from the beginning.
+    if (CP_Input_KeyTriggered(KEY_S))
     {
-        CP_Sound_StopAll();     // stop playing mySound and reset it to it's beginning
-        CP_Sound_Play(mySound); // play mySound from its beginning
+        CP_Sound_StopAll();
+    }
+    else if (CP_Input_KeyTriggered(KEY_SPACE))
+    {
+        CP_Sound_PlayAdvanced(hiHat, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_2);
+        CP_Sound_PlayAdvanced(bassDrum, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_3);
     }
 }
 
 void game_exit(void)
 {
-    CP_Sound_Free(&mySound);
+    CP_Sound_Free(&hiHat);
+    CP_Sound_Free(&bassDrum);
 }
 ```
 
 ## Related
 * [CP_Sound](Types/#CP_Sound)
-* [CP_Sound_Load](#CP_Sound_Load)
-* [CP_Sound_Free](#CP_Sound_Free)
-* [CP_Sound_Play](#CP_Sound_Play)
-* [CP_System_GetDt](System/#CP_System_GetDt)
+* [CP_Sound_StopGroup](Sound/#CP_Sound_StopGroup)
+* [CP_Sound_PauseAll](Sound/#CP_Sound_PauseAll)
+* [CP_Sound_PlayAdvanced](Sound/#CP_Sound_PlayAdvanced)
+* [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 
 # CP_Sound_StopGroup
 Stops all [CP_Sounds](Types/#CP_Sound) that are currently playing within a given group and resets them to their beginnings.
@@ -534,41 +544,45 @@ This function does not return anything.
 
 ## Example
 ```C
-CP_Sound mySound = NULL;
+CP_Sound hiHat = NULL;
+CP_Sound bassDrum = NULL;
 
 void game_init(void)
 {
-    mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
+    // Two drum sounds from the template's Assets folder, each looping in its own group
+    hiHat = CP_Sound_Load("Assets/HiHat.wav");
+    bassDrum = CP_Sound_Load("Assets/BassDrum.wav");
+    CP_Sound_PlayAdvanced(hiHat, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_2);
+    CP_Sound_PlayAdvanced(bassDrum, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_3);
 }
 
 void game_update(void)
 {
-    float songLength = 5;
-    static float timer = 0;
-
-    timer += CP_System_GetDt();
-
-    CP_Sound_PlayAdvanced(mySound, 1, 1, TRUE, CP_SOUND_GROUP_2); // play a looped, but unedited, mySound in group 2
-
-    if(timer >= .5f * songLength)
+    // S stops only the hi-hat's group: the bass drum keeps playing.
+    // Space starts the hi-hat again from the beginning.
+    if (CP_Input_KeyTriggered(KEY_S))
     {
-        CP_Sound_StopGroup(CP_SOUND_GROUP_2);                         // stop playing mySound and reset it to it's beginning
-        CP_Sound_PlayAdvanced(mySound, 1, 1, TRUE, CP_SOUND_GROUP_2); // play mySound from its beginning in group 2
+        CP_Sound_StopGroup(CP_SOUND_GROUP_2);
+    }
+    else if (CP_Input_KeyTriggered(KEY_SPACE))
+    {
+        CP_Sound_PlayAdvanced(hiHat, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_2);
     }
 }
 
 void game_exit(void)
 {
-    CP_Sound_Free(&mySound);
+    CP_Sound_Free(&hiHat);
+    CP_Sound_Free(&bassDrum);
 }
 ```
 
 ## Related
 * [CP_Sound](Types/#CP_Sound)
-* [CP_Sound_Load](#CP_Sound_Load)
-* [CP_Sound_Free](#CP_Sound_Free)
-* [CP_Sound_PlayAdvanced](#CP_Sound_PlayAdvanced)
-* [CP_System_GetDt](System/#CP_System_GetDt)
+* [CP_Sound_StopAll](Sound/#CP_Sound_StopAll)
+* [CP_Sound_PauseGroup](Sound/#CP_Sound_PauseGroup)
+* [CP_Sound_PlayAdvanced](Sound/#CP_Sound_PlayAdvanced)
+* [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 
 # CP_Sound_SetGroupVolume
 Sets the volume of all [CP_Sounds](Types/#CP_Sound) within the given [CP_SOUND_GROUP](Types/#CP_SOUND_GROUP).
@@ -589,45 +603,55 @@ This function does not return anything.
 
 ## Example
 ```C
-CP_Sound mySound = NULL;
-CP_Sound mySecondSound = NULL;
+CP_Sound hiHat = NULL;
+CP_Sound bassDrum = NULL;
 
 void game_init(void)
 {
-    mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
-    mySecondSound = CP_Sound_Load("./Assets/Justins_laugh.wav");
+    // Two drum sounds from the template's Assets folder, each looping in its own group
+    hiHat = CP_Sound_Load("Assets/HiHat.wav");
+    bassDrum = CP_Sound_Load("Assets/BassDrum.wav");
+    CP_Sound_PlayAdvanced(hiHat, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_2);
+    CP_Sound_PlayAdvanced(bassDrum, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_3);
 }
 
 void game_update(void)
 {
-    float songLength = 5;
-    static float timer = 0;
-
-    timer += CP_System_GetDt();
-
-    CP_Sound_PlayAdvanced(mySound, 1, 1, TRUE, CP_SOUND_GROUP_3);
-    CP_Sound_PlayAdvanced(mySecondSound, 1, 1, TRUE, CP_SOUND_GROUP_5);
-
-    if(timer >= .5f * songLength)
+    // The up and down arrows change the hi-hat group's volume
+    float volume = CP_Sound_GetGroupVolume(CP_SOUND_GROUP_2);
+    if (CP_Input_KeyTriggered(KEY_UP))
     {
-        // make all sounds in group 3 (currently only mySound) half their original volume
-        CP_Sound_SetGroupVolume(CP_SOUND_GROUP_3, .5);
+        volume += 0.1f;
     }
+    else if (CP_Input_KeyTriggered(KEY_DOWN))
+    {
+        volume -= 0.1f;
+    }
+    volume = CP_Math_ClampFloat(volume, 0.0f, 1.0f);
+    CP_Sound_SetGroupVolume(CP_SOUND_GROUP_2, volume);
+
+    // Show it
+    char text[64] = { 0 };
+    snprintf(text, sizeof(text), "Hi-hat volume: %.2f", volume);
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+    CP_Font_DrawText(text, 20.0f, 40.0f);
 }
 
 void game_exit(void)
 {
-    CP_Sound_Free(&mySound);
-    CP_Sound_Free(&mySecondSound);
+    CP_Sound_Free(&hiHat);
+    CP_Sound_Free(&bassDrum);
 }
 ```
 
 ## Related
 * [CP_Sound](Types/#CP_Sound)
-* [CP_Sound_Load](#CP_Sound_Load)
-* [CP_Sound_Free](#CP_Sound_Free)
-* [CP_Sound_PlayAdvanced](#CP_Sound_PlayAdvanced)
-* [CP_System_GetDt](System/#CP_System_GetDt)
+* [CP_Sound_GetGroupVolume](Sound/#CP_Sound_GetGroupVolume)
+* [CP_Sound_PlayAdvanced](Sound/#CP_Sound_PlayAdvanced)
+* [CP_Math_ClampFloat](Math/#CP_Math_ClampFloat)
+* [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
+* [CP_Font_DrawText](Font/#CP_Font_DrawText)
 
 # CP_Sound_GetGroupVolume
 Gets the volume modifier of all [CP_Sounds](Types/#CP_Sound) within the given [CP_SOUND_GROUP](Types/#CP_SOUND_GROUP).
@@ -645,50 +669,55 @@ float CP_Sound_GetGroupVolume(CP_SOUND_GROUP group);
 
 ## Example
 ```C
-CP_Sound mySound = NULL;
-CP_Sound mySecondSound = NULL;
+CP_Sound hiHat = NULL;
+CP_Sound bassDrum = NULL;
 
 void game_init(void)
 {
-    mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
-    mySecondSound = CP_Sound_Load("./Assets/Justins_laugh.wav");
+    // Two drum sounds from the template's Assets folder, each looping in its own group
+    hiHat = CP_Sound_Load("Assets/HiHat.wav");
+    bassDrum = CP_Sound_Load("Assets/BassDrum.wav");
+    CP_Sound_PlayAdvanced(hiHat, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_2);
+    CP_Sound_PlayAdvanced(bassDrum, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_3);
 }
 
 void game_update(void)
 {
-    float songLength = 5;
-    static float timer = 0;
-
-    timer += CP_System_GetDt();
-
-    CP_Sound_PlayAdvanced(mySound, 1, 1, TRUE, CP_SOUND_GROUP_3);
-    CP_Sound_PlayAdvanced(mySecondSound, 1, 1, TRUE, CP_SOUND_GROUP_5);
-
-    if(timer >= .5f * songLength)
+    // The up and down arrows change the hi-hat group's volume
+    float volume = CP_Sound_GetGroupVolume(CP_SOUND_GROUP_2);
+    if (CP_Input_KeyTriggered(KEY_UP))
     {
-        // set the volume modifier of group 3 to .5
-        CP_Sound_SetGroupVolume(CP_SOUND_GROUP_3, .5f);
-
-        // get the modifier of group 3, on the currently .5
-        float volume = CP_Sound_GetGroupVolume(CP_SOUND_GROUP_3);
-        timer = 0;
+        volume += 0.1f;
     }
+    else if (CP_Input_KeyTriggered(KEY_DOWN))
+    {
+        volume -= 0.1f;
+    }
+    volume = CP_Math_ClampFloat(volume, 0.0f, 1.0f);
+    CP_Sound_SetGroupVolume(CP_SOUND_GROUP_2, volume);
+
+    // Show it
+    char text[64] = { 0 };
+    snprintf(text, sizeof(text), "Hi-hat volume: %.2f", volume);
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+    CP_Font_DrawText(text, 20.0f, 40.0f);
 }
 
 void game_exit(void)
 {
-    CP_Sound_Free(&mySound);
-    CP_Sound_Free(&mySecondSound);
+    CP_Sound_Free(&hiHat);
+    CP_Sound_Free(&bassDrum);
 }
 ```
 
 ## Related
 * [CP_Sound](Types/#CP_Sound)
-* [CP_Sound_Load](#CP_Sound_Load)
-* [CP_Sound_Free](#CP_Sound_Free)
-* [CP_Sound_PlayAdvanced](#CP_Sound_PlayAdvanced)
-* [CP_Sound_SetGroupPitch](#CP_Sound_SetGroupPitch)
-* [CP_System_GetDt](System/#CP_System_GetDt)
+* [CP_Sound_SetGroupVolume](Sound/#CP_Sound_SetGroupVolume)
+* [CP_Sound_PlayAdvanced](Sound/#CP_Sound_PlayAdvanced)
+* [CP_Math_ClampFloat](Math/#CP_Math_ClampFloat)
+* [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
+* [CP_Font_DrawText](Font/#CP_Font_DrawText)
 
 # CP_Sound_SetGroupPitch
 Sets the pitch modifier of all [CP_Sounds](Types/#CP_Sound) within the given [CP_SOUND_GROUP](Types/#CP_SOUND_GROUP).
@@ -709,50 +738,55 @@ This function does not return anything
 
 ## Example
 ```C
-CP_Sound mySound = NULL;
-CP_Sound mySecondSound = NULL;
+CP_Sound hiHat = NULL;
+CP_Sound bassDrum = NULL;
 
 void game_init(void)
 {
-    mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
-    mySecondSound = CP_Sound_Load("./Assets/Justins_laugh.wav");
+    // Two drum sounds from the template's Assets folder, each looping in its own group
+    hiHat = CP_Sound_Load("Assets/HiHat.wav");
+    bassDrum = CP_Sound_Load("Assets/BassDrum.wav");
+    CP_Sound_PlayAdvanced(hiHat, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_2);
+    CP_Sound_PlayAdvanced(bassDrum, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_3);
 }
 
 void game_update(void)
 {
-    float songLength = 5;
-    static float timer = 0;
-
-    timer += CP_System_GetDt();
-
-    CP_Sound_PlayAdvanced(mySound, 1, 1, TRUE, CP_SOUND_GROUP_3);
-    CP_Sound_PlayAdvanced(mySecondSound, 1, 1, TRUE, CP_SOUND_GROUP_5);
-
-    if(timer >= .5f * songLength)
+    // The up and down arrows change the hi-hat group's pitch
+    float pitch = CP_Sound_GetGroupPitch(CP_SOUND_GROUP_2);
+    if (CP_Input_KeyTriggered(KEY_UP))
     {
-        // set the pitch modifier of group 3 to 2
-        CP_Sound_SetGroupPitch(CP_SOUND_GROUP_3, 2);
-
-        // get the pitch modifier of group 3, currently 2.0f
-        float pitch = CP_Sound_GetGroupPitch(CP_SOUND_GROUP_3);
-        timer = 0;
+        pitch += 0.25f;
     }
+    else if (CP_Input_KeyTriggered(KEY_DOWN))
+    {
+        pitch -= 0.25f;
+    }
+    pitch = CP_Math_ClampFloat(pitch, 0.25f, 4.0f);
+    CP_Sound_SetGroupPitch(CP_SOUND_GROUP_2, pitch);
+
+    // Show it
+    char text[64] = { 0 };
+    snprintf(text, sizeof(text), "Hi-hat pitch: %.2f", pitch);
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+    CP_Font_DrawText(text, 20.0f, 40.0f);
 }
 
 void game_exit(void)
 {
-    CP_Sound_Free(&mySound);
-    CP_Sound_Free(&mySecondSound);
+    CP_Sound_Free(&hiHat);
+    CP_Sound_Free(&bassDrum);
 }
 ```
 
 ## Related
 * [CP_Sound](Types/#CP_Sound)
-* [CP_Sound_Load](#CP_Sound_Load)
-* [CP_Sound_Free](#CP_Sound_Free)
-* [CP_Sound_PlayAdvanced](#CP_Sound_PlayAdvanced)
-* [CP_Sound_SetGroupPitch](#CP_Sound_SetGroupPitch)
-* [CP_System_GetDt](System/#CP_System_GetDt)
+* [CP_Sound_GetGroupPitch](Sound/#CP_Sound_GetGroupPitch)
+* [CP_Sound_PlayAdvanced](Sound/#CP_Sound_PlayAdvanced)
+* [CP_Math_ClampFloat](Math/#CP_Math_ClampFloat)
+* [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
+* [CP_Font_DrawText](Font/#CP_Font_DrawText)
 
 # CP_Sound_GetGroupPitch
 Gets the pitch modifier applied to all [CP_Sounds](Types/#CP_Sound) within the given [CP_SOUND_GROUP](Types/#CP_SOUND_GROUP).
@@ -770,48 +804,52 @@ float CP_Sound_GetGroupPitch(CP_SOUND_GROUP group);
 
 ## Example
 ```C
-CP_Sound mySound = NULL;
-CP_Sound mySecondSound = NULL;
+CP_Sound hiHat = NULL;
+CP_Sound bassDrum = NULL;
 
 void game_init(void)
 {
-    mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
-    mySecondSound = CP_Sound_Load("./Assets/Justins_laugh.wav");
+    // Two drum sounds from the template's Assets folder, each looping in its own group
+    hiHat = CP_Sound_Load("Assets/HiHat.wav");
+    bassDrum = CP_Sound_Load("Assets/BassDrum.wav");
+    CP_Sound_PlayAdvanced(hiHat, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_2);
+    CP_Sound_PlayAdvanced(bassDrum, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_3);
 }
 
 void game_update(void)
 {
-    float songLength = 5;
-    static float timer = 0;
-
-    timer += CP_System_GetDt();
-
-    CP_Sound_PlayAdvanced(mySound, 1, 1, TRUE, CP_SOUND_GROUP_3);
-    CP_Sound_PlayAdvanced(mySecondSound, 1, 1, TRUE, CP_SOUND_GROUP_5);
-
-    if(timer >= .5f * songLength)
+    // The up and down arrows change the hi-hat group's pitch
+    float pitch = CP_Sound_GetGroupPitch(CP_SOUND_GROUP_2);
+    if (CP_Input_KeyTriggered(KEY_UP))
     {
-        // set the pitch modifier of group 3 to 2
-        CP_Sound_SetGroupPitch(CP_SOUND_GROUP_3, 2);
-
-        // get the pitch modifier of group 3, on the currently 2.0f
-        float pitch = CP_Sound_GetGroupPitch(CP_SOUND_GROUP_3);
-        timer = 0;
+        pitch += 0.25f;
     }
+    else if (CP_Input_KeyTriggered(KEY_DOWN))
+    {
+        pitch -= 0.25f;
+    }
+    pitch = CP_Math_ClampFloat(pitch, 0.25f, 4.0f);
+    CP_Sound_SetGroupPitch(CP_SOUND_GROUP_2, pitch);
+
+    // Show it
+    char text[64] = { 0 };
+    snprintf(text, sizeof(text), "Hi-hat pitch: %.2f", pitch);
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+    CP_Font_DrawText(text, 20.0f, 40.0f);
 }
 
 void game_exit(void)
 {
-    CP_Sound_Free(&mySound);
-    CP_Sound_Free(&mySecondSound);
+    CP_Sound_Free(&hiHat);
+    CP_Sound_Free(&bassDrum);
 }
-
 ```
 
 ## Related
 * [CP_Sound](Types/#CP_Sound)
-* [CP_Sound_Load](#CP_Sound_Load)
-* [CP_Sound_Free](#CP_Sound_Free)
-* [CP_Sound_PlayAdvanced](#CP_Sound_PlayAdvanced)
-* [CP_Sound_SetGroupPitch](#CP_Sound_SetGroupPitch)
-* [CP_System_GetDt](System/#CP_System_GetDt)
+* [CP_Sound_SetGroupPitch](Sound/#CP_Sound_SetGroupPitch)
+* [CP_Sound_PlayAdvanced](Sound/#CP_Sound_PlayAdvanced)
+* [CP_Math_ClampFloat](Math/#CP_Math_ClampFloat)
+* [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
+* [CP_Font_DrawText](Font/#CP_Font_DrawText)

@@ -187,7 +187,7 @@ void game_update(void)
 
     // Convert from HSL to RGB to be used as the fill color and draw a rectangle
     CP_Settings_Fill(CP_Color_FromColorHSL(hsl));
-    CP_Graphics_DrawRectAdvanced(10, 10, 380, 380, 0, 20);
+    CP_Graphics_DrawRectAdvanced(200.0f, 200.0f, 380.0f, 380.0f, 0.0f, 20.0f);
 }
 ```
 
@@ -227,7 +227,7 @@ void game_update(void)
     // Use framecount to slowly change the HSL color through all colors of the rainbow
     CP_ColorHSL hsl = CP_ColorHSL_Create((frameCount * 3) % 360, 100, 50, 255);
     CP_Settings_Fill(CP_Color_FromColorHSL(hsl));
-    CP_Graphics_DrawRectAdvanced(10, 10, 380, 380, 0, 20);
+    CP_Graphics_DrawRectAdvanced(200.0f, 200.0f, 380.0f, 380.0f, 0.0f, 20.0f);
 }
 ```
 

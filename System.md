@@ -399,15 +399,32 @@ This function returns TRUE if the window has focus and FALSE otherwise.
 
 ## Example
 ```C
+CP_BOOL paused = FALSE;
+
 void game_update(void)
 {
-    // Automatically transition to pause when the window loses focus.
+    // Pause by itself when the player switches to another window
     if (CP_System_GetWindowFocus() == FALSE)
     {
-        CP_Engine_SetNextGameState(gamestate_pause_init, gamestate_pause_update, NULL);
+        paused = TRUE;
     }
+
+    // Space carries on
+    if (paused && CP_Input_KeyTriggered(KEY_SPACE))
+    {
+        paused = FALSE;
+    }
+
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+    CP_Font_DrawText(paused ? "Paused: press Space to carry on" : "Playing", 20.0f, 40.0f);
 }
 ```
+
+## Related
+* [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
+* [CP_Font_DrawText](Font/#CP_Font_DrawText)
+* [CP_Engine_SetNextGameState](Engine/#CP_Engine_SetNextGameState)
 
 # CP_System_ShowCursor
 This function sets whether the cursor is visible or not. Typically, it is used in the init function. It can be called before [CP_Engine_Run](Engine/#CP_Engine_Run); the setting is applied when the window opens. Use [CP_System_GetCursorVisible](#CP_System_GetCursorVisible) to check the current setting.

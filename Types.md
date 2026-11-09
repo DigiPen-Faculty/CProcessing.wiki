@@ -126,11 +126,11 @@ Controls the math that is done when two colors are drawn on top of each other. C
 * [CP_Settings_BlendMode](Settings/#CP_Settings_BlendMode)
 
 # CP_IMAGE_FILTER_MODE
-Chooses what math to use when anti-aliasing images.
+Chooses how images are drawn bigger or smaller than their own size.
 
 ## Valid Enums
-* CP_IMAGE_FILTER_NEAREST - Filters the nearest pixel of the image, good for pixel art, has sharp edges
-* CP_IMAGE_FILTER_LINEAR - Attempts to blend all nearby pixels together to have smoother edges/lines
+* CP_IMAGE_FILTER_NEAREST - Uses the nearest pixel of the image: sharp edges, good for pixel art
+* CP_IMAGE_FILTER_LINEAR - Blends neighboring pixels together for a smooth look (the default)
 
 ## Related
 * [CP_Settings_ImageFilterMode](Settings/#CP_Settings_ImageFilterMode)
@@ -200,18 +200,20 @@ A structure that holds two float values. Used for linear algebra, position value
 ```C
 void game_update(void)
 {
-    // create a position vec2
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+
+    // create a position vector
     CP_Vector position;
 
     // set the position
-    position.x = 100;
-    position.y = 200;
+    position.x = 100.0f;
+    position.y = 200.0f;
 
-    // scale the position by 1.5
+    // scale the position by 1.5: (150, 300)
     position = CP_Vector_Scale(position, 1.5f);
 
     // draw a rectangle at the position
-    CP_Graphics_DrawRect(position[0], position[1], 50, 50);
+    CP_Graphics_DrawRect(position.x, position.y, 50.0f, 50.0f);
 }
 ```
 ## Related
@@ -225,24 +227,25 @@ A structure that holds 9 floats, used for linear algebra, transformations, or an
 ```C
 void game_update(void)
 {
-    // create a transform and set it to initialized values
-    CP_Matrix transform = CP_Matrix_Identity();
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
-    // make the matrix a translation transform by (100, 100)
-    transform = CP_Matrix_Translate((CP_Vector) { 100, 100 });
+    // a translation transform: it moves points by (100, 50)
+    CP_Matrix transform = CP_Matrix_Translate(CP_Vector_Set(100.0f, 50.0f));
 
-    // create a vec2 position
-    CP_Vector position;
-    position.x = 100;
-    position.y = 100;
+    // a position vector
+    CP_Vector position = CP_Vector_Set(100.0f, 100.0f);
 
-    // apply that matrix to the point and store it in the position
-    position = CP_Matrix_MultiplyVector(transform, position);
+    // apply the matrix to the point: (200, 150)
+    position = CP_Vector_MatrixMultiply(transform, position);
+
+    // draw a rectangle at the moved position
+    CP_Graphics_DrawRect(position.x, position.y, 50.0f, 50.0f);
 }
 ```
 
 ## Related
 * [All Matrix Functions](Matrix)
+* [CP_Vector_MatrixMultiply](Vector/#CP_Vector_MatrixMultiply)
 * [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
 
 # CP_KEY
