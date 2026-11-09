@@ -2,7 +2,7 @@ Welcome to the CProcessing documentation wiki!
 
 CProcessing is a C library for making 2D games and interactive programs, patterned after [Processing](https://processing.org). It handles the window, drawing, images, text, sound and input, so a program only needs to say what to draw and how to react.
 
-CProcessing runs on Windows, Linux and macOS (macOS is a preview), with the same functions on every platform.
+CProcessing runs on Windows, Linux and macOS, with the same functions on every platform.
 
 # Getting started
 * **Windows with Visual Studio:** download `CProcessingTemplate.zip` from the [Releases page](https://github.com/DigiPen-Faculty/CProcessing/releases), unzip it and open the solution.

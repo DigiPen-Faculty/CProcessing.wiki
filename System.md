@@ -85,7 +85,7 @@ void init()
 ## Related
 
 # CP_System_Fullscreen
-This function sets the window to fullscreen. It automatically sets the window's width and height to the monitor's width and height. With more than one monitor, the window goes fullscreen on the monitor it is on (in 3.0.2 and later; before that, always on the primary monitor). Use [CP_System_FullscreenAdvanced](#CP_System_FullscreenAdvanced) to specify a pixel width and height for the fullscreen window.
+This function sets the window to fullscreen. It automatically sets the window's width and height to the monitor's width and height. With more than one monitor, the window goes fullscreen on the monitor it is on (in 3.1.0 and later; before that, always on the primary monitor). Use [CP_System_FullscreenAdvanced](#CP_System_FullscreenAdvanced) to specify a pixel width and height for the fullscreen window.
 
 ## Function
 ```C
@@ -242,7 +242,7 @@ void update()
 * [CP_System_GetWindowWidth](System/#CP_System_GetWindowWidth)
 
 # CP_System_GetDisplayWidth
-Gets the width of the monitor the window is on, in the same units as [CP_System_GetWindowWidth](#CP_System_GetWindowWidth). With more than one monitor, that is the monitor with most of the window on it (in 3.0.2 and later; before that, always the primary monitor).
+Gets the width of the monitor the window is on, in the same units as [CP_System_GetWindowWidth](#CP_System_GetWindowWidth). With more than one monitor, that is the monitor with most of the window on it (in 3.1.0 and later; before that, always the primary monitor).
 
 ## Function
 ```C
@@ -269,7 +269,7 @@ void init()
 * [CP_System_GetDisplayHeight](System/#CP_System_GetDisplayHeight)
 
 # CP_System_GetDisplayHeight
-Gets the height of the monitor the window is on, in the same units as [CP_System_GetWindowHeight](#CP_System_GetWindowHeight). With more than one monitor, that is the monitor with most of the window on it (in 3.0.2 and later; before that, always the primary monitor).
+Gets the height of the monitor the window is on, in the same units as [CP_System_GetWindowHeight](#CP_System_GetWindowHeight). With more than one monitor, that is the monitor with most of the window on it (in 3.1.0 and later; before that, always the primary monitor).
 
 ## Function
 ```C
@@ -296,7 +296,7 @@ void init()
 * [CP_System_GetDisplayWidth](System/#CP_System_GetDisplayWidth)
 
 # CP_System_GetDisplayRefreshRate
-Gets the refresh rate of the monitor the window is on, in Hz (in 3.0.2 and later; before that, the primary monitor's). It returns 0 before [CP_Engine_Run](Engine/#CP_Engine_Run).
+Gets the refresh rate of the monitor the window is on, in Hz (in 3.1.0 and later; before that, the primary monitor's). It returns 0 before [CP_Engine_Run](Engine/#CP_Engine_Run).
 
 ## Function
 ```C

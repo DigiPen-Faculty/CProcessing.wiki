@@ -40,7 +40,7 @@ void update()
 # CP_Font_Load
 Loads a [CP_Font](Types/#CP_Font) from the given filepath. TrueType (`.ttf`) and OpenType (`.otf`) fonts both work, including OpenType fonts with CFF outlines, which versions before 3.0 couldn't load.
 
-A relative path, such as "Assets/title.ttf", is looked for from the current folder, and then next to the program (in 3.0.2 and later). So a game finds its Assets folder whether it's started from Visual Studio, a terminal, or by double-clicking it, which on macOS starts it in the home folder.
+A relative path, such as "Assets/title.ttf", is looked for from the current folder, and then next to the program (in 3.1.0 and later). So a game finds its Assets folder whether it's started from Visual Studio, a terminal, or by double-clicking it, which on macOS starts it in the home folder.
 
 ## Function
 ```C

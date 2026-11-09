@@ -19,7 +19,7 @@ Load a [CP_Image](Types/#CP_Image) by inputting the file path of the image file 
 
 PNG, JPEG, BMP and TGA files work, and GIFs load their first frame only. PNGs can have 8 or 16 bits per channel; versions before 3.0 couldn't load 16-bit PNGs.
 
-A relative path, such as "Assets/player.png", is looked for from the current folder, and then next to the program (in 3.0.2 and later). So a game finds its Assets folder whether it's started from Visual Studio, a terminal, or by double-clicking it, which on macOS starts it in the home folder.
+A relative path, such as "Assets/player.png", is looked for from the current folder, and then next to the program (in 3.1.0 and later). So a game finds its Assets folder whether it's started from Visual Studio, a terminal, or by double-clicking it, which on macOS starts it in the home folder.
 
 ## Function
 ```C
