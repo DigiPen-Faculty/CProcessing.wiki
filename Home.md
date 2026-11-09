@@ -45,6 +45,21 @@ Files the program loads, such as images, fonts and sounds, usually go in an `Ass
 
 If you have documentation requests or suggestions, or if you find any errors, feel free to submit an issue or a pull request.
 
+# Learn
+New to CProcessing? These pages explain how it works, in this order:
+
+1. [Your first program](Your-first-program): what's in the template, and drawing something that moves
+2. [How a frame works](How-a-frame-works): what happens every frame, and what stays from one frame to the next
+3. [Coordinates and position modes](Coordinates-and-position-modes): where things go in the window
+4. [Using color](Using-color): red, green and blue light, transparency, and HSL
+5. [Moving with delta time](Moving-with-delta-time): smooth movement at the same speed on every computer
+6. [Transforms](Transforms): spinning, scaling, and a camera
+7. [Game states](Game-states): menus, levels and game over screens
+8. [Assets and paths](Assets-and-paths): loading images, sounds and fonts
+9. [Debugging](Debugging): printing values, the debugger, and common mistakes
+
+And for reference: [Defaults](Defaults), what every setting starts as, and the [Cheat sheet](Cheat-sheet), the most-used functions on one page.
+
 # Documentation
 - [Engine](Engine)
 - [System](System)

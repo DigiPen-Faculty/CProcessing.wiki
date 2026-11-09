@@ -328,6 +328,7 @@ void game_init(void)
 Returns the operating system's handle for the program's window, for use with that platform's own APIs. Most programs never need it.
 
 The handle is returned as a `CP_WindowHandle`, which is a `void*`. Cast it to the platform's type:
+
 * Windows - `HWND` (include `<windows.h>` yourself; `cprocessing.h` doesn't include it)
 * macOS - `NSWindow*`
 * Linux - the X11 `Window` id, or `NULL` under Wayland
