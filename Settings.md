@@ -29,7 +29,7 @@ This section contains all Settings functions.
 
 
 # CP_Settings_Fill
-This function sets the color of all subsequently drawn shapes or text.
+This function sets the color of all subsequently drawn shapes or text. The fill color starts as light grey (200, 200, 200).
 
 ## Function
 ```C
@@ -91,7 +91,7 @@ void update()
 * [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
 
 # CP_Settings_Stroke
-This function sets the color of the stroke for subsequently drawn shapes.
+This function sets the color of the stroke for subsequently drawn shapes. The stroke color starts as black.
 
 ## Function
 ```C
@@ -157,7 +157,7 @@ void update()
 * [CP_Input_GetMouseY](Input/#CP_Input_GetMouseY)
 
 # CP_Settings_StrokeWeight
-This function modifies the thickness of all subsequently drawn shapes' stroke.
+This function modifies the thickness of all subsequently drawn shapes' stroke. The stroke weight starts at 3.
 
 ## Function
 ```C
@@ -368,7 +368,7 @@ void update()
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 
 # CP_Settings_RectMode
-Lets you set the way rectangles will be drawn. Check [CP_POSITION_MODE](Types/#CP_POSITION_MODE) for options on which modes you can set. Defaults to CP_POSITION_CORNER.
+Lets you set the way rectangles will be drawn. Check [CP_POSITION_MODE](Types/#CP_POSITION_MODE) for options on which modes you can set. Defaults to CP_POSITION_CENTER, the same as ellipses and images, so the x and y you pass are the middle of the rectangle. Use CP_POSITION_CORNER to give the top left corner instead.
 
 ## Function
 ```C
@@ -388,11 +388,12 @@ void update()
     // set the background color to gray
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
 
-    // set the rectangle drawing mode to CENTER
-    CP_Settings_RectMode(CP_POSITION_CENTER);
+    // set the rectangle drawing mode to CORNER, so x and y are the top left corner
+    CP_Settings_RectMode(CP_POSITION_CORNER);
 
-    // draw a rectangle at the center of the screen, half the size of the screen
-    CP_Graphics_DrawRect(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f,
+    // draw a rectangle half the size of the window, in the middle of the window:
+    // its top left corner is a quarter of the way across and down
+    CP_Graphics_DrawRect(CP_System_GetWindowWidth() / 4.0f, CP_System_GetWindowHeight() / 4.0f,
                          CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f);
 }
 ```
