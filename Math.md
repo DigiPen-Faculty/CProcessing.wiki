@@ -186,37 +186,45 @@ float CP_Math_LerpFloat(float a, float b, float lerpFactor);
 
 ## Example
 ```C
-CP_Image justin_face;
+CP_Image logo = NULL;
+float lerpFactor = 0.0f;
 
 void game_init(void)
 {
-    justin_face = CP_Image_Load("./Assets/justin1.png");
+    // The DigiPen logo from the template's Assets folder
+    logo = CP_Image_Load("Assets/DigiPen_RED.png");
 }
 
-float rot_counter = 0;
 void game_update(void)
 {
-    // Increment rotation lerp factor or reset
-    if (rot_counter >= 1.0f)
-        rot_counter -= 1.0f;
-    else
-        rot_counter += CP_System_GetDt();
+    // Count from 0 to 1 over one second, then start again
+    lerpFactor += CP_System_GetDt();
+    if (lerpFactor >= 1.0f)
+    {
+        lerpFactor -= 1.0f;
+    }
 
-    // Lerp rotation and draw image
-    float rotation = CP_Math_LerpFloat(0.0f, 360.0f, rot_counter);
+    // Lerp from 0 to 360 degrees: one full turn every second
+    float rotation = CP_Math_LerpFloat(0.0f, 360.0f, lerpFactor);
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
-    CP_Image_DrawAdvanced(justin_face, CP_Input_GetMouseWorldX(), CP_Input_GetMouseWorldY(), 100, 150, 255, rotation);
+    CP_Image_DrawAdvanced(logo, CP_Input_GetMouseX(), CP_Input_GetMouseY(), 257.0f, 62.0f, 255, rotation);
+}
+
+void game_exit(void)
+{
+    CP_Image_Free(&logo);
 }
 ```
 
 ## Related
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
-* [CP_Color_Create](Color/#CP_Color_Create)
+* [CP_System_GetDt](System/#CP_System_GetDt)
 * [CP_Image_Load](Image/#CP_Image_Load)
 * [CP_Image_DrawAdvanced](Image/#CP_Image_DrawAdvanced)
-* [CP_Input_GetMouseWorldX](Input/#CP_Input_GetMouseWorldX)
-* [CP_Input_GetMouseWorldY](Input/#CP_Input_GetMouseWorldY)
-* [CP_System_GetDt](System/#CP_System_GetDt)
+* [CP_Image_Free](Image/#CP_Image_Free)
+* [CP_Input_GetMouseX](Input/#CP_Input_GetMouseX)
+* [CP_Input_GetMouseY](Input/#CP_Input_GetMouseY)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+* [CP_Color_Create](Color/#CP_Color_Create)
 
 # CP_Math_Square
 Takes in a float and returns its squared value.
@@ -234,38 +242,45 @@ float CP_Math_Square(float value);
 
 ## Example
 ```C
-void square_init(void)
+float value = 0.0f;
+float timer = 0.0f;
+
+void game_init(void)
 {
     CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-    CP_Settings_TextAlignment(CP_ALIGN_H_CENTER, CP_ALIGN_V_BOTTOM);
+    CP_Settings_TextSize(30.0f);
+    CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_MIDDLE);
+    value = CP_Random_RangeFloat(0.0f, 100.0f);
 }
 
-float random_value = 0.0f;
-float time_elapsed = 1.5;
-void square_update(void)
+void game_update(void)
 {
-    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
-
-    if (time_elapsed >= 1.5f)
+    // A new random number every 1.5 seconds
+    timer += CP_System_GetDt();
+    if (timer >= 1.5f)
     {
-        random_value = CP_Random_RangeFloat(0.0f, 100.0f);
-        time_elapsed = 0.0f;
+        value = CP_Random_RangeFloat(0.0f, 100.0f);
+        timer = 0.0f;
     }
-    else
-        time_elapsed += dt();
 
-    char num_string[128] = { 0 };
-    snprintf(num_string, sizeof(num_string), "The square of %.2f is %.2f", random_value, CP_Math_Square(random_value));
-    CP_Font_DrawTextBox(num_string, 0, canvasHeight / 2, canvasWidth);
+    char text[128] = { 0 };
+    snprintf(text, sizeof(text), "The square of %.2f is %.2f", value, CP_Math_Square(value));
+
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    CP_Font_DrawText(text, CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f);
 }
 ```
 
 ## Related
-* [CP_Settings_Fill](Settings/#CP_Settings_Fill)
-* [CP_Settings_TextAlignment](Settings/#CP_Settings_TextAlignment)
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 * [CP_Random_RangeFloat](Random/#CP_Random_RangeFloat)
-* [CP_Font_DrawTextBox](Font/#CP_Font_DrawTextBox)
+* [CP_System_GetDt](System/#CP_System_GetDt)
+* [CP_Settings_Fill](Settings/#CP_Settings_Fill)
+* [CP_Settings_TextSize](Settings/#CP_Settings_TextSize)
+* [CP_Settings_TextAlignment](Settings/#CP_Settings_TextAlignment)
+* [CP_Font_DrawText](Font/#CP_Font_DrawText)
+* [CP_System_GetWindowWidth](System/#CP_System_GetWindowWidth)
+* [CP_System_GetWindowHeight](System/#CP_System_GetWindowHeight)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 
 # CP_Math_Distance
 This function returns the distance between two provided points.
@@ -286,17 +301,34 @@ float CP_Math_Distance(float x1, float y1, float x2, float y2);
 
 ## Example
 ```C
-float startPointX = 20.0;
-float startPointY = 350.0;
-float endPointX = CP_Input_GetMouseX();
-float endPointY = CP_Input_GetMouseY();
+void game_update(void)
+{
+    // A line from a fixed point to the mouse
+    float startX = 100.0f;
+    float startY = 300.0f;
+    float mouseX = CP_Input_GetMouseX();
+    float mouseY = CP_Input_GetMouseY();
 
-float distance = CP_Math_Distance(startPointX, startPointY, endPointX, endPointY);
+    float distance = CP_Math_Distance(startX, startY, mouseX, mouseY);
+
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    CP_Graphics_DrawLine(startX, startY, mouseX, mouseY);
+
+    // Show how long the line is
+    char text[64] = { 0 };
+    snprintf(text, sizeof(text), "Distance: %.1f", distance);
+    CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+    CP_Font_DrawText(text, 20.0f, 30.0f);
+}
 ```
 
 ## Related
 * [CP_Input_GetMouseX](Input/#CP_Input_GetMouseX)
 * [CP_Input_GetMouseY](Input/#CP_Input_GetMouseY)
+* [CP_Graphics_DrawLine](Graphics/#CP_Graphics_DrawLine)
+* [CP_Font_DrawText](Font/#CP_Font_DrawText)
+* [CP_Settings_Fill](Settings/#CP_Settings_Fill)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 
 # CP_Math_Degrees
 Takes an input number of radians as a float, then returns it converted to degrees as a float.
@@ -314,45 +346,41 @@ float CP_Math_Degrees(float radians);
 
 ## Example
 ```C
+float radians = 0.0f;
+float timer = 2.0f;
+
 void game_init(void)
 {
-    CP_Settings_EllipseMode(CP_POSITION_CENTER);
-    CP_Font_Set(CP_Font_GetDefault(), 30);
+    CP_Settings_TextSize(30.0f);
     CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 }
 
-float r_radians;
-float counter = 2.0f;
 void game_update(void)
 {
-    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
-
-    // Change degrees every few seconds
-    if (counter >= 2.0f)
+    // A new random angle every 2 seconds, up to pi radians (half a turn)
+    timer += CP_System_GetDt();
+    if (timer >= 2.0f)
     {
-        r_radians = CP_Random_RangeFloat(0.0f, PI);
-        counter = 0.0f;
+        radians = CP_Random_RangeFloat(0.0f, 3.14159265f);
+        timer = 0.0f;
     }
-    else
-        counter += CP_System_GetDt();
 
-    // Print out number of radians and convert to degrees
-    char buffer[128] = { 0 };
-    snprintf(buffer, sizeof(buffer), "Radians: %.3f\nis equal to\nDegrees: %.3f", r_radians, CP_Math_Degrees(r_radians));
-    CP_Font_DrawTextBox(buffer, 100, 150, 200);
+    // Show it in radians and converted to degrees
+    char text[128] = { 0 };
+    snprintf(text, sizeof(text), "Radians: %.3f\nis equal to\nDegrees: %.3f", radians, CP_Math_Degrees(radians));
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    CP_Font_DrawTextBox(text, 100.0f, 150.0f, 300.0f);
 }
 ```
 
 ## Related
+* [CP_Random_RangeFloat](Random/#CP_Random_RangeFloat)
+* [CP_System_GetDt](System/#CP_System_GetDt)
+* [CP_Settings_TextSize](Settings/#CP_Settings_TextSize)
+* [CP_Settings_Fill](Settings/#CP_Settings_Fill)
+* [CP_Font_DrawTextBox](Font/#CP_Font_DrawTextBox)
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 * [CP_Color_Create](Color/#CP_Color_Create)
-* [CP_Settings_EllipseMode](Settings/#CP_Settings_EllipseMode)
-* [CP_Settings_Fill](Settings/#CP_Settings_Fill)
-* [CP_Font_Set](Font/#CP_Font_Set)
-* [CP_Font_GetDefault](Font/#CP_Font_GetDefault)
-* [CP_Font_DrawTextBox](Font/#CP_Font_DrawTextBox)
-* [CP_System_GetDt](System/#CP_System_GetDt)
-* [CP_Random_RangeFloat](Random/#CP_Random_RangeFloat)
 
 # CP_Math_Radians
 Takes an input number of degrees as a float, then returns it converted to radians as a float.
@@ -370,45 +398,41 @@ float CP_Math_Radians(float degrees);
 
 ## Example
 ```C
+float degrees = 0.0f;
+float timer = 2.0f;
+
 void game_init(void)
 {
-    CP_Settings_EllipseMode(CP_POSITION_CENTER);
-    CP_Font_Set(CP_Font_GetDefault(), 30);
+    CP_Settings_TextSize(30.0f);
     CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 }
 
-float r_degrees;
-float counter = 2.0f;
 void game_update(void)
 {
-    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
-
-    // Change degrees every few seconds
-    if (counter >= 2.0f)
+    // A new random angle every 2 seconds
+    timer += CP_System_GetDt();
+    if (timer >= 2.0f)
     {
-        r_degrees = CP_Random_RangeFloat(0.0f, 360.0f);
-        counter = 0.0f;
+        degrees = CP_Random_RangeFloat(0.0f, 360.0f);
+        timer = 0.0f;
     }
-    else
-        counter += CP_System_GetDt();
 
-    // Print out number of degrees and convert to radians
-    char buffer[128] = { 0 };
-    snprintf(buffer, sizeof(buffer), "Degrees: %.3f\nis equal to\nRadians: %.3f", r_degrees, CP_Math_Radians(r_degrees));
-    CP_Font_DrawTextBox(buffer, 100, 150, 200);
+    // Show it in degrees and converted to radians
+    char text[128] = { 0 };
+    snprintf(text, sizeof(text), "Degrees: %.3f\nis equal to\nRadians: %.3f", degrees, CP_Math_Radians(degrees));
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    CP_Font_DrawTextBox(text, 100.0f, 150.0f, 300.0f);
 }
 ```
 
 ## Related
+* [CP_Random_RangeFloat](Random/#CP_Random_RangeFloat)
+* [CP_System_GetDt](System/#CP_System_GetDt)
+* [CP_Settings_TextSize](Settings/#CP_Settings_TextSize)
+* [CP_Settings_Fill](Settings/#CP_Settings_Fill)
+* [CP_Font_DrawTextBox](Font/#CP_Font_DrawTextBox)
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 * [CP_Color_Create](Color/#CP_Color_Create)
-* [CP_Settings_EllipseMode](Settings/#CP_Settings_EllipseMode)
-* [CP_Settings_Fill](Settings/#CP_Settings_Fill)
-* [CP_Font_Set](Font/#CP_Font_Set)
-* [CP_Font_GetDefault](Font/#CP_Font_GetDefault)
-* [CP_Font_DrawTextBox](Font/#CP_Font_DrawTextBox)
-* [CP_System_GetDt](System/#CP_System_GetDt)
-* [CP_Random_RangeFloat](Random/#CP_Random_RangeFloat)
 
 # CP_Math_ScreenToWorld
 Takes a given set of coordinates in screen space and transforms it to world coordinates. This means that the provided position will be translated by any transformation functions called ([CP_Settings_Translate](Settings/#CP_Settings_Translate), [CP_Settings_Scale](Settings/#CP_Settings_Scale), [CP_Settings_Rotate](Settings/#CP_Settings_Rotate)).
@@ -429,26 +453,33 @@ This function does not return anything.
 
 ## Example
 ```C
-void game_init(void)
+void game_update(void)
 {
-    // Variables to pass into the conversion functions
-    float x = PI;
-    float y = PI;
+    CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
 
-    // Run back and forth 100 times
-    for (int i = 0; i < 100; ++i)
-    {
-        CP_Math_ScreenToWorld(x, y, &x, &y);
-        CP_Math_WorldToScreen(x, y, &x, &y);
-    }
+    // Move the world's (0, 0) to the middle of the window, and zoom in 2x
+    CP_Settings_Translate(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f);
+    CP_Settings_Scale(2.0f, 2.0f);
 
-    // Should still be PI
-    printf(" %9f\n(%9f,%9f)\n", PI, x, y);
+    // The mouse position is in screen coordinates: find where it is in the world
+    float worldX = 0.0f;
+    float worldY = 0.0f;
+    CP_Math_ScreenToWorld(CP_Input_GetMouseX(), CP_Input_GetMouseY(), &worldX, &worldY);
+
+    // A circle at the world's (0, 0), and one under the mouse
+    CP_Graphics_DrawCircle(0.0f, 0.0f, 20.0f);
+    CP_Graphics_DrawCircle(worldX, worldY, 10.0f);
 }
 ```
 
 ## Related
 * [CP_Math_WorldToScreen](Math/#CP_Math_WorldToScreen)
+* [CP_Input_GetMouseWorldX](Input/#CP_Input_GetMouseWorldX)
+* [CP_Settings_Translate](Settings/#CP_Settings_Translate)
+* [CP_Settings_Scale](Settings/#CP_Settings_Scale)
+* [CP_Input_GetMouseX](Input/#CP_Input_GetMouseX)
+* [CP_Input_GetMouseY](Input/#CP_Input_GetMouseY)
+* [CP_Graphics_DrawCircle](Graphics/#CP_Graphics_DrawCircle)
 
 
 # CP_Math_WorldToScreen
@@ -470,23 +501,37 @@ This function does not return anything.
 
 ## Example
 ```C
-void game_init(void)
+void game_update(void)
 {
-    // Variables to pass into the conversion functions
-    float x = PI;
-    float y = PI;
+    CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
+    CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
 
-    // Run back and forth 100 times
-    for (int i = 0; i < 100; ++i)
-    {
-        CP_Math_ScreenToWorld(x, y, &x, &y);
-        CP_Math_WorldToScreen(x, y, &x, &y);
-    }
+    // Turn the world around the middle of the window, 45 degrees a second
+    CP_Settings_Translate(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f);
+    CP_Settings_Rotate(CP_System_GetSeconds() * 45.0f);
 
-    // Should still be PI
-    printf(" %9f\n(%9f,%9f)\n", PI, x, y);
+    // A circle 150 pixels right of the world's (0, 0)
+    CP_Graphics_DrawCircle(150.0f, 0.0f, 30.0f);
+
+    // Where on the screen did it end up?
+    float screenX = 0.0f;
+    float screenY = 0.0f;
+    CP_Math_WorldToScreen(150.0f, 0.0f, &screenX, &screenY);
+
+    // Label it there, in screen coordinates, so the text doesn't turn
+    CP_Settings_ResetMatrix();
+    char text[64] = { 0 };
+    snprintf(text, sizeof(text), "(%.0f, %.0f)", screenX, screenY);
+    CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+    CP_Font_DrawText(text, screenX + 20.0f, screenY);
 }
 ```
 
 ## Related
 * [CP_Math_ScreenToWorld](Math/#CP_Math_ScreenToWorld)
+* [CP_Settings_Translate](Settings/#CP_Settings_Translate)
+* [CP_Settings_Rotate](Settings/#CP_Settings_Rotate)
+* [CP_Settings_ResetMatrix](Settings/#CP_Settings_ResetMatrix)
+* [CP_System_GetSeconds](System/#CP_System_GetSeconds)
+* [CP_Graphics_DrawCircle](Graphics/#CP_Graphics_DrawCircle)
+* [CP_Font_DrawText](Font/#CP_Font_DrawText)

@@ -37,10 +37,16 @@ Diagram:
 ```C
 void game_update(void)
 {
-    // Create transformation matrices
-    CP_Matrix trans = CP_Matrix_Set(1.0f, 0,    CP_System_GetWindowWidth() / 2.0f,
-                                    0,    1.0f, CP_System_GetWindowHeight() / 2.0f,
-                                    0,    0,    1.0f);
+    CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
+
+    // The last column moves things: to the middle of the window
+    CP_Matrix mat = CP_Matrix_Set(1.0f, 0.0f, CP_System_GetWindowWidth() / 2.0f,
+                                  0.0f, 1.0f, CP_System_GetWindowHeight() / 2.0f,
+                                  0.0f, 0.0f, 1.0f);
+
+    // The rectangle is drawn at (0, 0), which the matrix moves to the middle
+    CP_Settings_ApplyMatrix(mat);
+    CP_Graphics_DrawRect(0.0f, 0.0f, 100.0f, 60.0f);
 }
 ```
 
@@ -48,6 +54,8 @@ void game_update(void)
 * [CP_Matrix](Types/#CP_Matrix)
 * [CP_System_GetWindowWidth](System/#CP_System_GetWindowWidth)
 * [CP_System_GetWindowHeight](System/#CP_System_GetWindowHeight)
+* [CP_Settings_ApplyMatrix](Settings/#CP_Settings_ApplyMatrix)
+* [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
 
 # CP_Matrix_Identity
 Creates a [CP_Matrix](Types/#CP_Matrix) which is a 3x3 identity matrix.
@@ -67,16 +75,28 @@ This function does not have any parameters
 ```C
 void game_update(void)
 {
-    // Create transformation matrices
+    CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
+
+    // Move (0, 0) to the middle of the window first
+    CP_Settings_Translate(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f);
+
+    // Start from the identity (no change), then add a 25 degree turn
     CP_Matrix mat = CP_Matrix_Identity();
-    mat = CP_Matrix_Multiply(mat, CP_Matrix_Rotate(25));
+    mat = CP_Matrix_Multiply(mat, CP_Matrix_Rotate(25.0f));
+
+    // The rectangle is turned 25 degrees
+    CP_Settings_ApplyMatrix(mat);
+    CP_Graphics_DrawRect(0.0f, 0.0f, 100.0f, 60.0f);
 }
 ```
 
 ## Related
 * [CP_Matrix](Types/#CP_Matrix)
-* [CP_Matrix_Multiply](#CP_Matrix_Multiply)
-* [CP_Matrix_Rotate](#CP_Matrix_Rotate)
+* [CP_Matrix_Multiply](Matrix/#CP_Matrix_Multiply)
+* [CP_Matrix_Rotate](Matrix/#CP_Matrix_Rotate)
+* [CP_Settings_Translate](Settings/#CP_Settings_Translate)
+* [CP_Settings_ApplyMatrix](Settings/#CP_Settings_ApplyMatrix)
+* [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
 
 # CP_Matrix_FromVector
 Creates a [CP_Matrix](Types/#CP_Matrix) by inputting each column of the matrix from the given [CP_Vector](Types/#CP_Vector) variables. The bottom row of the matrix will be set to (0, 0, 1).
@@ -98,19 +118,26 @@ CP_Matrix CP_Matrix_FromVector(CP_Vector col1, CP_Vector col2, CP_Vector col3);
 ```C
 void game_update(void)
 {
-    CP_Vector col1 = CP_Vector_Set(0, 1);
-    CP_Vector col2 = CP_Vector_Set(-1, 0);
-    CP_Vector col3 = CP_Vector_Set(45, 20);
+    CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
 
-    // Create transformation matrices
+    // Columns: where the x axis points, where the y axis points, and the offset.
+    // Here x points down and y points left, a 90 degree turn, moved to (300, 200).
+    CP_Vector col1 = CP_Vector_Set(0.0f, 1.0f);
+    CP_Vector col2 = CP_Vector_Set(-1.0f, 0.0f);
+    CP_Vector col3 = CP_Vector_Set(300.0f, 200.0f);
     CP_Matrix mat = CP_Matrix_FromVector(col1, col2, col3);
+
+    // The rectangle is turned 90 degrees, at (300, 200)
+    CP_Settings_ApplyMatrix(mat);
+    CP_Graphics_DrawRect(0.0f, 0.0f, 100.0f, 60.0f);
 }
 ```
 
 ## Related
 * [CP_Matrix](Types/#CP_Matrix)
-* [CP_Vector](Types/#CP_Vector)
 * [CP_Vector_Set](Vector/#CP_Vector_Set)
+* [CP_Settings_ApplyMatrix](Settings/#CP_Settings_ApplyMatrix)
+* [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
 
 # CP_Matrix_Scale
 Creates a [CP_Matrix](Types/#CP_Matrix) used for scaling from the given [CP_Vector](Types/#CP_Vector).
@@ -130,13 +157,26 @@ CP_Matrix CP_Matrix_Scale(CP_Vector scale);
 ```C
 void game_update(void)
 {
-    CP_Matrix mat = CP_Matrix_Scale(CP_Vector_Set(5, 2));
+    CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
+
+    // Move (0, 0) to the middle of the window first
+    CP_Settings_Translate(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f);
+
+    // 3 times as wide and 2 times as tall
+    CP_Matrix mat = CP_Matrix_Scale(CP_Vector_Set(3.0f, 2.0f));
+
+    // The 100x60 rectangle is drawn 300x120
+    CP_Settings_ApplyMatrix(mat);
+    CP_Graphics_DrawRect(0.0f, 0.0f, 100.0f, 60.0f);
 }
 ```
 
 ## Related
 * [CP_Matrix](Types/#CP_Matrix)
 * [CP_Vector_Set](Vector/#CP_Vector_Set)
+* [CP_Settings_Translate](Settings/#CP_Settings_Translate)
+* [CP_Settings_ApplyMatrix](Settings/#CP_Settings_ApplyMatrix)
+* [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
 
 # CP_Matrix_Translate
 Creates a translation [CP_Matrix](Types/#CP_Matrix) using the given [CP_Vector](Types/#CP_Vector).
@@ -156,13 +196,22 @@ CP_Matrix CP_Matrix_Translate(CP_Vector offset);
 ```C
 void game_update(void)
 {
-    CP_Matrix mat = CP_Matrix_Translate(CP_Vector_Set(20, 45));
+    CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
+
+    // Move everything 200 pixels right and 150 down
+    CP_Matrix mat = CP_Matrix_Translate(CP_Vector_Set(200.0f, 150.0f));
+
+    // The rectangle is drawn at (200, 150) instead of (0, 0)
+    CP_Settings_ApplyMatrix(mat);
+    CP_Graphics_DrawRect(0.0f, 0.0f, 100.0f, 60.0f);
 }
 ```
 
 ## Related
 * [CP_Matrix](Types/#CP_Matrix)
 * [CP_Vector_Set](Vector/#CP_Vector_Set)
+* [CP_Settings_ApplyMatrix](Settings/#CP_Settings_ApplyMatrix)
+* [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
 
 # CP_Matrix_Rotate
 Creates a rotation [CP_Matrix](Types/#CP_Matrix) using the given angle in degrees.
@@ -182,12 +231,25 @@ CP_Matrix CP_Matrix_Rotate(float degrees);
 ```C
 void game_update(void)
 {
-    CP_Matrix mat = CP_Matrix_Rotate(45);
+    CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
+
+    // Move (0, 0) to the middle of the window first
+    CP_Settings_Translate(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f);
+
+    // Turn 45 degrees clockwise
+    CP_Matrix mat = CP_Matrix_Rotate(45.0f);
+
+    // The rectangle is turned 45 degrees
+    CP_Settings_ApplyMatrix(mat);
+    CP_Graphics_DrawRect(0.0f, 0.0f, 100.0f, 60.0f);
 }
 ```
 
 ## Related
 * [CP_Matrix](Types/#CP_Matrix)
+* [CP_Settings_Translate](Settings/#CP_Settings_Translate)
+* [CP_Settings_ApplyMatrix](Settings/#CP_Settings_ApplyMatrix)
+* [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
 
 # CP_Matrix_RotateRadians
 Creates a rotation [CP_Matrix](Types/#CP_Matrix) using the given angle in radians.
@@ -207,12 +269,26 @@ CP_Matrix CP_Matrix_RotateRadians(float radians);
 ```C
 void game_update(void)
 {
-    CP_Matrix mat = CP_Matrix_RotateRadians((float)M_PI / 2);
+    CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
+
+    // Move (0, 0) to the middle of the window first
+    CP_Settings_Translate(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f);
+
+    // Turn a quarter of the way around: pi / 2 radians, or 90 degrees
+    CP_Matrix mat = CP_Matrix_RotateRadians(3.14159265f / 2.0f);
+
+    // The rectangle is turned 90 degrees
+    CP_Settings_ApplyMatrix(mat);
+    CP_Graphics_DrawRect(0.0f, 0.0f, 100.0f, 60.0f);
 }
 ```
 
 ## Related
 * [CP_Matrix](Types/#CP_Matrix)
+* [CP_Matrix_Rotate](Matrix/#CP_Matrix_Rotate)
+* [CP_Settings_Translate](Settings/#CP_Settings_Translate)
+* [CP_Settings_ApplyMatrix](Settings/#CP_Settings_ApplyMatrix)
+* [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
 
 # CP_Matrix_Transpose
 Creates a [CP_Matrix](Types/#CP_Matrix) that is the transposition of the given [CP_Matrix](Types/#CP_Matrix).
@@ -232,14 +308,28 @@ CP_Matrix CP_Matrix_Transpose(CP_Matrix original);
 ```C
 void game_update(void)
 {
-    CP_Matrix mat1 = CP_Matrix_Set(0, -1, 20, 1, 0, 10, 0, 0, 1);
-    CP_Matrix transposed = CP_Matrix_Transpose(mat1);
+    CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
+
+    // Move (0, 0) to the middle of the window first
+    CP_Settings_Translate(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f);
+
+    // For a rotation, the transpose turns the other way: this undoes the 30 degree turn
+    CP_Matrix turn = CP_Matrix_Rotate(30.0f);
+    CP_Matrix mat = CP_Matrix_Multiply(turn, CP_Matrix_Transpose(turn));
+
+    // The rectangle isn't turned at all
+    CP_Settings_ApplyMatrix(mat);
+    CP_Graphics_DrawRect(0.0f, 0.0f, 100.0f, 60.0f);
 }
 ```
 
 ## Related
 * [CP_Matrix](Types/#CP_Matrix)
-* [CP_Matrix_Set](#CP_Matrix_Set)
+* [CP_Matrix_Rotate](Matrix/#CP_Matrix_Rotate)
+* [CP_Matrix_Multiply](Matrix/#CP_Matrix_Multiply)
+* [CP_Settings_Translate](Settings/#CP_Settings_Translate)
+* [CP_Settings_ApplyMatrix](Settings/#CP_Settings_ApplyMatrix)
+* [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
 
 # CP_Matrix_Inverse
 Creates a [CP_Matrix](Types/#CP_Matrix) that is the inverse of the given [CP_Matrix](Types/#CP_Matrix).
@@ -259,14 +349,27 @@ CP_Matrix CP_Matrix_Inverse(CP_Matrix original);
 ```C
 void game_update(void)
 {
-    CP_Matrix mat1 = CP_Matrix_Set(0, -1, 20, 1, 0, 10, 0, 0, 1);
-    CP_Matrix inveresed = CP_Matrix_Inverse(mat1);
+    CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
+
+    // Turn by 30 degrees and move to (300, 200)
+    CP_Matrix mat = CP_Matrix_Set(0.866f, -0.5f, 300.0f,
+                                  0.5f, 0.866f, 200.0f,
+                                  0.0f, 0.0f, 1.0f);
+    CP_Settings_ApplyMatrix(mat);
+    CP_Graphics_DrawRect(0.0f, 0.0f, 100.0f, 60.0f);
+
+    // The inverse undoes it: this circle is drawn at (0, 0) of the window
+    CP_Settings_ApplyMatrix(CP_Matrix_Inverse(mat));
+    CP_Graphics_DrawCircle(0.0f, 0.0f, 60.0f);
 }
 ```
 
 ## Related
 * [CP_Matrix](Types/#CP_Matrix)
-* [CP_Matrix_Set](#CP_Matrix_Set)
+* [CP_Matrix_Set](Matrix/#CP_Matrix_Set)
+* [CP_Settings_ApplyMatrix](Settings/#CP_Settings_ApplyMatrix)
+* [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
+* [CP_Graphics_DrawCircle](Graphics/#CP_Graphics_DrawCircle)
 
 # CP_Matrix_Multiply
 Creates a new [CP_Matrix](Types/#CP_Matrix) that is the result of multiplying the given matrices.
@@ -287,13 +390,26 @@ CP_Matrix CP_Matrix_Multiply(CP_Matrix a, CP_Matrix b);
 ```C
 void game_update(void)
 {
-    CP_Matrix mat1 = CP_Matrix_Set(0, -1, 20, 1, 0, 10, 0, 0, 1);
-    CP_Matrix inversed = CP_Matrix_Inverse(mat1);
-    CP_Matrix multiply = CP_Matrix_Multiply(mat1, inversed); // Gives identity matrix
+    CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
+
+    // Move (0, 0) to the middle of the window first
+    CP_Settings_Translate(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f);
+
+    // One matrix that turns by 20 degrees and then doubles the size.
+    // The matrix on the right is applied first.
+    CP_Matrix mat = CP_Matrix_Multiply(CP_Matrix_Rotate(20.0f), CP_Matrix_Scale(CP_Vector_Set(2.0f, 2.0f)));
+
+    // The rectangle is drawn 200x120, turned 20 degrees
+    CP_Settings_ApplyMatrix(mat);
+    CP_Graphics_DrawRect(0.0f, 0.0f, 100.0f, 60.0f);
 }
 ```
 
 ## Related
 * [CP_Matrix](Types/#CP_Matrix)
-* [CP_Matrix_Set](#CP_Matrix_Set)
-* [CP_Matrix_Inverse](#CP_Matrix_Inverse)
+* [CP_Matrix_Rotate](Matrix/#CP_Matrix_Rotate)
+* [CP_Matrix_Scale](Matrix/#CP_Matrix_Scale)
+* [CP_Vector_Set](Vector/#CP_Vector_Set)
+* [CP_Settings_Translate](Settings/#CP_Settings_Translate)
+* [CP_Settings_ApplyMatrix](Settings/#CP_Settings_ApplyMatrix)
+* [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)

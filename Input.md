@@ -384,7 +384,13 @@ This function has no parameters.
 
 ## Example
 ```C
-CP_Color bgColor = CP_Color_Create(0, 255, 0, 255);
+CP_Color bgColor;
+
+void game_init(void)
+{
+    // A global can't start out as a function's result in C, so set it here
+    bgColor = CP_Color_Create(0, 255, 0, 255);
+}
 
 void game_update(void)
 {
@@ -419,7 +425,13 @@ This function has no parameters.
 
 ## Example
 ```C
-CP_Color bgColor = CP_Color_Create(0, 255, 0, 255);
+CP_Color bgColor;
+
+void game_init(void)
+{
+    // A global can't start out as a function's result in C, so set it here
+    bgColor = CP_Color_Create(0, 255, 0, 255);
+}
 
 void game_update(void)
 {
@@ -499,28 +511,24 @@ This function has no parameters.
 
 ## Example
 ```C
-float prevMouseWheel = 0.0f;
-CP_Color bgColor = CP_Color_Create(62, 157, 189, 255);
+float circleSize = 100.0f;
 
 void game_update(void)
 {
-    float newMouseWheel = CP_Input_MouseWheel();
-    if (newMouseWheel > prevMouseWheel)
-    {
-        bgColor.a += 1;
-    }
-    else if (newMouseWheel < prevMouseWheel)
-    {
-        bgColor.a -= 1;
-    }
+    // Scrolling up makes the circle bigger, scrolling down makes it smaller
+    circleSize += CP_Input_MouseWheel() * 10.0f;
+    circleSize = CP_Math_ClampFloat(circleSize, 10.0f, 400.0f);
 
-    CP_Graphics_ClearBackground(bgColor);
+    CP_Graphics_ClearBackground(CP_Color_Create(62, 157, 189, 255));
+    CP_Graphics_DrawCircle(CP_Input_GetMouseX(), CP_Input_GetMouseY(), circleSize);
 }
 ```
 
 ## Related
-* [CP_Color_Create](Color/#CP_Color_Create)
+* [CP_Math_ClampFloat](Math/#CP_Math_ClampFloat)
+* [CP_Graphics_DrawCircle](Graphics/#CP_Graphics_DrawCircle)
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+* [CP_Color_Create](Color/#CP_Color_Create)
 
 # CP_Input_GetMouseX
 This function returns the current horizontal coordinate of the mouse. This will track the position of the mouse anywhere on the screen, even if the window is in the background.
@@ -656,11 +664,25 @@ This function has no parameters.
 
 ## Example
 ```C
-float horizontalChange = CP_Input_GetMouseDeltaX();
+float circleX = 300.0f;
+
+void game_update(void)
+{
+    // Dragging with the left button held moves the circle sideways
+    if (CP_Input_MouseDown(MOUSE_BUTTON_LEFT))
+    {
+        circleX += CP_Input_GetMouseDeltaX();
+    }
+
+    CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
+    CP_Graphics_DrawCircle(circleX, 300.0f, 80.0f);
+}
 ```
 
 ## Related
 * [CP_Input_GetMouseDeltaY](#CP_Input_GetMouseDeltaY)
+* [CP_Input_MouseDown](#CP_Input_MouseDown)
+* [CP_Graphics_DrawCircle](Graphics/#CP_Graphics_DrawCircle)
 
 # CP_Input_GetMouseDeltaY
 This function returns the difference between the mouse's vertical coordinate on the previous frame and on this frame.
@@ -678,11 +700,25 @@ This function has no parameters.
 
 ## Example
 ```C
-float verticalChange = CP_Input_GetMouseDeltaY();
+float circleY = 300.0f;
+
+void game_update(void)
+{
+    // Dragging with the left button held moves the circle up and down
+    if (CP_Input_MouseDown(MOUSE_BUTTON_LEFT))
+    {
+        circleY += CP_Input_GetMouseDeltaY();
+    }
+
+    CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
+    CP_Graphics_DrawCircle(300.0f, circleY, 80.0f);
+}
 ```
 
 ## Related
 * [CP_Input_GetMouseDeltaX](#CP_Input_GetMouseDeltaX)
+* [CP_Input_MouseDown](#CP_Input_MouseDown)
+* [CP_Graphics_DrawCircle](Graphics/#CP_Graphics_DrawCircle)
 
 # CP_Input_GetMouseWorldX
 Returns the current horizontal coordinate of the mouse in world space. This means that the mouse position will be translated by any transformation functions called ([CP_Settings_Translate](Settings/#CP_Settings_Translate), [CP_Settings_Scale](Settings/#CP_Settings_Scale), [CP_Settings_Rotate](Settings/#CP_Settings_Rotate)). This will track the position of the mouse anywhere on the screen, even if the window is in the background.
@@ -832,7 +868,13 @@ CP_BOOL CP_Input_GamepadReleased(CP_GAMEPAD button);
 
 ## Example
 ```C
-CP_Color bgColor = CP_Color_Create(255, 0, 0, 255);
+CP_Color bgColor;
+
+void game_init(void)
+{
+    // A global can't start out as a function's result in C, so set it here
+    bgColor = CP_Color_Create(255, 0, 0, 255);
+}
 
 void game_update(void)
 {
@@ -868,7 +910,13 @@ CP_BOOL CP_Input_GamepadReleasedAdvanced(CP_GAMEPAD button, unsigned gamepadInde
 
 ## Example
 ```C
-CP_Color bgColor = CP_Color_Create(255, 0, 0, 255);
+CP_Color bgColor;
+
+void game_init(void)
+{
+    // A global can't start out as a function's result in C, so set it here
+    bgColor = CP_Color_Create(255, 0, 0, 255);
+}
 
 void game_update(void)
 {

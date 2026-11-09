@@ -537,7 +537,7 @@ Sets the type of math to be used when doing anti-aliasing. See [CP_IMAGE_FILTER_
 void CP_Settings_ImageFilterMode(CP_IMAGE_FILTER_MODE filterMode);
 ```
 
-### Paramters
+### Parameters
 * filterMode ([CP_IMAGE_FILTER_MODE](Types/#CP_IMAGE_FILTER_MODE)) - The mode to use when anti-aliasing.
 
 ### Return
@@ -577,7 +577,7 @@ Sets the behavior for what happens when a texture is sampled outside its bounds.
 void CP_Settings_ImageWrapMode(CP_IMAGE_WRAP_MODE wrapMode);
 ```
 
-### Paramters
+### Parameters
 * wrapMode ([CP_IMAGE_WRAP_MODE](Types/#CP_IMAGE_WRAP_MODE)) - The mode to use for texture wrapping.
 
 ### Return
