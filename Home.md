@@ -10,6 +10,7 @@ CProcessing runs on Windows, Linux and macOS, with the same functions on every p
 * **Windows with CMake (for example in VS Code):** copy the [Processing_Empty_CMake](https://github.com/DigiPen-Faculty/CProcessing/tree/main/Processing_Empty_CMake) folder from the repository. It's the same starter project without the built library, so its first build downloads CProcessing and builds it from source.
 * **Building CProcessing from source:** see [BUILDING.md](https://github.com/DigiPen-Faculty/CProcessing/blob/main/BUILDING.md).
 * **What changed in each version:** see the [Changelog](https://github.com/DigiPen-Faculty/CProcessing/blob/main/CHANGELOG.md).
+* **Offline?** Each release on the [Releases page](https://github.com/DigiPen-Faculty/CProcessing/releases) has this documentation as `CProcessing-Offline-Documentation.zip` (unzip it and open `Open CProcessing Docs.html`) and as a PDF, `CProcessing-Documentation.pdf`.
 
 Every program has the same shape: functions for a game state's start, every frame, and end, handed to [CP_Engine_SetNextGameState](Engine/#CP_Engine_SetNextGameState), then [CP_Engine_Run](Engine/#CP_Engine_Run).
 
