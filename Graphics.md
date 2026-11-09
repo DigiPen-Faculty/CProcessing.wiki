@@ -235,8 +235,10 @@ This function does not return anything.
 ```C
 void game_update(void)
 {
-    // draw a 100x50 rectangle rotated by 45 degrees
-    CP_Graphics_DrawRectAdvanced(CP_Input_GetMouseX(), CP_Input_GetMouseY(), 100.0f, 50.0f, 45.0f);
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+
+    // draw a 100x50 rectangle at the mouse, rotated by 45 degrees, with corners rounded by 10
+    CP_Graphics_DrawRectAdvanced(CP_Input_GetMouseX(), CP_Input_GetMouseY(), 100.0f, 50.0f, 45.0f, 10.0f);
 }
 ```
 

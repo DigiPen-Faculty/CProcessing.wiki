@@ -6,7 +6,8 @@ CProcessing runs on Windows, Linux and macOS, with the same functions on every p
 
 # Getting started
 * **Windows with Visual Studio:** download `CProcessingTemplate.zip` from the [Releases page](https://github.com/DigiPen-Faculty/CProcessing/releases), unzip it and open the solution.
-* **Linux or macOS, or Windows with CMake:** download `CProcessingTemplate-linux-x64.zip` or `CProcessingTemplate-macos.zip` from the [Releases page](https://github.com/DigiPen-Faculty/CProcessing/releases). Each is a CMake starter project; its README says how to build and run it.
+* **Linux or macOS:** download `CProcessingTemplate-linux-x64.zip` or `CProcessingTemplate-macos.zip` from the [Releases page](https://github.com/DigiPen-Faculty/CProcessing/releases). Each is a CMake starter project with CProcessing already built; its README says how to build and run it.
+* **Windows with CMake (for example in VS Code):** copy the [Processing_Empty_CMake](https://github.com/DigiPen-Faculty/CProcessing/tree/main/Processing_Empty_CMake) folder from the repository. It's the same starter project without the built library, so its first build downloads CProcessing and builds it from source.
 * **Building CProcessing from source:** see [BUILDING.md](https://github.com/DigiPen-Faculty/CProcessing/blob/main/BUILDING.md).
 * **What changed in each version:** see the [Changelog](https://github.com/DigiPen-Faculty/CProcessing/blob/main/CHANGELOG.md).
 

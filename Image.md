@@ -34,26 +34,28 @@ CP_Image CP_Image_Load(const char* filepath);
 
 ## Example
 ```C
-CP_Image justinFace = NULL;
+CP_Image logo = NULL;
 
 void game_init(void)
 {
-    justinFace = CP_Image_Load("./Assets/Justins_face.png");
+    // The DigiPen logo from the template's Assets folder (1026 x 249 pixels)
+    logo = CP_Image_Load("Assets/DigiPen_RED.png");
 }
 
 void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
-    int width = CP_System_GetWindowWidth();
-    int height = CP_System_GetWindowHeight();
+    float centerX = CP_System_GetWindowWidth() / 2.0f;
+    float centerY = CP_System_GetWindowHeight() / 2.0f;
 
-    CP_Image_Draw(justinFace, width / 2, height / 2, width / 2, width / 2, 255);
+    // In the middle of the window, at half the logo's size
+    CP_Image_Draw(logo, centerX, centerY, 513.0f, 125.0f, 255);
 }
 
 void game_exit(void)
 {
-    CP_Image_Free(&justinFace);
+    CP_Image_Free(&logo);
 }
 ```
 
@@ -82,26 +84,28 @@ This function does not return anything.
 
 ## Example
 ```C
-CP_Image justinFace = NULL;
+CP_Image logo = NULL;
 
 void game_init(void)
 {
-    justinFace = CP_Image_Load("./Assets/Justins_face.png");
+    // The DigiPen logo from the template's Assets folder (1026 x 249 pixels)
+    logo = CP_Image_Load("Assets/DigiPen_RED.png");
 }
 
 void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
-    int width = CP_System_GetWindowWidth();
-    int height = CP_System_GetWindowHeight();
+    float centerX = CP_System_GetWindowWidth() / 2.0f;
+    float centerY = CP_System_GetWindowHeight() / 2.0f;
 
-    CP_Image_Draw(justinFace, width / 2, height / 2, width / 2, width / 2, 255);
+    // In the middle of the window, at half the logo's size
+    CP_Image_Draw(logo, centerX, centerY, 513.0f, 125.0f, 255);
 }
 
 void game_exit(void)
 {
-    CP_Image_Free(&justinFace);
+    CP_Image_Free(&logo);
 }
 ```
 
@@ -130,33 +134,34 @@ int CP_Image_GetWidth(CP_Image img);
 
 ## Example
 ```C
-CP_Image justinFace = NULL;
+CP_Image logo = NULL;
 
 void game_init(void)
 {
-    justinFace = CP_Image_Load("./Assets/Justins_face.png");
+    // The DigiPen logo from the template's Assets folder (1026 x 249 pixels)
+    logo = CP_Image_Load("Assets/DigiPen_RED.png");
 }
 
 void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
-    int width = CP_Image_GetWidth(justinFace);
+    // Half the image's own size, so it keeps its shape
+    float width = CP_Image_GetWidth(logo) / 2.0f;
+    float height = CP_Image_GetHeight(logo) / 2.0f;
 
-    int windowWidth = CP_System_GetWindowWidth();
-    int windowHeight = CP_System_GetWindowHeight();
-
-    CP_Image_Draw(justinFace, windowWidth / 2, windowHeight / 2, windowWidth / 2, windowHeight / 2, 255);
+    CP_Image_Draw(logo, CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f, width, height, 255);
 }
 
 void game_exit(void)
 {
-    CP_Image_Free(&justinFace);
+    CP_Image_Free(&logo);
 }
 ```
 
 ## Related
 * [CP_Image](Types/#CP_Image)
+* [CP_Image_GetHeight](Image/#CP_Image_GetHeight)
 * [CP_Image_Load](Image/#CP_Image_Load)
 * [CP_Image_Draw](Image/#CP_Image_Draw)
 * [CP_Image_Free](Image/#CP_Image_Free)
@@ -181,33 +186,34 @@ int CP_Image_GetHeight(CP_Image img);
 
 ## Example
 ```C
-CP_Image justinFace = NULL;
+CP_Image logo = NULL;
 
 void game_init(void)
 {
-    justinFace = CP_Image_Load("./Assets/Justins_face.png");
+    // The DigiPen logo from the template's Assets folder (1026 x 249 pixels)
+    logo = CP_Image_Load("Assets/DigiPen_RED.png");
 }
 
 void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
-    int height = CP_Image_GetHeight(justinFace);
+    // Half the image's own size, so it keeps its shape
+    float width = CP_Image_GetWidth(logo) / 2.0f;
+    float height = CP_Image_GetHeight(logo) / 2.0f;
 
-    int windowWidth = CP_System_GetWindowWidth();
-    int windowHeight = CP_System_GetWindowHeight();
-
-    CP_Image_Draw(justinFace, windowWidth / 2, windowHeight / 2, windowWidth / 2, windowHeight / 2, 255);
+    CP_Image_Draw(logo, CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f, width, height, 255);
 }
 
 void game_exit(void)
 {
-    CP_Image_Free(&justinFace);
+    CP_Image_Free(&logo);
 }
 ```
 
 ## Related
 * [CP_Image](Types/#CP_Image)
+* [CP_Image_GetWidth](Image/#CP_Image_GetWidth)
 * [CP_Image_Load](Image/#CP_Image_Load)
 * [CP_Image_Draw](Image/#CP_Image_Draw)
 * [CP_Image_Free](Image/#CP_Image_Free)
@@ -237,26 +243,28 @@ This function does not return anything.
 
 ## Example
 ```C
-CP_Image justinFace = NULL;
+CP_Image logo = NULL;
 
 void game_init(void)
 {
-    justinFace = CP_Image_Load("./Assets/Justins_face.png");
+    // The DigiPen logo from the template's Assets folder (1026 x 249 pixels)
+    logo = CP_Image_Load("Assets/DigiPen_RED.png");
 }
 
 void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
-    int width = CP_System_GetWindowWidth();
-    int height = CP_System_GetWindowHeight();
+    float centerX = CP_System_GetWindowWidth() / 2.0f;
+    float centerY = CP_System_GetWindowHeight() / 2.0f;
 
-    CP_Image_Draw(justinFace, width / 2, height / 2, width / 2, width / 2, 255);
+    // In the middle of the window, at half the logo's size
+    CP_Image_Draw(logo, centerX, centerY, 513.0f, 125.0f, 255);
 }
 
 void game_exit(void)
 {
-    CP_Image_Free(&justinFace);
+    CP_Image_Free(&logo);
 }
 
 ```
@@ -292,26 +300,28 @@ This function does not return anything.
 
 ## Example
 ```C
-CP_Image justinFace = NULL;
+CP_Image logo = NULL;
 
 void game_init(void)
 {
-    justinFace = CP_Image_Load("./Assets/Justins_face.png");
+    // The DigiPen logo from the template's Assets folder (1026 x 249 pixels)
+    logo = CP_Image_Load("Assets/DigiPen_RED.png");
 }
 
 void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
-    int width = CP_System_GetWindowWidth();
-    int height = CP_System_GetWindowHeight();
+    float centerX = CP_System_GetWindowWidth() / 2.0f;
+    float centerY = CP_System_GetWindowHeight() / 2.0f;
 
-    CP_Image_DrawAdvanced(justinFace, width / 2, height / 2, width / 2, width / 2, 255, 180);
+    // In the middle of the window, at half size, turned 15 degrees clockwise
+    CP_Image_DrawAdvanced(logo, centerX, centerY, 513.0f, 125.0f, 255, 15.0f);
 }
 
 void game_exit(void)
 {
-    CP_Image_Free(&justinFace);
+    CP_Image_Free(&logo);
 }
 ```
 
@@ -349,30 +359,33 @@ This function does not return anything.
 
 ## Example
 ```C
-CP_Image justinFace = NULL;
+CP_Image logo = NULL;
 
 void game_init(void)
 {
-    justinFace = CP_Image_Load("./Assets/Justins_face.png");
+    // The DigiPen logo from the template's Assets folder (1026 x 249 pixels)
+    logo = CP_Image_Load("Assets/DigiPen_RED.png");
 }
 
 void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
-    int width = CP_System_GetWindowWidth();
-    int height = CP_System_GetWindowHeight();
+    float centerX = CP_System_GetWindowWidth() / 2.0f;
+    float centerY = CP_System_GetWindowHeight() / 2.0f;
 
-    int imageWidth = CP_Image_GetWidth(justinFace);
-    int imageHeight = CP_Image_GetHeight(justinFace);
+    float imageWidth = (float)CP_Image_GetWidth(logo);
+    float imageHeight = (float)CP_Image_GetHeight(logo);
 
-    // draws the top left quarter of the image
-    CP_Image_DrawSubImage(justinFace, (width / 2), (height / 2), width, height, 0, 0, imageWidth / 2, imageHeight / 2, 255);
+    // The left half of the logo (from x = 0 to half its width, top to bottom),
+    // drawn at its own size in the middle of the window
+    CP_Image_DrawSubImage(logo, centerX, centerY, imageWidth / 2.0f, imageHeight,
+                          0.0f, 0.0f, imageWidth / 2.0f, imageHeight, 255);
 }
 
 void game_exit(void)
 {
-    CP_Image_Free(&justinFace);
+    CP_Image_Free(&logo);
 }
 ```
 
@@ -418,7 +431,8 @@ float angle = 0.0f;
 
 void game_init(void)
 {
-    spriteSheet = CP_Image_Load("./Assets/sprites.png");
+    // A sprite sheet you added to your Assets folder, with 64x64 frames
+    spriteSheet = CP_Image_Load("Assets/sprites.png");
 }
 
 void game_update(void)
@@ -463,39 +477,41 @@ CP_Image CP_Image_CreateFromData(int w, int h, unsigned char* pixelDataInput);
 
 ## Example
 ```C
-CP_Image justinFace = NULL;
+CP_Image stripes = NULL;
 
 void game_init(void)
 {
+    // Red, green, blue and alpha for each pixel, row by row
     unsigned char pixelData[] = {
-        255, 0, 0, 255, 255, 0, 0, 255, // 2 red pixels
-        0, 0, 255, 255, 0, 0, 255, 255    // 2 blue pixels
+        255, 0, 0, 255,   255, 0, 0, 255,  // top row: 2 red pixels
+        0, 0, 255, 255,   0, 0, 255, 255   // bottom row: 2 blue pixels
     };
 
-
-    justinFace = CP_Image_CreateFromData(2, 2, pixelData);
+    stripes = CP_Image_CreateFromData(2, 2, pixelData);
 }
 
 void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
-    int width = CP_System_GetWindowWidth();
-    int height = CP_System_GetWindowHeight();
+    float width = (float)CP_System_GetWindowWidth();
+    float height = (float)CP_System_GetWindowHeight();
 
-        // draws the top left quarter of the image
-    CP_Image_Draw(justinFace, width / 2, height / 2, width, height, 255);
+    // The 2x2 image stretched over the whole window. The image filter blends
+    // the red into the blue; CP_IMAGE_FILTER_NEAREST would keep them sharp.
+    CP_Image_Draw(stripes, width / 2.0f, height / 2.0f, width, height, 255);
 }
 
 void game_exit(void)
 {
-    CP_Image_Free(&justinFace);
+    CP_Image_Free(&stripes);
 }
 ```
 
 ## Related
 * [CP_Image_Draw](Image/#CP_Image_Draw)
 * [CP_Image_Free](Image/#CP_Image_Free)
+* [CP_Settings_ImageFilterMode](Settings/#CP_Settings_ImageFilterMode)
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 * [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_System_GetWindowWidth](System/#CP_System_GetWindowWidth)
@@ -522,20 +538,47 @@ CP_Image CP_Image_Screenshot(int x, int y, int w, int h);
 
 ## Example
 ```C
+CP_Image screenshot = NULL;
+
+void game_init(void)
+{
+    // Draw images from their top left corner
+    CP_Settings_ImageMode(CP_POSITION_CORNER);
+}
+
 void game_update(void)
 {
+    int windowWidth = CP_System_GetWindowWidth();
+    int windowHeight = CP_System_GetWindowHeight();
+
+    // Something to take a picture of: a circle that follows the mouse
+    CP_Graphics_ClearBackground(CP_Color_Create(60, 60, 60, 255));
+    CP_Graphics_DrawCircle(CP_Input_GetMouseX(), CP_Input_GetMouseY(), 80.0f);
+
+    // S takes a screenshot of the entire window, replacing the last one
     if (CP_Input_KeyTriggered(KEY_S))
     {
-        int windowWidth = CP_System_GetWindowWidth();
-        int windowHeight = CP_System_GetWindowHeight();
-
-        // Take a screenshot of the entire window
-        CP_Image screenshot = CP_Image_Screenshot(0, 0, windowWidth, windowHeight);
+        CP_Image_Free(&screenshot);
+        screenshot = CP_Image_Screenshot(0, 0, windowWidth, windowHeight);
     }
+
+    // Show the last screenshot at a quarter size in the top left corner
+    if (screenshot != NULL)
+    {
+        CP_Image_Draw(screenshot, 10.0f, 10.0f, windowWidth / 4.0f, windowHeight / 4.0f, 255);
+    }
+}
+
+void game_exit(void)
+{
+    CP_Image_Free(&screenshot);
 }
 ```
 
 ## Related
+* [CP_Image_Draw](Image/#CP_Image_Draw)
+* [CP_Image_Free](Image/#CP_Image_Free)
+* [CP_Settings_ImageMode](Settings/#CP_Settings_ImageMode)
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 * [CP_System_GetWindowWidth](System/#CP_System_GetWindowWidth)
 * [CP_System_GetWindowHeight](System/#CP_System_GetWindowHeight)
@@ -561,8 +604,8 @@ CP_Image myImage;
 
 void game_init(void)
 {
-    // Load an image
-    myImage = CP_Image_Load("./Assets/Tree.png");
+    // The black DigiPen logo from the template's Assets folder
+    myImage = CP_Image_Load("Assets/DigiPen_BLACK.png");
 
     // Get the size of the array using the image width and height
     int arraySize = CP_Image_GetWidth(myImage) * CP_Image_GetHeight(myImage);
@@ -592,7 +635,8 @@ void game_init(void)
 
 void game_update(void)
 {
-    CP_Image_Draw(myImage, 50, 100, 100, 200, 255);
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    CP_Image_Draw(myImage, CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f, 513.0f, 125.0f, 255);
 }
 ```
 
@@ -626,8 +670,8 @@ CP_Image myImage;
 
 void game_init(void)
 {
-    // Load an image
-    myImage = CP_Image_Load("./Assets/Tree.png");
+    // The black DigiPen logo from the template's Assets folder
+    myImage = CP_Image_Load("Assets/DigiPen_BLACK.png");
 
     // Get the size of the array using the image width and height
     int arraySize = CP_Image_GetWidth(myImage) * CP_Image_GetHeight(myImage);
@@ -657,7 +701,8 @@ void game_init(void)
 
 void game_update(void)
 {
-    CP_Image_Draw(myImage, 50, 100, 100, 200, 255);
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    CP_Image_Draw(myImage, CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f, 513.0f, 125.0f, 255);
 }
 ```
 

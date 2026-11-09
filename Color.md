@@ -28,21 +28,21 @@ CP_Color CP_Color_Create(int r, int g, int b, int a);
 
 ## Example
 ```C
-void game_init(void)
+void game_update(void)
 {
-    // Use the CP_Color_Create function to create a variable
-    CP_Color color1 = CP_Color_Create(255, 40, 100, 255);
+    // Use CP_Color_Create to make a color variable
+    CP_Color berry = CP_Color_Create(255, 40, 100, 255);
 
-    // Set the background with color1 (berry red)
-    CP_Graphics_ClearBackground(color1);
+    // Fill the window with it (berry red)
+    CP_Graphics_ClearBackground(berry);
 
-    // Create a color and pass it directly as a function parameter
+    // Or create a color right where a function needs one (light blue)
     CP_Settings_Fill(CP_Color_Create(0, 200, 255, 255));
 
-    // Draw a rectangle at the top left of the screen (blue)
-    float rectWidth = CP_System_GetDisplayWidth() * 0.5f;
-    float rectHeight = CP_System_GetDisplayHeight() * 0.5f;
-    CP_Graphics_DrawRect(0, 0, rectWidth, rectHeight);
+    // Draw a square in the middle of the window
+    float centerX = CP_System_GetWindowWidth() / 2.0f;
+    float centerY = CP_System_GetWindowHeight() / 2.0f;
+    CP_Graphics_DrawRect(centerX, centerY, 200.0f, 200.0f);
 }
 ```
 
@@ -50,8 +50,8 @@ void game_init(void)
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 * [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
 * [CP_Settings_Fill](Settings/#CP_Settings_Fill)
-* [CP_System_GetDisplayWidth](System/#CP_System_GetDisplayWidth)
-* [CP_System_GetDisplayHeight](System/#CP_System_GetDisplayHeight)
+* [CP_System_GetWindowWidth](System/#CP_System_GetWindowWidth)
+* [CP_System_GetWindowHeight](System/#CP_System_GetWindowHeight)
 
 
 # CP_Color_CreateHex
@@ -70,14 +70,32 @@ CP_Color CP_Color_CreateHex(int hexCode);
 
 ## Example
 ```C
-CP_Color red = CP_Color_CreateHex(0xFF0000FF);
-CP_Color green = CP_Color_CreateHex(0x00FF00FF);
-CP_Color blue = CP_Color_CreateHex(0x0000FFFF);
-CP_Color white = CP_Color_CreateHex(0xFFFFFFFF);
+void game_update(void)
+{
+    // Two hex digits each for red, green, blue and alpha: 0xRRGGBBAA
+    CP_Color red = CP_Color_CreateHex(0xFF0000FF);
+    CP_Color green = CP_Color_CreateHex(0x00FF00FF);
+    CP_Color blue = CP_Color_CreateHex(0x0000FFFF);
+    CP_Color white = CP_Color_CreateHex(0xFFFFFFFF);
+
+    // A dark grey background, then a square of each color
+    CP_Graphics_ClearBackground(CP_Color_CreateHex(0x202020FF));
+    CP_Settings_Fill(red);
+    CP_Graphics_DrawRect(80.0f, 100.0f, 60.0f, 60.0f);
+    CP_Settings_Fill(green);
+    CP_Graphics_DrawRect(160.0f, 100.0f, 60.0f, 60.0f);
+    CP_Settings_Fill(blue);
+    CP_Graphics_DrawRect(240.0f, 100.0f, 60.0f, 60.0f);
+    CP_Settings_Fill(white);
+    CP_Graphics_DrawRect(320.0f, 100.0f, 60.0f, 60.0f);
+}
 ```
 
 ## Related
 * [CP_Color_Create](Color/#CP_Color_Create)
+* [CP_Settings_Fill](Settings/#CP_Settings_Fill)
+* [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 
 # CP_Color_Lerp
 Linearly interpolate (lerp) between two given [CP_Color](Types/#CP_Color) inputs using an interpolation factor from 0.0 to 1.0. Returns the newly computed color.
@@ -111,11 +129,11 @@ void game_update(void)
     CP_Color blue = CP_Color_Create(0, 0, 255, 255);
     CP_Color white = CP_Color_Create(255, 255, 255, 255);
 
-    // Get the mouse position relative to the canvas
-    float mx = (float)CP_Input_GetMouseWorldX() / (float)CP_System_GetDisplayWidth();
-    float my = (float)CP_Input_GetMouseWorldY() / (float)CP_System_GetDisplayHeight();
+    // How far across and down the window the mouse is, from 0 to 1
+    float mx = CP_Input_GetMouseX() / (float)CP_System_GetWindowWidth();
+    float my = CP_Input_GetMouseY() / (float)CP_System_GetWindowHeight();
 
-    // Clamp the values
+    // Keep them in that range when the mouse is outside the window
     mx = CP_Math_ClampFloat(mx, 0.0f, 1.0f);
     my = CP_Math_ClampFloat(my, 0.0f, 1.0f);
 
@@ -133,10 +151,10 @@ void game_update(void)
 
 ## Related
 * [CP_Color_Create](Color/#CP_Color_Create)
-* [CP_Input_GetMouseWorldX](Input/#CP_Input_GetMouseWorldX)
-* [CP_Input_GetMouseWorldY](Input/#CP_Input_GetMouseWorldY)
-* [CP_System_GetDisplayWidth](System/#CP_System_GetDisplayWidth)
-* [CP_System_GetDisplayHeight](System/#CP_System_GetDisplayHeight)
+* [CP_Input_GetMouseX](Input/#CP_Input_GetMouseX)
+* [CP_Input_GetMouseY](Input/#CP_Input_GetMouseY)
+* [CP_System_GetWindowWidth](System/#CP_System_GetWindowWidth)
+* [CP_System_GetWindowHeight](System/#CP_System_GetWindowHeight)
 * [CP_Math_ClampFloat](Math/#CP_Math_ClampFloat)
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 
@@ -251,10 +269,10 @@ void game_update(void)
     CP_ColorHSL start = CP_ColorHSL_Create(0, 100, 50, 255);
     CP_ColorHSL end = CP_ColorHSL_Create(359, 100, 50, 255);
 
-    // Get the mouse position relative to the canvas
-    float mx = (float)CP_Input_GetMouseWorldX() / (float)CP_System_GetDisplayWidth();
+    // How far across the window the mouse is, from 0 to 1
+    float mx = CP_Input_GetMouseX() / (float)CP_System_GetWindowWidth();
 
-    // Clamp the values
+    // Keep it in that range when the mouse is outside the window
     mx = CP_Math_ClampFloat(mx, 0.0f, 1.0f);
 
     // Lerp the colors based on mouse position along the x-axis
@@ -268,8 +286,8 @@ void game_update(void)
 ## Related
 * [CP_ColorHSL_Create](Color/#CP_ColorHSL_Create)
 * [CP_Color_FromColorHSL](Color/#CP_Color_FromColorHSL)
-* [CP_Input_GetMouseWorldX](Input/#CP_Input_GetMouseWorldX)
-* [CP_System_GetDisplayWidth](System/#CP_System_GetDisplayWidth)
+* [CP_Input_GetMouseX](Input/#CP_Input_GetMouseX)
+* [CP_System_GetWindowWidth](System/#CP_System_GetWindowWidth)
 * [CP_Math_ClampFloat](Math/#CP_Math_ClampFloat)
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 
@@ -293,23 +311,31 @@ CP_ColorHSL CP_ColorHSL_FromColor(CP_Color rgb);
 ```C
 void game_update(void)
 {
-    // Get the current framecount and set the background to black
-    int frameCount = CP_System_GetFrameCount();
+    // Start from an RGB orange
+    CP_Color orange = CP_Color_Create(255, 140, 0, 255);
+
+    // In HSL, the hue is one number, so it's easy to change
+    CP_ColorHSL hsl = CP_ColorHSL_FromColor(orange);
+
+    // Moving the mouse across the window turns the hue once around the color wheel
+    float mx = CP_Math_ClampFloat(CP_Input_GetMouseX() / CP_System_GetWindowWidth(), 0.0f, 1.0f);
+    hsl.h = (hsl.h + (int)(mx * 360.0f)) % 360;
+
+    // The original color on the left, the new hue on the right
     CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
-
-    // Use framecount to slowly change the HSL color through all colors of the rainbow
-    CP_ColorHSL hsl = CP_ColorHSL_Create(360 - (frameCount * 3), 100, 50, 255);
-
-    // Convert from HSL to RGB to be used as the fill color and draw a rectangle
+    CP_Settings_Fill(orange);
+    CP_Graphics_DrawRect(120.0f, 200.0f, 150.0f, 150.0f);
     CP_Settings_Fill(CP_Color_FromColorHSL(hsl));
-    CP_Graphics_DrawRectAdvanced(10, 10, 380, 380, 0, 20);
+    CP_Graphics_DrawRect(300.0f, 200.0f, 150.0f, 150.0f);
 }
 ```
 
 ## Related
-* [CP_ColorHSL_Create](Color/#CP_ColorHSL_Create)
+* [CP_Color_FromColorHSL](Color/#CP_Color_FromColorHSL)
 * [CP_Color_Create](Color/#CP_Color_Create)
-* [CP_System_GetFrameCount](System/#CP_System_GetFrameCount)
+* [CP_Input_GetMouseX](Input/#CP_Input_GetMouseX)
+* [CP_System_GetWindowWidth](System/#CP_System_GetWindowWidth)
+* [CP_Math_ClampFloat](Math/#CP_Math_ClampFloat)
 * [CP_Settings_Fill](Settings/#CP_Settings_Fill)
-* [CP_Graphics_DrawRectAdvanced](Graphics/#CP_Graphics_DrawRectAdvanced)
+* [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)

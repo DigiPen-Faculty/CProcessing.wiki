@@ -24,16 +24,42 @@ This function has no parameters
 
 ## Example
 ```C
+CP_Font titleFont;
+
+void game_init(void)
+{
+    // A .ttf or .otf file you added to your Assets folder
+    titleFont = CP_Font_Load("Assets/MyFont.ttf");
+}
+
 void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 
-    CP_Font default = CP_Font_GetDefault();
+    // The title in the font you loaded
+    CP_Font_Set(titleFont);
+    CP_Settings_TextSize(48.0f);
+    CP_Font_DrawText("My Game", 50.0f, 100.0f);
+
+    // Back to the built-in font for the rest
+    CP_Font_Set(CP_Font_GetDefault());
+    CP_Settings_TextSize(20.0f);
+    CP_Font_DrawText("Press Enter to start", 50.0f, 160.0f);
+}
+
+void game_exit(void)
+{
+    CP_Font_Free(&titleFont);
 }
 ```
 
 ## Related
 * [CP_Font](Types/#CP_Font)
+* [CP_Font_Load](#CP_Font_Load)
+* [CP_Font_Set](#CP_Font_Set)
+* [CP_Font_DrawText](#CP_Font_DrawText)
+* [CP_Settings_TextSize](Settings/#CP_Settings_TextSize)
 * [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 
@@ -59,12 +85,14 @@ CP_Font myFont;
 
 void game_init(void)
 {
-    myFont = CP_Font_Load("Assets/Justins_Font.ttf");
+    // A .ttf or .otf file you added to your Assets folder
+    myFont = CP_Font_Load("Assets/MyFont.ttf");
 }
 
 void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 
     CP_Font_Set(myFont);
     CP_Font_DrawText("Hi Justin!", 100, 100);
@@ -105,7 +133,8 @@ CP_Font myFont;
 
 void game_init(void)
 {
-    myFont = CP_Font_Load("Assets/Justins_Font.ttf");
+    // A .ttf or .otf file you added to your Assets folder
+    myFont = CP_Font_Load("Assets/MyFont.ttf");
 }
 
 void game_exit(void)
@@ -139,12 +168,14 @@ CP_Font myFont;
 
 void game_init(void)
 {
-    myFont = CP_Font_Load("Assets/Justins_Font.ttf");
+    // A .ttf or .otf file you added to your Assets folder
+    myFont = CP_Font_Load("Assets/MyFont.ttf");
 }
 
 void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 
     CP_Font_Set(myFont);
     CP_Font_DrawText("Hi Justin!", 100, 100);
@@ -228,9 +259,11 @@ This function does not return anything
 ```C
 void game_update(void)
 {
-  CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 
-  CP_Font_DrawTextBox("Hi Justin!", 100, 100, 20);
+    // Text longer than the box's width wraps onto the next line
+    CP_Font_DrawTextBox("Hi Justin! This sentence is too long for one line.", 100.0f, 100.0f, 150.0f);
 }
 ```
 
