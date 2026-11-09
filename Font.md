@@ -24,7 +24,7 @@ This function has no parameters
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
@@ -57,12 +57,12 @@ CP_Font CP_Font_Load(const char* filepath);
 ```C
 CP_Font myFont;
 
-void init()
+void game_init(void)
 {
     myFont = CP_Font_Load("Assets/Justins_Font.ttf");
 }
 
-void update()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
@@ -70,7 +70,7 @@ void update()
     CP_Font_DrawText("Hi Justin!", 100, 100);
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Font_Free(&myFont);
 }
@@ -103,12 +103,12 @@ This function does not return anything.
 ```C
 CP_Font myFont;
 
-void init()
+void game_init(void)
 {
     myFont = CP_Font_Load("Assets/Justins_Font.ttf");
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Font_Free(&myFont);
 }
@@ -137,12 +137,12 @@ This function does not return anything.
 ```C
 CP_Font myFont;
 
-void init()
+void game_init(void)
 {
     myFont = CP_Font_Load("Assets/Justins_Font.ttf");
 }
 
-void update()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
@@ -150,7 +150,7 @@ void update()
     CP_Font_DrawText("Hi Justin!", 100, 100);
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Font_Free(&myFont);
 }
@@ -185,7 +185,7 @@ This function does not return anything
 #include <stdio.h>
 #include <stdlib.h>
 
-void update()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
@@ -226,7 +226,7 @@ This function does not return anything
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
   CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 

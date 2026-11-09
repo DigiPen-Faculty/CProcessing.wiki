@@ -34,7 +34,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Create the color green
     CP_Color myColor = CP_Color_Create(0, 255, 0, 255);
@@ -64,7 +64,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void init()
+void game_init(void)
 {
     // fill the background black to see the white points
     CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
@@ -79,7 +79,7 @@ void init()
     CP_Settings_LineCapMode(CP_LINE_CAP_ROUND);
 }
 
-void update()
+void game_update(void)
 {
     // Hide the cursor on this window
     CP_System_ShowCursor(false);
@@ -118,7 +118,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // set the stroke color to orange
     CP_Settings_Stroke(CP_Color_Create(255, 160, 20, 255));
@@ -161,7 +161,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // a line from (100, 100) to (200, 100) rotated 45 degrees about the center
     CP_Graphics_DrawLineAdvanced(100.0f, 100.0f, 200.0f, 100.0f, 45.0f);
@@ -192,7 +192,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Clear the background to a blue color
     CP_Graphics_ClearBackground(CP_Color_Create(20, 200, 255, 255));
@@ -233,7 +233,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // draw a 100x50 rectangle rotated by 45 degrees
     CP_Graphics_DrawRectAdvanced(CP_Input_GetMouseX(), CP_Input_GetMouseY(), 100.0f, 50.0f, 45.0f);
@@ -263,7 +263,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // set the background color
     CP_Graphics_ClearBackground(CP_Color_Create(255, 40, 200, 255));
@@ -303,7 +303,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Set the background color to red
     CP_Graphics_ClearBackground(CP_Color_Create(255, 100, 100, 255));
@@ -345,7 +345,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // draw a 100x50 ellipse rotated by 45 degrees at the mouse position
     CP_Graphics_DrawEllipseAdvanced(CP_Input_GetMouseX(), CP_Input_GetMouseY(), 100.0f, 50.0f, 45.0f);
@@ -377,7 +377,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // set the fill color to red
     CP_Settings_Fill(CP_Color_Create(255, 0, 0, 255));
@@ -428,7 +428,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // A triangle drawn based on the points (100, 100), (125, 150), (75, 150)
     // with a rotation of 15 degrees
@@ -462,7 +462,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // draw a quadrangle given four points
     //                     x       y
@@ -500,7 +500,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // draw a quad rotated by 45 degrees
     CP_Graphics_DrawQuadAdvanced(100.0f, 100.0f,  // corner 1
@@ -531,7 +531,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Start drawing a shape
     CP_Graphics_BeginShape();
@@ -567,7 +567,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Start drawing a shape
     CP_Graphics_BeginShape();
@@ -602,7 +602,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Start drawing a shape
     CP_Graphics_BeginShape();

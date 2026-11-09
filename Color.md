@@ -28,7 +28,7 @@ CP_Color CP_Color_Create(int r, int g, int b, int a);
 
 ## Example
 ```C
-void init()
+void game_init(void)
 {
     // Use the CP_Color_Create function to create a variable
     CP_Color color1 = CP_Color_Create(255, 40, 100, 255);
@@ -103,7 +103,7 @@ CP_Color CP_Color_Lerp(CP_Color a, CP_Color b, float t);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Create colors for the four corners of the screen
     CP_Color red = CP_Color_Create(255, 0, 0, 255);
@@ -158,7 +158,7 @@ CP_Color CP_Color_FromColorHSL(CP_ColorHSL hsl);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Get the current framecount and set the background to black
     int frameCount = CP_System_GetFrameCount();
@@ -200,7 +200,7 @@ CP_ColorHSL CP_ColorHSL_Create(int h, int s, int l, int a);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Get the current framecount and set the background to black
     int frameCount = CP_System_GetFrameCount();
@@ -245,7 +245,7 @@ CP_ColorHSL CP_ColorHSL_Lerp(CP_ColorHSL a, CP_ColorHSL b, float t);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Create colors for the left and right side of the screen
     CP_ColorHSL start = CP_ColorHSL_Create(0, 100, 50, 255);
@@ -291,7 +291,7 @@ CP_ColorHSL CP_ColorHSL_FromColor(CP_Color rgb);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Get the current framecount and set the background to black
     int frameCount = CP_System_GetFrameCount();

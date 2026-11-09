@@ -36,12 +36,12 @@ CP_Image CP_Image_Load(const char* filepath);
 ```C
 CP_Image justinFace = NULL;
 
-void init()
+void game_init(void)
 {
     justinFace = CP_Image_Load("./Assets/Justins_face.png");
 }
 
-void update()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
@@ -51,7 +51,7 @@ void update()
     CP_Image_Draw(justinFace, width / 2, height / 2, width / 2, width / 2, 255);
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Image_Free(&justinFace);
 }
@@ -84,12 +84,12 @@ This function does not return anything.
 ```C
 CP_Image justinFace = NULL;
 
-void init()
+void game_init(void)
 {
     justinFace = CP_Image_Load("./Assets/Justins_face.png");
 }
 
-void update()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
@@ -99,7 +99,7 @@ void update()
     CP_Image_Draw(justinFace, width / 2, height / 2, width / 2, width / 2, 255);
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Image_Free(&justinFace);
 }
@@ -132,12 +132,12 @@ int CP_Image_GetWidth(CP_Image img);
 ```C
 CP_Image justinFace = NULL;
 
-void init()
+void game_init(void)
 {
     justinFace = CP_Image_Load("./Assets/Justins_face.png");
 }
 
-void update()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
@@ -149,7 +149,7 @@ void update()
     CP_Image_Draw(justinFace, windowWidth / 2, windowHeight / 2, windowWidth / 2, windowHeight / 2, 255);
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Image_Free(&justinFace);
 }
@@ -183,12 +183,12 @@ int CP_Image_GetHeight(CP_Image img);
 ```C
 CP_Image justinFace = NULL;
 
-void init()
+void game_init(void)
 {
     justinFace = CP_Image_Load("./Assets/Justins_face.png");
 }
 
-void update()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
@@ -200,7 +200,7 @@ void update()
     CP_Image_Draw(justinFace, windowWidth / 2, windowHeight / 2, windowWidth / 2, windowHeight / 2, 255);
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Image_Free(&justinFace);
 }
@@ -239,12 +239,12 @@ This function does not return anything.
 ```C
 CP_Image justinFace = NULL;
 
-void init()
+void game_init(void)
 {
     justinFace = CP_Image_Load("./Assets/Justins_face.png");
 }
 
-void update()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
@@ -254,7 +254,7 @@ void update()
     CP_Image_Draw(justinFace, width / 2, height / 2, width / 2, width / 2, 255);
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Image_Free(&justinFace);
 }
@@ -294,12 +294,12 @@ This function does not return anything.
 ```C
 CP_Image justinFace = NULL;
 
-void init()
+void game_init(void)
 {
     justinFace = CP_Image_Load("./Assets/Justins_face.png");
 }
 
-void update()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
@@ -309,7 +309,7 @@ void update()
     CP_Image_DrawAdvanced(justinFace, width / 2, height / 2, width / 2, width / 2, 255, 180);
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Image_Free(&justinFace);
 }
@@ -351,12 +351,12 @@ This function does not return anything.
 ```C
 CP_Image justinFace = NULL;
 
-void init()
+void game_init(void)
 {
     justinFace = CP_Image_Load("./Assets/Justins_face.png");
 }
 
-void update()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
@@ -370,7 +370,7 @@ void update()
     CP_Image_DrawSubImage(justinFace, (width / 2), (height / 2), width, height, 0, 0, imageWidth / 2, imageHeight / 2, 255);
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Image_Free(&justinFace);
 }
@@ -416,12 +416,12 @@ This function does not return anything.
 CP_Image spriteSheet = NULL;
 float angle = 0.0f;
 
-void init()
+void game_init(void)
 {
     spriteSheet = CP_Image_Load("./Assets/sprites.png");
 }
 
-void update()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
@@ -431,7 +431,7 @@ void update()
                                   128, 128, 0, 0, 64, 64, 255, angle);
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Image_Free(&spriteSheet);
 }
@@ -465,7 +465,7 @@ CP_Image CP_Image_CreateFromData(int w, int h, unsigned char* pixelDataInput);
 ```C
 CP_Image justinFace = NULL;
 
-void init()
+void game_init(void)
 {
     unsigned char pixelData[] = {
         255, 0, 0, 255, 255, 0, 0, 255, // 2 red pixels
@@ -476,7 +476,7 @@ void init()
     justinFace = CP_Image_CreateFromData(2, 2, pixelData);
 }
 
-void update()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
@@ -487,7 +487,7 @@ void update()
     CP_Image_Draw(justinFace, width / 2, height / 2, width, height, 255);
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Image_Free(&justinFace);
 }
@@ -522,7 +522,7 @@ CP_Image CP_Image_Screenshot(int x, int y, int w, int h);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     if (CP_Input_KeyTriggered(KEY_S))
     {
@@ -559,7 +559,7 @@ This function does not return anything.
 ```C
 CP_Image myImage;
 
-void init()
+void game_init(void)
 {
     // Load an image
     myImage = CP_Image_Load("./Assets/Tree.png");
@@ -590,7 +590,7 @@ void init()
     free(colorArray);
 }
 
-void update()
+void game_update(void)
 {
     CP_Image_Draw(myImage, 50, 100, 100, 200, 255);
 }
@@ -624,7 +624,7 @@ This function does not return anything.
 ```C
 CP_Image myImage;
 
-void init()
+void game_init(void)
 {
     // Load an image
     myImage = CP_Image_Load("./Assets/Tree.png");
@@ -655,7 +655,7 @@ void init()
     free(colorArray);
 }
 
-void update()
+void game_update(void)
 {
     CP_Image_Draw(myImage, 50, 100, 100, 200, 255);
 }

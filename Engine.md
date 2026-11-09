@@ -23,13 +23,13 @@ This function does not return anything.
 
 ## Example
 ```C
-void init()
+void game_init(void)
 {
     /* Set the size of the window */
     CP_System_SetWindowSize(500, 500);
 }
 
-void update()
+void game_update(void)
 {
     /* Set the background color to black every frame */
     CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
@@ -38,10 +38,10 @@ void update()
     CP_Graphics_DrawRect(CP_Input_GetMouseX(), CP_Input_GetMouseY(), 50, 50);
 }
 
-int main()
+int main(void)
 {
     // Set the initial game state
-    CP_Engine_SetNextGameState(init, update, NULL);
+    CP_Engine_SetNextGameState(game_init, game_update, NULL);
 
     // Run the program
     CP_Engine_Run();
@@ -75,7 +75,7 @@ This function does not return anything.
 ```C
 // Horizontal position of the square
 float x_pos;
-void init()
+void game_init(void)
 {
     // Start the square at the left of the screen
     x_pos = 0;
@@ -84,7 +84,7 @@ void init()
     CP_Settings_Fill(CP_Color_Create(255, 255, 0, 255));
 }
 
-void update()
+void game_update(void)
 {
     // Set background to black
     CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
@@ -96,7 +96,7 @@ void update()
     // If space pressed, reset the state
     if (CP_Input_KeyTriggered(KEY_SPACE))
     {
-        CP_Engine_SetNextGameStateForced(init, update, NULL);
+        CP_Engine_SetNextGameStateForced(game_init, game_update, NULL);
     }
 
     // If escape is pressed, end the program
@@ -109,7 +109,7 @@ void update()
 int main(void)
 {
     // Set the initial game state
-    CP_Engine_SetNextGameState(init, update, NULL);
+    CP_Engine_SetNextGameState(game_init, game_update, NULL);
 
     // Run the program
     CP_Engine_Run();
@@ -142,13 +142,13 @@ This function does not return anything.
 
 ## Example
 ```C
-void init()
+void game_init(void)
 {
     /* Set the size of the window */
     CP_System_SetWindowSize(500, 500);
 }
 
-void update()
+void game_update(void)
 {
     /* Set the background color to black every frame */
     CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
@@ -157,10 +157,10 @@ void update()
     CP_Graphics_DrawRect(CP_Input_GetMouseX(), CP_Input_GetMouseY(), 50, 50);
 }
 
-int main()
+int main(void)
 {
     // Set the initial game state
-    CP_Engine_SetNextGameState(init, update, NULL);
+    CP_Engine_SetNextGameState(game_init, game_update, NULL);
 
     // Run the program
     CP_Engine_Run();
@@ -194,7 +194,7 @@ This function does not return anything.
 ```C
 // Horizontal position of the square
 float x_pos;
-void init()
+void game_init(void)
 {
     // Start the square at the left of the screen
     x_pos = 0;
@@ -203,7 +203,7 @@ void init()
     CP_Settings_Fill(CP_Color_Create(255, 255, 0, 255));
 }
 
-void update()
+void game_update(void)
 {
     // Set background to black
     CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
@@ -214,13 +214,13 @@ void update()
 
     // If space pressed, reset the state
     if (CP_Input_KeyTriggered(KEY_SPACE))
-        CP_Engine_SetNextGameStateForced(init, update, NULL);
+        CP_Engine_SetNextGameStateForced(game_init, game_update, NULL);
 }
 
 int main(void)
 {
     // Set the initial game state
-    CP_Engine_SetNextGameState(init, update, NULL);
+    CP_Engine_SetNextGameState(game_init, game_update, NULL);
 
     // Run the program
     CP_Engine_Run();
@@ -251,13 +251,13 @@ This function does not return anything.
 
 ## Example
 ```C
-void preUpdate()
+void preUpdate(void)
 {
     // Change the fill color
     CP_Settings_Fill(CP_Color_Create(187, 24, 211, 255));
 }
 
-void init()
+void game_init(void)
 {
     CP_Engine_SetPreUpdateFunction(preUpdate);
 }
@@ -282,13 +282,13 @@ This function does not return anything.
 
 ## Example
 ```C
-void postUpdate()
+void postUpdate(void)
 {
     // Change the fill color
     CP_Settings_Fill(CP_Color_Create(187, 24, 211, 255));
 }
 
-void init()
+void game_init(void)
 {
     CP_Engine_SetPostUpdateFunction(postUpdate);
 }

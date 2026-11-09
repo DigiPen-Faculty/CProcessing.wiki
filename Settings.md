@@ -44,7 +44,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Create the color blue
     CP_Color myColor = CP_Color_Create(0, 0, 255, 255);
@@ -77,7 +77,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Do not fill the shape
     CP_Settings_NoFill();
@@ -106,7 +106,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Create the color red
     CP_Color myColor = CP_Color_Create(255, 0, 0, 255);
@@ -141,7 +141,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Do not draw a stroke around the next shape
     CP_Settings_NoStroke();
@@ -172,7 +172,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Sets the stroke of the next drawn shape to 1
     CP_Settings_StrokeWeight(1.0f);
@@ -201,7 +201,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void init()
+void game_init(void)
 {
     // Set the tint to partially transparent green
     CP_Settings_Tint(CP_Color_Create(0, 255, 0, 150));
@@ -210,7 +210,7 @@ void init()
     CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
 }
 
-void update()
+void game_update(void)
 {
     // Draw a white circle. It will look green because of the tint color.
     CP_Graphics_DrawCircle(200, 200, 100);
@@ -238,7 +238,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void init()
+void game_init(void)
 {
     // Set the tint to partially transparent green
     CP_Settings_Tint(CP_Color_Create(0, 255, 0, 150));
@@ -247,7 +247,7 @@ void init()
     CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
 }
 
-void update()
+void game_update(void)
 {
     // Remove the tint color when the mouse is clicked
     if (CP_Input_MouseClicked())
@@ -279,7 +279,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Turn anti-aliasing on when the mouse is single-clicked
     if (CP_Input_MouseClicked())
@@ -314,7 +314,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     if (CP_Input_KeyTriggered(KEY_1))
     {
@@ -347,7 +347,7 @@ void CP_Settings_LineJointMode(CP_LINE_JOINT_MODE jointMode);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     if (CP_Input_KeyTriggered(KEY_1))
     {
@@ -383,7 +383,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // set the background color to gray
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
@@ -422,7 +422,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // set the background color to gray
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
@@ -462,14 +462,14 @@ This function does not return anything.
 ```C
 CP_Image justin_face;
 
-void init()
+void game_init(void)
 {
     justin_face = CP_Image_Load("./Assets/justin1.png");
     CP_Settings_ImageMode(CP_POSITION_CORNER);
 }
 
 float rotation = 0;
-void update()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
     CP_Image_DrawAdvanced(justin_face, CP_Input_GetMouseX(), CP_Input_GetMouseY(), 100, 150, 255, rotation);
@@ -501,7 +501,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Toggle between two blend modes
     if (CP_Input_KeyTriggered(KEY_1))
@@ -545,7 +545,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Toggle between modes
     if (CP_Input_KeyTriggered(KEY_1))
@@ -591,7 +591,7 @@ int imageHeight;
 float halfWidth;
 float halfHeight;
 
-void init()
+void game_init(void)
 {
     image = CP_Image_Load("./Assets/Sunflower.png");
     imageWidth = CP_Image_GetWidth(image);
@@ -600,7 +600,7 @@ void init()
     halfWidth = imageWidth * 0.5f;
 }
 
-void update()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(100, 200, 250, 150));
 
@@ -647,13 +647,13 @@ This function does not return anything.
 ```C
 float textSize;
 
-void init()
+void game_init(void)
 {
     textSize = 20.0f;
     CP_Settings_TextSize(textSize);
 }
 
-void update()
+void game_update(void)
 {
     // Clear the screen
     CP_Graphics_ClearBackground(CP_Color_Create(100, 200, 250, 150));
@@ -700,7 +700,7 @@ This function does not return anything.
 CP_TEXT_ALIGN_HORIZONTAL horizontal = CP_TEXT_ALIGN_H_LEFT;
 CP_TEXT_ALIGN_VERTICAL vertical = CP_TEXT_ALIGN_V_BASELINE;
 
-void update()
+void game_update(void)
 {
     // Clear the background
     CP_Graphics_ClearBackground(CP_Color_Create(100, 200, 250, 150));
@@ -768,7 +768,7 @@ This function does not return anything.
 ```C
 float scale = 1.0f;
 
-void update()
+void game_update(void)
 {
     // Get the change in the mouse wheel
     float wheel = CP_Input_MouseWheel();
@@ -817,7 +817,7 @@ This function does not return anything.
 ```C
 float degrees = 0.0f;
 
-void update()
+void game_update(void)
 {
     // Get the change in the mouse wheel
     float wheel = CP_Input_MouseWheel();
@@ -864,7 +864,7 @@ This function does not return anything.
 float xTx = 0.0f;
 float yTx = 0.0f;
 
-void update()
+void game_update(void)
 {
     // Change the translation values with the arrow keys
     if (CP_Input_KeyDown(KEY_UP))
@@ -907,13 +907,13 @@ This function does not return anything.
 
 ## Example
 ```C
-void init()
+void game_init(void)
 {
     CP_Settings_RectMode(CP_POSITION_CENTER);
     CP_Settings_NoStroke();
 }
 
-void update()
+void game_update(void)
 {
     // Clear the background
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
@@ -979,13 +979,13 @@ This function does not return anything.
 
 ## Example
 ```C
-void init()
+void game_init(void)
 {
     CP_Settings_RectMode(CP_POSITION_CENTER);
     CP_Settings_NoStroke();
 }
 
-void update()
+void game_update(void)
 {
     // Clear the background
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
@@ -1051,12 +1051,12 @@ This function does not return anything.
 
 ## Example
 ```C
-void init()
+void game_init(void)
 {
     CP_Settings_RectMode(CP_POSITION_CENTER);
 }
 
-void update()
+void game_update(void)
 {
     // Clear the background
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
@@ -1123,12 +1123,12 @@ This function does not return anything.
 
 ## Example
 ```C
-void init()
+void game_init(void)
 {
     CP_Settings_RectMode(CP_POSITION_CENTER);
 }
 
-void update()
+void game_update(void)
 {
     // Clear the background
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));

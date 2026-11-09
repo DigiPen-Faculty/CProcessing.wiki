@@ -31,7 +31,7 @@ int CP_Math_ClampInt(int value, int min, int max);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Get the mouse position/canvas size ratio
     float mx = (float)CP_Input_GetMouseWorldX() / (float)CP_System_GetWindowWidth();
@@ -81,7 +81,7 @@ static CP_Color Green;
 static CP_Color Blue;
 static CP_Color White;
 
-void init()
+void game_init(void)
 {
     // Create colors for the four corners of the screen
     Red = CP_Color_Create(255, 0, 0, 255);
@@ -90,7 +90,7 @@ void init()
     White = CP_Color_Create(255, 255, 255, 255);
 }
 
-void update()
+void game_update(void)
 {
     // Get the mouse position
     float mx = (float)CP_Input_GetMouseWorldX() / (float)CP_System_GetWindowWidth();
@@ -140,7 +140,7 @@ int CP_Math_LerpInt(int a, int b, float lerpFactor);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Get the mouse position/canvas size ratio
     float mx = (float)CP_Input_GetMouseWorldX() / (float)CP_System_GetWindowWidth();
@@ -188,13 +188,13 @@ float CP_Math_LerpFloat(float a, float b, float lerpFactor);
 ```C
 CP_Image justin_face;
 
-void init()
+void game_init(void)
 {
     justin_face = CP_Image_Load("./Assets/justin1.png");
 }
 
 float rot_counter = 0;
-void update()
+void game_update(void)
 {
     // Increment rotation lerp factor or reset
     if (rot_counter >= 1.0f)
@@ -234,7 +234,7 @@ float CP_Math_Square(float value);
 
 ## Example
 ```C
-void square_init()
+void square_init(void)
 {
     CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
     CP_Settings_TextAlignment(CP_ALIGN_H_CENTER, CP_ALIGN_V_BOTTOM);
@@ -242,7 +242,7 @@ void square_init()
 
 float random_value = 0.0f;
 float time_elapsed = 1.5;
-void square_update()
+void square_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
@@ -314,7 +314,7 @@ float CP_Math_Degrees(float radians);
 
 ## Example
 ```C
-void init()
+void game_init(void)
 {
     CP_Settings_EllipseMode(CP_POSITION_CENTER);
     CP_Font_Set(CP_Font_GetDefault(), 30);
@@ -323,7 +323,7 @@ void init()
 
 float r_radians;
 float counter = 2.0f;
-void update()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
@@ -370,7 +370,7 @@ float CP_Math_Radians(float degrees);
 
 ## Example
 ```C
-void init()
+void game_init(void)
 {
     CP_Settings_EllipseMode(CP_POSITION_CENTER);
     CP_Font_Set(CP_Font_GetDefault(), 30);
@@ -379,7 +379,7 @@ void init()
 
 float r_degrees;
 float counter = 2.0f;
-void update()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
@@ -429,7 +429,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void init()
+void game_init(void)
 {
     // Variables to pass into the conversion functions
     float x = PI;
@@ -470,7 +470,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void init()
+void game_init(void)
 {
     // Variables to pass into the conversion functions
     float x = PI;

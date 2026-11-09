@@ -57,7 +57,7 @@ CP_BOOL CP_Input_KeyTriggered(CP_KEY keyCode);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // If this is the first frame the spacebar is pressed
     if (CP_Input_KeyTriggered(KEY_SPACE))
@@ -106,7 +106,7 @@ CP_BOOL CP_Input_KeyReleased(CP_KEY keyCode);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // If this is the first frame the spacebar is pressed
     if (CP_Input_KeyTriggered(KEY_SPACE))
@@ -155,7 +155,7 @@ CP_BOOL CP_Input_KeyDown(CP_KEY keyCode);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // If this is the first frame the spacebar is pressed
     if (CP_Input_KeyTriggered(KEY_SPACE))
@@ -204,7 +204,7 @@ CP_BOOL CP_Input_MouseTriggered(CP_MOUSE button);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // If this is the first frame the left mouse button is pressed
     if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT))
@@ -253,7 +253,7 @@ CP_BOOL CP_Input_MouseReleased(CP_MOUSE button);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // If this is the first frame the left mouse button is pressed
     if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT))
@@ -302,7 +302,7 @@ CP_BOOL CP_Input_MouseDown(CP_MOUSE button);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // If this is the first frame the left mouse button is pressed
     if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT))
@@ -351,7 +351,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void update(void)
+void game_update(void)
 {
     if (CP_Input_MouseMoved())
     {
@@ -386,7 +386,7 @@ This function has no parameters.
 ```C
 CP_Color bgColor = CP_Color_Create(0, 255, 0, 255);
 
-void update(void)
+void game_update(void)
 {
     // Get a random color for the background when the mouse is clicked
     if (CP_Input_MouseClicked())
@@ -421,7 +421,7 @@ This function has no parameters.
 ```C
 CP_Color bgColor = CP_Color_Create(0, 255, 0, 255);
 
-void update(void)
+void game_update(void)
 {
     // Get a random color for the background when the mouse is double-clicked
     if (CP_Input_MouseDoubleClicked())
@@ -456,7 +456,7 @@ CP_BOOL CP_Input_MouseDragged(CP_MOUSE button);
 ```C
 float delta = 0.0f;
 
-void update(void)
+void game_update(void)
 {
     if (CP_Input_MouseDragged(MOUSE_BUTTON_LEFT))
     {
@@ -502,7 +502,7 @@ This function has no parameters.
 float prevMouseWheel = 0.0f;
 CP_Color bgColor = CP_Color_Create(62, 157, 189, 255);
 
-void update(void)
+void game_update(void)
 {
     float newMouseWheel = CP_Input_MouseWheel();
     if (newMouseWheel > prevMouseWheel)
@@ -538,7 +538,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void draw()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
     CP_Graphics_DrawLine(CP_Input_GetMouseX(), 20, CP_Input_GetMouseX(), 80);
@@ -566,7 +566,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void draw()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
     CP_Graphics_DrawLine(20, CP_Input_GetMouseY(), 80, CP_Input_GetMouseY());
@@ -594,7 +594,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void draw()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
     CP_Graphics_DrawLine(CP_Input_GetMouseX(), CP_Input_GetMouseY(), CP_Input_GetMousePreviousX(), CP_Input_GetMousePreviousY());
@@ -625,7 +625,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void draw()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
     CP_Graphics_DrawLine(CP_Input_GetMouseX(), CP_Input_GetMouseY(), CP_Input_GetMousePreviousX(), CP_Input_GetMousePreviousY());
@@ -700,7 +700,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void draw()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
     CP_Settings_Translate(CP_Input_GetMouseX(), CP_Input_GetMouseY());
@@ -733,7 +733,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void draw()
+void game_update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
     CP_Settings_Translate(CP_Input_GetMouseX(), CP_Input_GetMouseY());
@@ -766,7 +766,7 @@ CP_BOOL CP_Input_GamepadTriggered(CP_GAMEPAD button);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Color bgColor = CP_Color_Create(255, 0, 0, 255);
 
@@ -800,7 +800,7 @@ CP_BOOL CP_Input_GamepadTriggeredAdvanced(CP_GAMEPAD button, unsigned gamepadInd
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Color bgColor = CP_Color_Create(255, 0, 0, 255);
 
@@ -834,7 +834,7 @@ CP_BOOL CP_Input_GamepadReleased(CP_GAMEPAD button);
 ```C
 CP_Color bgColor = CP_Color_Create(255, 0, 0, 255);
 
-void update()
+void game_update(void)
 {
     if (CP_Input_GamepadTriggered(GAMEPAD_X))
         bgColor = CP_Color_Create(0, 0, 255, 255);
@@ -870,7 +870,7 @@ CP_BOOL CP_Input_GamepadReleasedAdvanced(CP_GAMEPAD button, unsigned gamepadInde
 ```C
 CP_Color bgColor = CP_Color_Create(255, 0, 0, 255);
 
-void update()
+void game_update(void)
 {
     if (CP_Input_GamepadTriggeredAdvanced(GAMEPAD_X, 1))
         bgColor = CP_Color_Create(0, 0, 255, 255);
@@ -903,7 +903,7 @@ CP_BOOL CP_Input_GamepadDown(CP_GAMEPAD button);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Color bgColor;
     if (CP_Input_GamepadDown(GAMEPAD_A))
@@ -937,7 +937,7 @@ CP_BOOL CP_Input_GamepadDownAdvanced(CP_GAMEPAD button, unsigned gamepadIndex);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Color bgColor;
     if (CP_Input_GamepadDownAdvanced(GAMEPAD_A, 2))
@@ -1138,7 +1138,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Color bgColor;
     if (CP_Input_GamepadConnected() && CP_Input_GamepadDown(GAMEPAD_A))
@@ -1175,7 +1175,7 @@ CP_BOOL CP_Input_GamepadConnectedAdvanced(unsigned gamepadIndex);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Color bgColor;
     if (CP_Input_GamepadConnectedAdvanced(0) && CP_Input_GamepadDownAdvanced(GAMEPAD_A, 0))

@@ -27,7 +27,7 @@ This function has no parameters
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // flip a coin
     CP_BOOL heads = CP_Random_GetBool();
@@ -53,7 +53,7 @@ This function has no parameters
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     unsigned int random_int = CP_Random_GetInt();
 }
@@ -79,7 +79,7 @@ unsigned int CP_Random_RangeInt(unsigned int lowerBound, unsigned int upperBound
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     unsigned int random_int = CP_Random_RangeInt(100, 200);
 }
@@ -104,7 +104,7 @@ This function has no parameters
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     float random_float = CP_Random_GetFloat();
 }
@@ -131,7 +131,7 @@ float CP_Random_RangeFloat(float lowerBound, float upperBound);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     float random_float = CP_Random_RangeFloat(50.6f, 60);
 }
@@ -156,7 +156,7 @@ This function does not return anything
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
      CP_Random_Seed(5);
 }
@@ -181,7 +181,7 @@ This function does not have any parameters
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     float random_v = CP_Random_Gaussian();
 }
@@ -208,7 +208,7 @@ float CP_Random_Noise(float x, float y, float z);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     float random_noise = CP_Random_Noise(.3f, .4f, .5f);
 }
@@ -234,7 +234,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Random_NoiseSeed(129);
 }

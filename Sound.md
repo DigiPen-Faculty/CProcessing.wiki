@@ -39,18 +39,18 @@ CP_Sound CP_Sound_Load(const char* filepath);
 ```C
 CP_Sound mySound = NULL;
 
-void Init()
+void game_init(void)
 {
      mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
 }
 
-void Update()
+void game_update(void)
 {
     if (CP_Input_KeyTriggered(KEY_S))
         CP_Sound_Play(mySound);
 }
 
-void Shutdown()
+void game_exit(void)
 {
     CP_Sound_Free(&mySound);
 }
@@ -82,19 +82,19 @@ CP_Sound CP_Sound_LoadStream(const char* filepath);
 ```C
 CP_Sound myMusic = NULL;
 
-void init()
+void game_init(void)
 {
     // load music and play once at the beginning of the level
     myMusic = CP_Sound_LoadStream("./Assets/Justins_Dance_Song.wav");
     CP_Sound_Play(myMusic);
 }
 
-void update()
+void game_update(void)
 {
 
 }
 
-void shutdown()
+void game_exit(void)
 {
      CP_Sound_Free(&myMusic);
 }
@@ -124,12 +124,12 @@ This function does not return anything
 ```C
 CP_Sound mySound = NULL;
 
-void init()
+void game_init(void)
 {
     mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Sound_Free(&mySound);
 }
@@ -159,18 +159,18 @@ This function does not return anything.
 ```C
 CP_Sound mySound = NULL;
 
-void init()
+void game_init(void)
 {
     mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
 }
 
-void update()
+void game_update(void)
 {
     if (CP_Input_KeyTriggered(KEY_S))
         CP_Sound_Play(mySound);
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Sound_Free(&mySound);
 }
@@ -204,12 +204,12 @@ This function does not return anything.
 ```C
 CP_Sound mySound = NULL;
 
-void init()
+void game_init(void)
 {
     mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
 }
 
-void update()
+void game_update(void)
 {
     if (CP_Input_KeyTriggered(KEY_S))
     {
@@ -218,7 +218,7 @@ void update()
     }
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Sound_Free(&mySound);
 }
@@ -249,12 +249,12 @@ This function does not return anything.
 ```C
 CP_Sound mySound = NULL;
 
-void init()
+void game_init(void)
 {
     mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
 }
 
-void update()
+void game_update(void)
 {
     float songLength = 500;
     static float timer = 0;
@@ -272,7 +272,7 @@ void update()
     }
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Sound_Free(&mySound);
 }
@@ -304,13 +304,13 @@ This function does not return anything.
 CP_Sound mySound = NULL;
 CP_Sound mySecondSound = NULL;
 
-void init()
+void game_init(void)
 {
     mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
     mySecondSound = CP_Sound_Load("./Assets/Justins_laugh.wav");
 }
 
-void update()
+void game_update(void)
 {
     float songLength = 500;
     static float timer = 0;
@@ -327,7 +327,7 @@ void update()
     }
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Sound_Free(&mySound);
     CP_Sound_Free(&mySecondSound);
@@ -359,13 +359,13 @@ This function does not return anything.
 CP_Sound mySound = NULL;
 CP_Sound mySecondSound = NULL;
 
-void init()
+void game_init(void)
 {
     mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
     mySecondSound = CP_Sound_Load("./Assets/Justins_laugh.wav");
 }
 
-void update()
+void game_update(void)
 {
     float songLength = 5;
     static float timer = 0;
@@ -388,7 +388,7 @@ void update()
     }
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Sound_Free(&mySound);
     CP_Sound_Free(&mySecondSound);
@@ -422,13 +422,13 @@ This function does not return anything.
 CP_Sound mySound = NULL;
 CP_Sound mySecondSound = NULL;
 
-void init()
+void game_init(void)
 {
     mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
     mySecondSound = CP_Sound_Load("./Assets/Justins_laugh.wav");
 }
 
-void update()
+void game_update(void)
 {
     float songLength = 5;
     static float timer = 0;
@@ -451,7 +451,7 @@ void update()
     }
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Sound_Free(&mySound);
     CP_Sound_Free(&mySecondSound);
@@ -484,12 +484,12 @@ This function does not return anything.
 ```C
 CP_Sound mySound = NULL;
 
-void init()
+void game_init(void)
 {
     mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
 }
 
-void update()
+void game_update(void)
 {
     float songLength = 5;
     static float timer = 0;
@@ -505,7 +505,7 @@ void update()
     }
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Sound_Free(&mySound);
 }
@@ -536,12 +536,12 @@ This function does not return anything.
 ```C
 CP_Sound mySound = NULL;
 
-void init()
+void game_init(void)
 {
     mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
 }
 
-void update()
+void game_update(void)
 {
     float songLength = 5;
     static float timer = 0;
@@ -557,7 +557,7 @@ void update()
     }
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Sound_Free(&mySound);
 }
@@ -592,13 +592,13 @@ This function does not return anything.
 CP_Sound mySound = NULL;
 CP_Sound mySecondSound = NULL;
 
-void init()
+void game_init(void)
 {
     mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
     mySecondSound = CP_Sound_Load("./Assets/Justins_laugh.wav");
 }
 
-void update()
+void game_update(void)
 {
     float songLength = 5;
     static float timer = 0;
@@ -615,7 +615,7 @@ void update()
     }
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Sound_Free(&mySound);
     CP_Sound_Free(&mySecondSound);
@@ -648,13 +648,13 @@ float CP_Sound_GetGroupVolume(CP_SOUND_GROUP group);
 CP_Sound mySound = NULL;
 CP_Sound mySecondSound = NULL;
 
-void init()
+void game_init(void)
 {
     mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
     mySecondSound = CP_Sound_Load("./Assets/Justins_laugh.wav");
 }
 
-void update()
+void game_update(void)
 {
     float songLength = 5;
     static float timer = 0;
@@ -675,7 +675,7 @@ void update()
     }
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Sound_Free(&mySound);
     CP_Sound_Free(&mySecondSound);
@@ -712,13 +712,13 @@ This function does not return anything
 CP_Sound mySound = NULL;
 CP_Sound mySecondSound = NULL;
 
-void init()
+void game_init(void)
 {
     mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
     mySecondSound = CP_Sound_Load("./Assets/Justins_laugh.wav");
 }
 
-void update()
+void game_update(void)
 {
     float songLength = 5;
     static float timer = 0;
@@ -739,7 +739,7 @@ void update()
     }
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Sound_Free(&mySound);
     CP_Sound_Free(&mySecondSound);
@@ -773,13 +773,13 @@ float CP_Sound_GetGroupPitch(CP_SOUND_GROUP group);
 CP_Sound mySound = NULL;
 CP_Sound mySecondSound = NULL;
 
-void init()
+void game_init(void)
 {
     mySound = CP_Sound_Load("./Assets/Justins_voice.wav");
     mySecondSound = CP_Sound_Load("./Assets/Justins_laugh.wav");
 }
 
-void update()
+void game_update(void)
 {
     float songLength = 5;
     static float timer = 0;
@@ -800,7 +800,7 @@ void update()
     }
 }
 
-void shutdown()
+void game_exit(void)
 {
     CP_Sound_Free(&mySound);
     CP_Sound_Free(&mySecondSound);

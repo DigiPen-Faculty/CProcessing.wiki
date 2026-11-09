@@ -35,7 +35,7 @@ Diagram:
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Create transformation matrices
     CP_Matrix trans = CP_Matrix_Set(1.0f, 0,    CP_System_GetWindowWidth() / 2.0f,
@@ -65,7 +65,7 @@ This function does not have any parameters
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Create transformation matrices
     CP_Matrix mat = CP_Matrix_Identity();
@@ -96,7 +96,7 @@ CP_Matrix CP_Matrix_FromVector(CP_Vector col1, CP_Vector col2, CP_Vector col3);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Vector col1 = CP_Vector_Set(0, 1);
     CP_Vector col2 = CP_Vector_Set(-1, 0);
@@ -128,7 +128,7 @@ CP_Matrix CP_Matrix_Scale(CP_Vector scale);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Matrix mat = CP_Matrix_Scale(CP_Vector_Set(5, 2));
 }
@@ -154,7 +154,7 @@ CP_Matrix CP_Matrix_Translate(CP_Vector offset);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Matrix mat = CP_Matrix_Translate(CP_Vector_Set(20, 45));
 }
@@ -180,7 +180,7 @@ CP_Matrix CP_Matrix_Rotate(float degrees);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Matrix mat = CP_Matrix_Rotate(45);
 }
@@ -205,7 +205,7 @@ CP_Matrix CP_Matrix_RotateRadians(float radians);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Matrix mat = CP_Matrix_RotateRadians((float)M_PI / 2);
 }
@@ -230,7 +230,7 @@ CP_Matrix CP_Matrix_Transpose(CP_Matrix original);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Matrix mat1 = CP_Matrix_Set(0, -1, 20, 1, 0, 10, 0, 0, 1);
     CP_Matrix transposed = CP_Matrix_Transpose(mat1);
@@ -257,7 +257,7 @@ CP_Matrix CP_Matrix_Inverse(CP_Matrix original);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Matrix mat1 = CP_Matrix_Set(0, -1, 20, 1, 0, 10, 0, 0, 1);
     CP_Matrix inveresed = CP_Matrix_Inverse(mat1);
@@ -285,7 +285,7 @@ CP_Matrix CP_Matrix_Multiply(CP_Matrix a, CP_Matrix b);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Matrix mat1 = CP_Matrix_Set(0, -1, 20, 1, 0, 10, 0, 0, 1);
     CP_Matrix inversed = CP_Matrix_Inverse(mat1);

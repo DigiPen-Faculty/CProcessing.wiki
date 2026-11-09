@@ -43,7 +43,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void init()
+void game_init(void)
 {
     // Set the window size to a small square
     CP_System_SetWindowSize(10, 10);
@@ -74,7 +74,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void init()
+void game_init(void)
 {
     // Set the window position to be 100 pixels from the top of the screen
     // and 200 pixels from the left edge of the screen
@@ -100,7 +100,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void init()
+void game_init(void)
 {
     // Set the window to fill the screen
     CP_System_Fullscreen();
@@ -134,7 +134,7 @@ This function does not return anything.
 // Horizontal position of the square
 float x_pos;
 
-void init()
+void game_init(void)
 {
     // Start the square at the left of the screen
     x_pos = 0;
@@ -146,7 +146,7 @@ void init()
     CP_System_FullscreenAdvanced(1280, 720);
 }
 
-void update()
+void game_update(void)
 {
     // Set background to black
     CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
@@ -157,7 +157,7 @@ void update()
 
     // If space pressed, reset the state
     if (CP_Input_KeyTriggered(KEY_SPACE))
-        CP_Engine_SetNextGameStateForced(init, update, NULL);
+        CP_Engine_SetNextGameStateForced(game_init, game_update, NULL);
     else if (CP_Input_KeyTriggered(KEY_Q))
         CP_Engine_Terminate();
 }
@@ -191,7 +191,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Clear the background to a blue color
     CP_Graphics_ClearBackground(CP_Color_Create(20, 200, 255, 255));
@@ -225,7 +225,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Clear the background to a blue color
     CP_Graphics_ClearBackground(CP_Color_Create(20, 200, 255, 255));
@@ -257,7 +257,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void init()
+void game_init(void)
 {
     // Set the window size to the same size as the screen
     CP_System_SetWindowSize(CP_System_GetDisplayWidth(), CP_System_GetDisplayHeight());
@@ -284,7 +284,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void init()
+void game_init(void)
 {
     // Set the window size to the same size as the screen
     CP_System_SetWindowSize(CP_System_GetDisplayWidth(), CP_System_GetDisplayHeight());
@@ -311,7 +311,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void init()
+void game_init(void)
 {
     // Match the simulation frame rate to the refresh rate of the monitor
     CP_System_SetFrameRate(CP_System_GetDisplayRefreshRate());
@@ -350,7 +350,7 @@ This function has no parameters.
 #include <windows.h>
 #include "cprocessing.h"
 
-void init()
+void game_init(void)
 {
     // Flash the window's taskbar button (Windows only)
     HWND hwnd = (HWND)CP_System_GetWindowHandle();
@@ -374,7 +374,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Set the window title to the number of frames that have passed.
     char buffer[256] = { 0 };
@@ -399,7 +399,7 @@ This function returns TRUE if the window has focus and FALSE otherwise.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Automatically transition to pause when the window loses focus.
     if (CP_System_GetWindowFocus() == FALSE)
@@ -429,7 +429,7 @@ This function does not return anything.
 ```C
 CP_BOOL cursor = TRUE;
 
-void init()
+void game_init(void)
 {
     // Set the window to fullscreen
     CP_System_Fullscreen();
@@ -438,7 +438,7 @@ void init()
     CP_System_ShowCursor(cursor);
 }
 
-void update()
+void game_update(void)
 {
     // Check if the spacebar is triggered
     if (CP_Input_KeyTriggered(KEY_SPACE))
@@ -472,7 +472,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Toggle the cursor when H is pressed
     if (CP_Input_KeyTriggered(KEY_H))
@@ -514,13 +514,13 @@ This function does not return anything.
 ```C
 float cameraAngle = 0.0f;
 
-void init()
+void game_init(void)
 {
     // Hide the cursor and let the mouse turn the camera
     CP_System_SetCursorMode(CP_CURSOR_DISABLED);
 }
 
-void update()
+void game_update(void)
 {
     // Turn the camera by how far the mouse moved this frame
     cameraAngle += CP_Input_GetMouseDeltaX() * 0.25f;
@@ -555,7 +555,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Tab switches between mouse look and a normal cursor
     if (CP_Input_KeyTriggered(KEY_TAB))
@@ -647,7 +647,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // Toggle the console when C is pressed
     if (CP_Input_KeyTriggered(KEY_C))
@@ -678,7 +678,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void update(void)
+void game_update(void)
 {
     // print the current frame count to the center of the window
     CP_Settings_TextSize(200);
@@ -717,7 +717,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void update(void)
+void game_update(void)
 {
     // print the current frame rate to the center of the window
     CP_Settings_TextSize(200);
@@ -759,7 +759,7 @@ This function does not return anything.
 
 ## Example
 ```C
-void init(void)
+void game_init(void)
 {
     // set framerate to 2 fps (slow)
     CP_System_SetFrameRate(2.0f);
@@ -770,7 +770,7 @@ void init(void)
     CP_Settings_Fill(CP_Color_Create(100, 20, 100, 255));
 }
 
-void update(void)
+void game_update(void)
 {
     // clear the screen
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
@@ -809,7 +809,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void init(void)
+void game_init(void)
 {
     // initialize settings
     CP_Settings_TextSize(150);
@@ -817,7 +817,7 @@ void init(void)
     CP_Settings_Fill(CP_Color_Create(100, 20, 100, 255));
 }
 
-void update(void)
+void game_update(void)
 {
     // clear the background
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
@@ -859,7 +859,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void init(void)
+void game_init(void)
 {
     // initialize settings
     CP_Settings_TextSize(150);
@@ -867,7 +867,7 @@ void init(void)
     CP_Settings_Fill(CP_Color_Create(100, 20, 100, 255));
 }
 
-void update(void)
+void game_update(void)
 {
     // clear the background
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
@@ -907,7 +907,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void init(void)
+void game_init(void)
 {
     // initialize settings
     CP_Settings_TextSize(150);
@@ -915,7 +915,7 @@ void init(void)
     CP_Settings_Fill(CP_Color_Create(100, 20, 100, 255));
 }
 
-void update(void)
+void game_update(void)
 {
     // clear the background
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));

@@ -33,7 +33,7 @@ CP_Vector CP_Vector_Set(float x, float y);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Vector random_v = CP_Vector_Set(CP_Random_RangeFloat(0, 50), CP_Random_RangeFloat(0, 50));
 }
@@ -58,7 +58,7 @@ This function has no parameters.
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
   CP_Vector zero_v = CP_Vector_Zero();
 }
@@ -84,7 +84,7 @@ CP_Vector CP_Vector_Negate(CP_Vector vec);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Vector random_v = CP_Vector_Set(CP_Random_RangeFloat(0, 50), CP_Random_RangeFloat(0, 50));
     CP_Vector negated_v = CP_Vector_Negate(random_v);
@@ -112,7 +112,7 @@ CP_Vector CP_Vector_Add(CP_Vector a, CP_Vector b);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Vector vec_a = CP_Vector_Set(1, 1);
     CP_Vector vec_b = CP_Vector_Set(-1, 6);
@@ -141,7 +141,7 @@ CP_Vector CP_Vector_Subtract(CP_Vector a, CP_Vector b);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Vector vec_a = CP_Vector_Set(1, 1);
     CP_Vector vec_b = CP_Vector_Set(-1, 6);
@@ -170,7 +170,7 @@ CP_Vector CP_Vector_Scale(CP_Vector vec, float scale);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Vector vec_a = CP_Vector_Set(1, 1);
     CP_Vector sum_v = CP_Vector_Scale(vec_a, 4);  // Returns a vector with values (4, 4)
@@ -197,7 +197,7 @@ CP_Vector CP_Vector_Normalize(CP_Vector vec);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Vector vec_a = CP_Vector_Set(3, 4);
     CP_Vector norm_v = CP_Vector_Normalize(vec_a);  // Returns a vector with values (.6, .8)
@@ -225,7 +225,7 @@ CP_Vector CP_Vector_MatrixMultiply(CP_Matrix mat, CP_Vector vec);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Vector vec_a = CP_Vector_Set(3, 4);
     CP_Matrix matrix_a = CP_Matrix_Translate(CP_Vector_Set(10, 6));
@@ -254,7 +254,7 @@ float CP_Vector_Length(CP_Vector vec);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Vector vec_a = CP_Vector_Set(3, 4);
     float vec_length = CP_Vector_Length(vec_a); // returns 5
@@ -282,7 +282,7 @@ float CP_Vector_Distance(CP_Vector a, CP_Vector b);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Vector vec_a = CP_Vector_Set(3, 4);
     CP_Vector vec_b = CP_Vector_Set(0, 0);
@@ -311,7 +311,7 @@ float CP_Vector_DotProduct(CP_Vector a, CP_Vector b);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Vector vec_a = CP_Vector_Set(1, 0);
     CP_Vector vec_b = CP_Vector_Set(0, 1);
@@ -340,7 +340,7 @@ float CP_Vector_CrossProduct(CP_Vector a, CP_Vector b);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Vector vec_a = CP_Vector_Set(1, 0);
     CP_Vector vec_b = CP_Vector_Set(0, 1);
@@ -369,7 +369,7 @@ float CP_Vector_Angle(CP_Vector a, CP_Vector b);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Vector vec_a = CP_Vector_Set(1, 0);
     CP_Vector vec_b = CP_Vector_Set(0, 1);
@@ -401,7 +401,7 @@ float CP_Vector_AngleCW(CP_Vector from, CP_Vector to);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Vector vec_from = CP_Vector_Set(1, 0);
     CP_Vector vec_to = CP_Vector_Set(0, 1);
@@ -434,7 +434,7 @@ float CP_Vector_AngleCCW(CP_Vector from, CP_Vector to);
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     CP_Vector vec_from = CP_Vector_Set(1, 0);
     CP_Vector vec_to = CP_Vector_Set(0, 1);

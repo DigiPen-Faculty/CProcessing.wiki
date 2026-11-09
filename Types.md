@@ -198,7 +198,7 @@ A structure that holds two float values. Used for linear algebra, position value
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // create a position vec2
     CP_Vector position;
@@ -223,7 +223,7 @@ A structure that holds 9 floats, used for linear algebra, transformations, or an
 
 ## Example
 ```C
-void update()
+void game_update(void)
 {
     // create a transform and set it to initialized values
     CP_Matrix transform = CP_Matrix_Identity();
