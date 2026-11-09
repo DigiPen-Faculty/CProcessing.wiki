@@ -346,6 +346,7 @@ This function has no parameters.
 * CP_WindowHandle (void*) - The native window handle, or NULL if there is none (before CP_Engine_Run, or under Wayland).
 
 ## Example
+<!-- no-compile -->
 ```C
 #include <windows.h>
 #include "cprocessing.h"
